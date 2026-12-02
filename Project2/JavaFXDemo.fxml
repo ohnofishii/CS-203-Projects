@@ -1,0 +1,536 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  Copyright (c) 2015, 2019, Gluon and/or its affiliates.
+  All rights reserved. Use is subject to license terms.
+
+  This file is available and licensed under the following license:
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions
+  are met:
+
+  - Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+  - Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in
+    the documentation and/or other materials provided with the distribution.
+  - Neither the name of Oracle Corporation nor the names of its
+    contributors may be used to endorse or promote products derived
+    from this software without specific prior written permission.
+
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+-->
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1000.0" tabClosingPolicy="UNAVAILABLE">
+        <tabs>
+            <Tab closable="false" text="Create a Test File">
+               <content>
+                  <AnchorPane minHeight="0.0" minWidth="0.0">
+                     <children>
+                        <SplitPane dividerPositions="0.2" layoutX="10.0" layoutY="10.0" maxWidth="1.7976931348623157E308" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <items>
+                              <VBox prefWidth="250.0">
+                                 <children>
+                                    <SplitPane dividerPositions="0.5" orientation="VERTICAL">
+                                       <items>
+                                          <TitledPane text="User Files">
+                                             <content>
+                                                <ListView fx:id="Tab1ListViewUserFiles" maxHeight="1.7976931348623157E308" prefHeight="601.0" prefWidth="343.0" />
+                                             </content>
+                                          </TitledPane>
+                                          <TitledPane text="Automated Files">
+                                             <content>
+                                                <ListView fx:id="Tab1ListViewAutoFiles" maxHeight="1.7976931348623157E308" prefHeight="601.0" prefWidth="343.0" />
+                                             </content>
+                                          </TitledPane>
+                                       </items>
+                                    </SplitPane>
+                                 </children>
+                              </VBox>
+                              <VBox>
+                                 <children>
+                                    <AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308">
+                                       <children>
+                                          <Label alignment="CENTER" contentDisplay="CENTER" text="Create a File" AnchorPane.bottomAnchor="25.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="25.0">
+                                             <font>
+                                                <Font name="System Bold" size="20.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                    </AnchorPane>
+                                    <HBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" VBox.vgrow="ALWAYS">
+                                       <children>
+                                          <VBox maxHeight="1.7976931348623157E308" prefWidth="200.0">
+                                             <children>
+                                                <Label maxWidth="1.7976931348623157E308" text="Number of Numbers">
+                                                   <VBox.margin>
+                                                      <Insets />
+                                                   </VBox.margin>
+                                                </Label>
+                                                <Spinner fx:id="Tab1SpinnerNumOfNum" editable="true" maxWidth="1.7976931348623157E308">
+                                                   <VBox.margin>
+                                                      <Insets bottom="5.0" />
+                                                   </VBox.margin>
+                                                </Spinner>
+                                                <Label maxWidth="1.7976931348623157E308" text="Maxium Value of each Number">
+                                                   <VBox.margin>
+                                                      <Insets />
+                                                   </VBox.margin>
+                                                </Label>
+                                                <Spinner fx:id="Tab1SpinnerMaxVal" editable="true" maxWidth="1.7976931348623157E308">
+                                                   <VBox.margin>
+                                                      <Insets bottom="5.0" />
+                                                   </VBox.margin>
+                                                </Spinner>
+                                                <Label maxWidth="1.7976931348623157E308" text="Number of Files">
+                                                   <VBox.margin>
+                                                      <Insets />
+                                                   </VBox.margin>
+                                                </Label>
+                                                <Spinner fx:id="Tab1SpinnerNumOfFiles" editable="true" maxWidth="1.7976931348623157E308">
+                                                   <VBox.margin>
+                                                      <Insets bottom="5.0" />
+                                                   </VBox.margin>
+                                                </Spinner>
+                                                <Label maxWidth="1.7976931348623157E308" text="Base Name of File(s)">
+                                                   <VBox.margin>
+                                                      <Insets />
+                                                   </VBox.margin>
+                                                </Label>
+                                                <TextField fx:id="Tab1TextFieldFileName" alignment="CENTER" maxWidth="1.7976931348623157E308" promptText="File Name">
+                                                   <VBox.margin>
+                                                      <Insets bottom="5.0" />
+                                                   </VBox.margin>
+                                                </TextField>
+                                                <Button fx:id="Tab1ButtonAction" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Create File">
+                                                   <VBox.margin>
+                                                      <Insets bottom="4.0" left="20.0" right="20.0" top="4.0" />
+                                                   </VBox.margin>
+                                                </Button>
+                                             </children>
+                                             <padding>
+                                                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                             </padding>
+                                          </VBox>
+                                          <TextArea fx:id="Tab1TextAreaFileViewer" prefHeight="200.0" prefWidth="200.0" promptText="File Viewer" wrapText="true" HBox.hgrow="ALWAYS">
+                                             <HBox.margin>
+                                                <Insets bottom="5.0" right="5.0" top="5.0" />
+                                             </HBox.margin></TextArea>
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                           </items>
+                        </SplitPane>
+                     </children>
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                  </AnchorPane>
+               </content>
+            </Tab>
+            <Tab closable="false" text="Use a Test File">
+               <content>
+                  <AnchorPane minHeight="0.0" minWidth="0.0">
+                     <children>
+                        <SplitPane dividerPositions="0.2" layoutX="10.0" layoutY="10.0" maxWidth="1.7976931348623157E308" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <items>
+                              <VBox prefWidth="250.0">
+                                 <children>
+                                    <SplitPane dividerPositions="0.5" orientation="VERTICAL">
+                                       <items>
+                                          <TitledPane text="User Files">
+                                             <content>
+                                                <ListView fx:id="Tab2ListViewUserFiles" maxHeight="1.7976931348623157E308" prefHeight="601.0" prefWidth="343.0" />
+                                             </content>
+                                          </TitledPane>
+                                          <TitledPane text="Automated Files">
+                                             <content>
+                                                <ListView fx:id="Tab2ListViewAutoFiles" maxHeight="1.7976931348623157E308" prefHeight="601.0" prefWidth="343.0" />
+                                             </content>
+                                          </TitledPane>
+                                       </items>
+                                    </SplitPane>
+                                 </children>
+                              </VBox>
+                              <VBox>
+                                 <children>
+                                    <AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308">
+                                       <children>
+                                          <Label alignment="CENTER" contentDisplay="CENTER" text="Collect data" AnchorPane.bottomAnchor="25.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="25.0">
+                                             <font>
+                                                <Font name="System Bold" size="20.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                    </AnchorPane>
+                                    <HBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" VBox.vgrow="ALWAYS">
+                                       <children>
+                                          <VBox maxHeight="1.7976931348623157E308" prefWidth="200.0">
+                                             <children>
+                                                <Label maxWidth="1.7976931348623157E308" text="Name of File">
+                                                   <VBox.margin>
+                                                      <Insets />
+                                                   </VBox.margin>
+                                                </Label>
+                                                <TextField fx:id="Tab2TextFieldFileName" alignment="CENTER" maxWidth="1.7976931348623157E308" promptText="File Name">
+                                                   <VBox.margin>
+                                                      <Insets bottom="5.0" />
+                                                   </VBox.margin>
+                                                </TextField>
+                                                <CheckBox fx:id="Tab2CheckBoxInsertion" mnemonicParsing="false" text="Insertion Sort">
+                                                   <VBox.margin>
+                                                      <Insets bottom="5.0" top="5.0" />
+                                                   </VBox.margin>
+                                                </CheckBox>
+                                                <CheckBox fx:id="Tab2CheckBoxSelection" layoutX="15.0" layoutY="62.0" mnemonicParsing="false" text="Selection Sort">
+                                                   <VBox.margin>
+                                                      <Insets bottom="5.0" top="5.0" />
+                                                   </VBox.margin>
+                                                </CheckBox>
+                                                <CheckBox fx:id="Tab2CheckBoxBubble" mnemonicParsing="false" text="Bubble Sort">
+                                                   <VBox.margin>
+                                                      <Insets bottom="5.0" top="5.0" />
+                                                   </VBox.margin>
+                                                </CheckBox>
+                                                <CheckBox fx:id="Tab2CheckBoxOptimizedBubble" mnemonicParsing="false" text="Optimized Bubble Sort">
+                                                   <VBox.margin>
+                                                      <Insets bottom="5.0" top="5.0" />
+                                                   </VBox.margin>
+                                                </CheckBox>
+                                                <CheckBox fx:id="Tab2CheckBoxMerge" mnemonicParsing="false" text="Merge Sort">
+                                                   <VBox.margin>
+                                                      <Insets bottom="5.0" top="5.0" />
+                                                   </VBox.margin>
+                                                </CheckBox>
+                                                <CheckBox fx:id="Tab2CheckBoxQuick" mnemonicParsing="false" text="Quick Sort">
+                                                   <VBox.margin>
+                                                      <Insets bottom="5.0" top="5.0" />
+                                                   </VBox.margin>
+                                                </CheckBox>
+                                                <CheckBox fx:id="Tab2CheckBoxHeap" mnemonicParsing="false" text="Heap Sort">
+                                                   <VBox.margin>
+                                                      <Insets bottom="5.0" top="5.0" />
+                                                   </VBox.margin>
+                                                </CheckBox>
+                                                <CheckBox fx:id="Tab2CheckBoxGnome" mnemonicParsing="false" text="Gnome Sort">
+                                                   <VBox.margin>
+                                                      <Insets bottom="5.0" top="5.0" />
+                                                   </VBox.margin>
+                                                </CheckBox>
+                                                <Button fx:id="Tab2ButtonAction" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Test File">
+                                                   <VBox.margin>
+                                                      <Insets bottom="4.0" left="20.0" right="20.0" top="4.0" />
+                                                   </VBox.margin>
+                                                </Button>
+                                             </children>
+                                             <padding>
+                                                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                             </padding>
+                                          </VBox>
+                                          <TextArea fx:id="Tab2TextAreaFileViewer" prefHeight="200.0" prefWidth="200.0" promptText="File Viewer" wrapText="true" HBox.hgrow="ALWAYS">
+                                             <HBox.margin>
+                                                <Insets bottom="5.0" right="5.0" top="5.0" />
+                                             </HBox.margin>
+                                          </TextArea>
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                           </items>
+                        </SplitPane>
+                     </children>
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                  </AnchorPane>
+               </content>
+            </Tab>
+            <Tab closable="false" text="Automated Test 1">
+               <content>
+                  <AnchorPane minHeight="0.0" minWidth="0.0">
+                     <children>
+                        <SplitPane dividerPositions="0.2" layoutX="10.0" layoutY="10.0" maxWidth="1.7976931348623157E308" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <items>
+                              <VBox prefWidth="250.0">
+                                 <children>
+                                    <SplitPane dividerPositions="0.5" orientation="VERTICAL">
+                                       <items>
+                                          <TitledPane text="User Files">
+                                             <content>
+                                                <ListView fx:id="Tab3ListViewUserFiles" maxHeight="1.7976931348623157E308" prefHeight="601.0" prefWidth="343.0" />
+                                             </content>
+                                          </TitledPane>
+                                          <TitledPane text="Automated Files">
+                                             <content>
+                                                <ListView fx:id="Tab3ListViewAutoFiles" maxHeight="1.7976931348623157E308" prefHeight="601.0" prefWidth="343.0" />
+                                             </content>
+                                          </TitledPane>
+                                       </items>
+                                    </SplitPane>
+                                 </children>
+                              </VBox>
+                              <VBox>
+                                 <children>
+                                    <AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308">
+                                       <children>
+                                          <Label alignment="CENTER" contentDisplay="CENTER" text="Automated Tests" AnchorPane.bottomAnchor="25.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="25.0">
+                                             <font>
+                                                <Font name="System Bold" size="20.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                    </AnchorPane>
+                                    <HBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" VBox.vgrow="ALWAYS">
+                                       <children>
+                                          <VBox maxHeight="1.7976931348623157E308" prefWidth="200.0">
+                                             <children>
+                                                <CheckBox fx:id="Tab3CheckBoxCreateNew" mnemonicParsing="false" text="Create New Files?">
+                                                   <padding>
+                                                      <Insets bottom="5.0" top="5.0" />
+                                                   </padding>
+                                                </CheckBox>
+                                                <Label maxWidth="1.7976931348623157E308" text="Number of Numbers">
+                                                   <VBox.margin>
+                                                      <Insets />
+                                                   </VBox.margin>
+                                                </Label>
+                                                <Spinner fx:id="Tab3SpinnerNumOfNum" editable="true" maxWidth="1.7976931348623157E308">
+                                                   <VBox.margin>
+                                                      <Insets bottom="5.0" />
+                                                   </VBox.margin>
+                                                </Spinner>
+                                                <Label maxWidth="1.7976931348623157E308" text="Maxium Value of each Number">
+                                                   <VBox.margin>
+                                                      <Insets />
+                                                   </VBox.margin>
+                                                </Label>
+                                                <Spinner fx:id="Tab3SpinnerMaxVal" editable="true" maxWidth="1.7976931348623157E308">
+                                                   <VBox.margin>
+                                                      <Insets bottom="5.0" />
+                                                   </VBox.margin>
+                                                </Spinner>
+                                                <Label maxWidth="1.7976931348623157E308" text="Number of Files">
+                                                   <VBox.margin>
+                                                      <Insets />
+                                                   </VBox.margin>
+                                                </Label>
+                                                <Spinner fx:id="Tab3SpinnerNumOfFiles" editable="true" maxWidth="1.7976931348623157E308">
+                                                   <VBox.margin>
+                                                      <Insets bottom="5.0" />
+                                                   </VBox.margin>
+                                                </Spinner>
+                                                <Label maxWidth="1.7976931348623157E308" text="Base Name of File(s)">
+                                                   <VBox.margin>
+                                                      <Insets />
+                                                   </VBox.margin>
+                                                </Label>
+                                                <TextField fx:id="Tab3TextFieldFileName" alignment="CENTER" maxWidth="1.7976931348623157E308" promptText="File Name">
+                                                   <VBox.margin>
+                                                      <Insets bottom="5.0" />
+                                                   </VBox.margin>
+                                                </TextField>
+                                                <CheckBox fx:id="Tab3CheckBoxInsertion" mnemonicParsing="false" text="Insertion Sort">
+                                                   <padding>
+                                                      <Insets bottom="5.0" top="5.0" />
+                                                   </padding>
+                                                </CheckBox>
+                                                <CheckBox fx:id="Tab3CheckBoxSelection" mnemonicParsing="false" text="Selection Sort">
+                                                   <padding>
+                                                      <Insets bottom="5.0" top="5.0" />
+                                                   </padding>
+                                                </CheckBox>
+                                                <CheckBox fx:id="Tab3CheckBoxBubble" mnemonicParsing="false" text="Bubble Sort">
+                                                   <padding>
+                                                      <Insets bottom="5.0" top="5.0" />
+                                                   </padding>
+                                                </CheckBox>
+                                                <CheckBox fx:id="Tab3CheckBoxOptimizedBubble" mnemonicParsing="false" text="Optimized Bubble Sort">
+                                                   <padding>
+                                                      <Insets bottom="5.0" top="5.0" />
+                                                   </padding>
+                                                </CheckBox>
+                                                <CheckBox fx:id="Tab3CheckBoxMerge" mnemonicParsing="false" text="Merge Sort">
+                                                   <padding>
+                                                      <Insets bottom="5.0" top="5.0" />
+                                                   </padding>
+                                                </CheckBox>
+                                                <CheckBox fx:id="Tab3CheckBoxQuick" mnemonicParsing="false" text="Quick Sort">
+                                                   <padding>
+                                                      <Insets bottom="5.0" top="5.0" />
+                                                   </padding>
+                                                </CheckBox>
+                                                <CheckBox fx:id="Tab3CheckBoxHeap" mnemonicParsing="false" text="Heap Sort">
+                                                   <padding>
+                                                      <Insets bottom="5.0" top="5.0" />
+                                                   </padding>
+                                                </CheckBox>
+                                                <CheckBox fx:id="Tab3CheckBoxGnome" mnemonicParsing="false" text="Gnome Sort">
+                                                   <padding>
+                                                      <Insets bottom="5.0" top="5.0" />
+                                                   </padding>
+                                                </CheckBox>
+                                                <Button fx:id="Tab3ButtonAction" maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Create File">
+                                                   <VBox.margin>
+                                                      <Insets bottom="4.0" left="20.0" right="20.0" top="4.0" />
+                                                   </VBox.margin>
+                                                </Button>
+                                             </children>
+                                             <padding>
+                                                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                             </padding>
+                                          </VBox>
+                                          <TextArea fx:id="Tab3TextAreaFileViewer" prefHeight="200.0" prefWidth="200.0" promptText="File Viewer" wrapText="true" HBox.hgrow="ALWAYS">
+                                             <HBox.margin>
+                                                <Insets bottom="5.0" right="5.0" top="5.0" />
+                                             </HBox.margin>
+                                          </TextArea>
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                           </items>
+                        </SplitPane>
+                     </children>
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                  </AnchorPane>
+               </content>
+            </Tab>
+            <Tab closable="false" text="Files">
+               <content>
+                  <AnchorPane minHeight="0.0" minWidth="0.0">
+                     <children>
+                        <SplitPane dividerPositions="0.2" layoutX="10.0" layoutY="10.0" maxWidth="1.7976931348623157E308" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <items>
+                              <VBox prefWidth="250.0">
+                                 <children>
+                                    <SplitPane dividerPositions="0.5" orientation="VERTICAL">
+                                       <items>
+                                          <TitledPane text="User Files">
+                                             <content>
+                                                <ListView fx:id="userFiles11" maxHeight="1.7976931348623157E308" prefHeight="601.0" prefWidth="343.0" />
+                                             </content>
+                                          </TitledPane>
+                                          <TitledPane text="Automated Files">
+                                             <content>
+                                                <ListView fx:id="userFiles113" maxHeight="1.7976931348623157E308" prefHeight="601.0" prefWidth="343.0" />
+                                             </content>
+                                          </TitledPane>
+                                       </items>
+                                    </SplitPane>
+                                 </children>
+                              </VBox>
+                              <Pane>
+                                 <children>
+                                    <Label text="Main Field">
+                                       <padding>
+                                          <Insets left="50.0" />
+                                       </padding>
+                                    </Label>
+                                 </children>
+                              </Pane>
+                           </items>
+                        </SplitPane>
+                     </children>
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                  </AnchorPane>
+               </content>
+            </Tab>
+            <Tab closable="false" text="Graphs">
+               <content>
+                  <AnchorPane minHeight="0.0" minWidth="0.0">
+                     <children>
+                        <SplitPane dividerPositions="0.2" layoutX="10.0" layoutY="10.0" maxWidth="1.7976931348623157E308" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                           <items>
+                              <VBox prefWidth="250.0">
+                                 <children>
+                                    <TitledPane text="CSV Files">
+                                       <content>
+                                          <ListView fx:id="userFiles113" maxHeight="1.7976931348623157E308" prefHeight="601.0" prefWidth="343.0" />
+                                       </content>
+                                    </TitledPane>
+                                 </children>
+                              </VBox>
+                              <Pane>
+                                 <children>
+                                    <Label text="Main Field">
+                                       <padding>
+                                          <Insets left="50.0" />
+                                       </padding>
+                                    </Label>
+                                 </children>
+                              </Pane>
+                           </items>
+                        </SplitPane>
+                     </children>
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                  </AnchorPane>
+               </content>
+            </Tab>
+            <Tab closable="false" text="Settings">
+              <content>
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+              </content>
+            </Tab>
+        </tabs>
+      </TabPane>
+      <Separator prefWidth="200.0">
+         <VBox.margin>
+            <Insets left="5.0" right="5.0" />
+         </VBox.margin>
+      </Separator>
+      <HBox>
+         <children>
+            <ProgressBar fx:id="progressBar" maxWidth="1.7976931348623157E308" progress="0.0" HBox.hgrow="ALWAYS">
+               <HBox.margin>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </HBox.margin>
+            </ProgressBar>
+            <Label fx:id="statusLabel" text="Status: " HBox.hgrow="NEVER">
+               <HBox.margin>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </HBox.margin>
+            </Label>
+         </children>
+      </HBox>
+   </children>
+</VBox>

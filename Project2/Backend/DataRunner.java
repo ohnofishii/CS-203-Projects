@@ -1,0 +1,150 @@
+/*
+* By Jake Escala & Alessandro Nguyen
+* CS203
+* Fall 26
+* Project Activity #2
+*/
+package Project2.Backend;
+
+import Project2.Algorithms.Search.search; // importing search functions
+import Project2.Algorithms.Sort.sort; // importing sort functions
+
+import java.io.IOException; // for java exceptions
+import java.util.ArrayList; 
+import java.util.Arrays; 
+import java.util.List;
+import java.util.Random;
+
+public class DataRunner {
+    private sort sorter = new sort(); // Create the sort object to call upon sort functions
+    private search searcher = new search(); // Create the search object to call upon search functions
+
+    // Creating an array constant for the names of sort and search algorithms. Will be used to utilize switch case statements 
+    // (especially during the auto testing portion)
+    public static final String[] SORT_NAMES = {
+        "Selection Sort",
+        "Bubble Sort",
+        "Optimized Bubble Sort",
+        "Insertion Sort",
+        "Merge Sort",
+        "Quick Sort",
+        "Heap Sort"
+    };
+
+    public static final String[] SEARCH_NAMES = {
+        "Sequential Search",
+        "Binary Search (Iterative)",
+        "Binary Search (Recursive)"
+    };
+
+    // MANUAL TESTING STUFF
+
+    // Desc: A function to run the sorting algorithms
+    // Input: 1.Requested algorithm to run, the data to use, worse/best/average, path to dump results
+    // Output: The data results of requested sorting algorithm to analyze
+    public DataResults runSort(String algoName, int[] originalData, String caseType, String saveOutputPath) throws IOException {
+        // Clone the array so the original stays untouched for other algorithms
+        int[] copy = Arrays.copyOf(originalData, originalData.length); // generate a copy of the original data to not interfere with when sorting through
+
+        long startTime = System.nanoTime(); // start the timer it takes to run algorithm
+        switch (algoName) {
+            case "Selection Sort":        sorter.selectionSort(copy); break;
+            case "Bubble Sort":           sorter.bubbleSort(copy); break;
+            case "Optimized Bubble Sort": sorter.optimizedBubbleSort(copy); break;
+            case "Insertion Sort":        sorter.insertionSort(copy); break;
+            case "Merge Sort":            sorter.mergeSort(copy); break;
+            case "Quick Sort":            sorter.quickSort(copy); break;
+            case "Heap Sort":             sorter.heapSort(copy); break;
+            default: throw new IllegalArgumentException("Unknown sort: " + algoName);
+        }
+        long endTime = System.nanoTime(); // switch-case done; end timer
+
+        // Save sorted output if a file path was provided
+        if (saveOutputPath != null && !saveOutputPath.isEmpty()) {
+            FileManager.saveArray(copy, saveOutputPath);
+        }
+
+        return new DataResults(algoName, caseType, copy.length, sorter.getCount(), endTime - startTime, -2);
+    }
+
+    // Desc: A function to run the searching algorithms
+    // Input: 1.Requested algorithm to run, the data to use, number to find, worst/best/average
+    // Output: The data results of requested search algorithm to analyze
+    public DataResults runSearch(String algoName, int[] originalData, int target, String caseType) {
+        int[] copy = Arrays.copyOf(originalData, originalData.length);
+
+        // Binary search requires a sorted array (sort outside the timer)
+        if (algoName.startsWith("Binary")) {
+            Arrays.sort(copy); // using built in sort function to utilize a sorted array
+        }
+
+        long startTime = System.nanoTime(); // start the timer it takes to run algorithm
+        int foundIndex;
+        switch (algoName) {
+            case "Sequential Search":         foundIndex = searcher.sequentialSearch(copy, target); break;
+            case "Binary Search (Iterative)": foundIndex = searcher.binarySearchIterative(copy, target); break;
+            case "Binary Search (Recursive)": foundIndex = searcher.binarySearchRecursive(copy, target); break;
+            default: throw new IllegalArgumentException("Unknown search: " + algoName);
+        }
+        long endTime = System.nanoTime(); // switch-case statement done; end timer
+
+        return new DataResults(algoName, caseType, copy.length, searcher.getCount(), endTime - startTime, foundIndex);
+    }
+
+    // AUTO TESTING STUFF
+
+    // Desc: A function to call to automate running all the test cases
+    // Input: The requested array of input sizes to generate data by, the folder to dump the data, the CSV file location to be dumped
+    // Output:
+    public List<DataResults> runAutoSuite(int[] sizes, String inputFolder, String csvPath) throws IOException {
+        List<DataResults> results = new ArrayList<>(); // an array list to store data results
+
+        for (int size : sizes) { // the for-each to apply to all input sized for analysis
+            // Generate and save the 3 datasets for this size
+            int[] randomArr = DataGenerator.generateRandom(size);
+            int[] ascArr = DataGenerator.generateAscending(size);
+            int[] descArr = DataGenerator.generateDescending(size);
+
+            // dump the generated data into a .txt if input folder exists
+            if (inputFolder != null && !inputFolder.isEmpty()) {
+                FileManager.saveArray(randomArr, inputFolder + "/input_random_" + size + ".txt");
+                FileManager.saveArray(ascArr, inputFolder + "/input_ascending_" + size + ".txt");
+                FileManager.saveArray(descArr, inputFolder + "/input_descending_" + size + ".txt");
+            }
+
+            // Test all sorting algorithms on all 3 cases
+            for (String sortName : SORT_NAMES) {
+                results.add(runSort(sortName, randomArr, "RANDOM", null));
+                results.add(runSort(sortName, ascArr, "ASCENDING", null));
+                results.add(runSort(sortName, descArr, "DESCENDING", null));
+            }
+
+            // Test Sequential Search (Best = first element, Avg = middle, Worst = -1)
+            int seqAvgCaseTarget = ascArr[size / 2]; // middle element
+            int seqBestCaseTarget = ascArr[0]; // first element
+            int seqWorstCaseTarget = -1; // does not exist
+            results.add(runSearch("Sequential Search", ascArr, ascArr[0], "BEST"));
+            results.add(runSearch("Sequential Search", ascArr, ascArr[size / 2], "AVERAGE"));
+            results.add(runSearch("Sequential Search", ascArr, -1, "WORST"));
+
+            // Test Binary Searches 
+            Random rand = new Random();
+            int randomIndex = rand.nextInt(size);
+            int binaryAvgCaseTarget = ascArr[randomIndex]; // randomly selected element
+            int binaryBestCaseTarget = ascArr[size / 2]; // middle element
+            int binaryWorstCaseTarget = -1; // does not exist
+            for (String binName : new String[]{"Binary Search (Iterative)", "Binary Search (Recursive)"}) {
+                results.add(runSearch(binName, ascArr, binaryAvgCaseTarget, "BEST"));
+                results.add(runSearch(binName, ascArr, binaryBestCaseTarget, "AVERAGE"));
+                results.add(runSearch(binName, ascArr, binaryWorstCaseTarget, "WORST"));
+            }
+        }
+
+        // Export everything to CSV
+        if (csvPath != null && !csvPath.isEmpty()) {
+            FileManager.saveCsv(results, csvPath);
+        }
+
+        return results;
+    }
+}

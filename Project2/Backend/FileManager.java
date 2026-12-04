@@ -21,11 +21,14 @@ public class FileManager {
     // Input: The array to be converted to .txt and file path to be saved at
     // Output: A .txt created at designated file path.
     public static void saveArray(int[] arr, String filePath) throws IOException {
-        createFolderIfNeeded(filePath); // if folder to deposit does not exist, create it
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
-            for (int num : arr) { // putting a number on every new line
-                writer.write(Integer.toString(num));
-                writer.newLine();
+        // Step 1: Make sure the dump location exists.
+        createMissingFolder(filePath); // if folder to deposit does not exist, create it
+        // Step 2: Write out the array's values into a .txt
+        // Creating a buffered writer and using it to write the numbers
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(filePath))) {
+            for (int num : arr) { // for every number in the array, do the following below:
+                bw.write(Integer.toString(num)); // convert and write the int array number to string for .txt.
+                bw.newLine(); // go to new line
             }
         }
     }
@@ -34,17 +37,21 @@ public class FileManager {
     // Input: The .txt's location in the files
     // Output: A parsed .txt to an array that can be used to analyze
     public static int[] loadArray(String filePath) throws IOException {
-        List<Integer> list = new ArrayList<>(); // creating an array list to store the read integers
-        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
-            String line = reader.readLine();
-            while ((line) != null) { // reading line by line in the .txt file
-                line = line.trim(); // making sure to not capture any whitespace
+        // Creating an array list to store the read integers
+        // will use .size function of it to create the correctly sized array
+        List<Integer> list = new ArrayList<>(); 
+        // Creating a buffered reader and using it to read the numbers
+        try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
+            String line;
+            // Go line by line in the .txt and put into array list.
+            while ((line = br.readLine()) != null) { // reading line by line in the .txt file
                 if (!line.isEmpty()) {
-                    list.add(Integer.parseInt(line)); // turn the read number in the .txt into a stored number in the array list
+                    list.add(Integer.parseInt(line)); // store in the array list after reading
                 }
             }
         }
 
+        // Turning the array list into an int[]
         int[] arr = new int[list.size()]; // create an array based on the array list's size
         for (int i = 0; i < list.size(); i++) {
             arr[i] = list.get(i); // assign all array list's numbers into an array positon
@@ -54,23 +61,27 @@ public class FileManager {
 
     // Exports all collected BenchmarkResults to a CSV file
     public static void saveCsv(List<DataResults> results, String filePath) throws IOException {
-        createFolderIfNeeded(filePath);
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
-            writer.write(DataResults.getCsvHeader());
-            writer.newLine();
+        // Step 1: Make sure the dump location exists.
+        createMissingFolder(filePath);
+        // Step 2: Write out the array's values into a .txt
+        // Creating a buffered writer and using it to write the CSV out
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(filePath))) {
+            bw.write(DataResults.getCsvHeader()); // writing out the header of the file
+            bw.newLine(); // go to new line
+            // for every piece of data that was collected, we will write it below the header
             for (DataResults res : results) {
-                writer.write(res.toCsvRow());
-                writer.newLine();
+                bw.write(res.toCsvRow()); // wriitng out results
+                bw.newLine(); // go to new line of next results
             }
         }
     }
 
-    // Helper: creates parent folders (like "data/inputs") if they don't exist yet
-    private static void createFolderIfNeeded(String filePath) {
+    // helper: creates parent folders if they don't exist yet
+    private static void createMissingFolder(String filePath) {
         File file = new File(filePath);
-        File parent = file.getParentFile();
+        File parent = file.getParentFile(); // going up the directory to find the file's parent
         if (parent != null && !parent.exists()) {
-            parent.mkdirs();
+            parent.mkdirs(); // make the directory
         }
     }
 }

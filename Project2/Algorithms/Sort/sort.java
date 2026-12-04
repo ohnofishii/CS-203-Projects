@@ -6,7 +6,6 @@
 */
 package Project2.Algorithms.Sort;
 
-// TODO: add a timer to track the time it takes to execute (probably somehting outside this file that will manage it)
 public class sort {
     private int count;
 

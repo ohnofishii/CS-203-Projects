@@ -122,21 +122,20 @@ public class DataRunner {
             // Test Sequential Search (Best = first element, Avg = middle, Worst = -1)
             int seqAvgCaseTarget = ascArr[size / 2]; // middle element
             int seqBestCaseTarget = ascArr[0]; // first element
-            int seqWorstCaseTarget = -1; // does not exist
-            results.add(runSearch("Sequential Search", ascArr, ascArr[0], "BEST"));
-            results.add(runSearch("Sequential Search", ascArr, ascArr[size / 2], "AVERAGE"));
-            results.add(runSearch("Sequential Search", ascArr, -1, "WORST"));
+            int searchWorstCaseTarget = -1; // does not exist
+            results.add(runSearch("Sequential Search", ascArr, seqBestCaseTarget, "BEST"));
+            results.add(runSearch("Sequential Search", ascArr, seqAvgCaseTarget, "AVERAGE"));
+            results.add(runSearch("Sequential Search", ascArr, searchWorstCaseTarget, "WORST"));
 
             // Test Binary Searches 
             Random rand = new Random();
             int randomIndex = rand.nextInt(size);
             int binaryAvgCaseTarget = ascArr[randomIndex]; // randomly selected element
             int binaryBestCaseTarget = ascArr[size / 2]; // middle element
-            int binaryWorstCaseTarget = -1; // does not exist
             for (String binName : new String[]{"Binary Search (Iterative)", "Binary Search (Recursive)"}) {
                 results.add(runSearch(binName, ascArr, binaryAvgCaseTarget, "BEST"));
                 results.add(runSearch(binName, ascArr, binaryBestCaseTarget, "AVERAGE"));
-                results.add(runSearch(binName, ascArr, binaryWorstCaseTarget, "WORST"));
+                results.add(runSearch(binName, ascArr, searchWorstCaseTarget, "WORST"));
             }
         }
 

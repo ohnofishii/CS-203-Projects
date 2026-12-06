@@ -75,6 +75,16 @@ public class FileManager {
             }
         }
     }
+    public static void createEmptyCSV(String filePath) throws IOException {
+        // Step 1: Make sure the dump location exists.
+        createMissingFolder(filePath);
+        // Step 2: createFile
+        // Creating a buffered writer and using it to write the CSV out
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(filePath))) {
+            bw.write(DataResults.getCsvHeader()); // writing out the header of the file
+            bw.newLine(); // go to new line
+        }
+    }
 
     // helper: creates parent folders if they don't exist yet
     private static void createMissingFolder(String filePath) {

@@ -4,6 +4,7 @@
 * Fall 26
 * Project Activity #2
 */
+
 package Project2.GUI;
 
 import Project2.Backend.DataResults;
@@ -11,7 +12,9 @@ import Project2.Backend.DataRunner;
 import Project2.Backend.DataGenerator;
 import Project2.Backend.FileManager;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.chart.LineChart;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
@@ -19,9 +22,10 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.control.Spinner;
 import javafx.scene.control.SpinnerValueFactory;
-import javafx.scene.control.Tab;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.ToggleButton;
 
 import java.io.File;
 import java.io.IOException;
@@ -35,140 +39,214 @@ public class MainController {
     private final String AUTO_FILES_DIR = "data/inputs";
 
     @FXML
-    private Tab Graphs;
+    private ToggleGroup SortOrSearch;
 
-    // Tab 1: Create a Test File
     @FXML
     private Button Tab1ButtonAction;
+
     @FXML
-    private ListView<String> Tab1ListViewAutoFiles;
+    private Button Tab1ButtonAction2;
+
+    @FXML
+    private ListView<String> Tab1ListViewCSVFiles;
+
     @FXML
     private ListView<String> Tab1ListViewUserFiles;
+
     @FXML
     private Spinner<Integer> Tab1SpinnerMaxVal;
-    @FXML
-    private Spinner<Integer> Tab1SpinnerNumOfFiles;
+
     @FXML
     private Spinner<Integer> Tab1SpinnerNumOfNum;
+
     @FXML
     private TextArea Tab1TextAreaFileViewer;
+
     @FXML
     private TextField Tab1TextFieldFileName;
 
-    // Tab 2: Use a Test File
+    @FXML
+    private TextField Tab1TextFieldFileNameCSV;
+
     @FXML
     private Button Tab2ButtonAction;
+
     @FXML
     private CheckBox Tab2CheckBoxBubble;
-    @FXML
-    private CheckBox Tab2CheckBoxGnome;
+
     @FXML
     private CheckBox Tab2CheckBoxHeap;
+
     @FXML
     private CheckBox Tab2CheckBoxInsertion;
+
     @FXML
     private CheckBox Tab2CheckBoxMerge;
+
     @FXML
     private CheckBox Tab2CheckBoxOptimizedBubble;
+
     @FXML
     private CheckBox Tab2CheckBoxQuick;
+
     @FXML
     private CheckBox Tab2CheckBoxSelection;
+
     @FXML
-    private ListView<String> Tab2ListViewAutoFiles;
+    private ListView<String> Tab2ListViewCSVFiles;
+
     @FXML
     private ListView<String> Tab2ListViewUserFiles;
+
     @FXML
     private TextArea Tab2TextAreaFileViewer;
+
     @FXML
     private TextField Tab2TextFieldFileName;
 
-    // Tab 3: Automated Tests
+    @FXML
+    private TextField Tab2TextFieldFileNameCSV;
+
     @FXML
     private Button Tab3ButtonAction;
+
     @FXML
     private CheckBox Tab3CheckBoxBubble;
-    @FXML
-    private CheckBox Tab3CheckBoxCreateNew;
-    @FXML
-    private CheckBox Tab3CheckBoxGnome;
+
     @FXML
     private CheckBox Tab3CheckBoxHeap;
+
     @FXML
     private CheckBox Tab3CheckBoxInsertion;
+
     @FXML
     private CheckBox Tab3CheckBoxMerge;
+
     @FXML
     private CheckBox Tab3CheckBoxOptimizedBubble;
+
     @FXML
     private CheckBox Tab3CheckBoxQuick;
+
     @FXML
     private CheckBox Tab3CheckBoxSelection;
+
     @FXML
-    private ListView<String> Tab3ListViewAutoFiles;
+    private ListView<String> Tab3ListViewCSVFiles;
+
     @FXML
-    private ListView<String> Tab3ListViewUserFiles;
+    private Spinner<Integer> Tab3SpinnerMax;
+
     @FXML
     private Spinner<Integer> Tab3SpinnerMaxVal;
+
     @FXML
-    private Spinner<Integer> Tab3SpinnerNumOfFiles;
+    private Spinner<Integer> Tab3SpinnerMin;
+
     @FXML
-    private Spinner<Integer> Tab3SpinnerNumOfNum;
+    private Spinner<Integer> Tab3SpinnerNumOfTests;
+
     @FXML
     private TextArea Tab3TextAreaFileViewer;
-    @FXML
-    private TextField Tab3TextFieldFileName;
 
-    // Status Bar & Other Lists
+    @FXML
+    private TextField Tab3TextFieldFileNameCSV;
+
+    @FXML
+    private ListView<String> Tab4ListViewCSVFiles;
+
+    @FXML
+    private ListView<String> Tab4ListViewUserFiles;
+
+    @FXML
+    private ListView<String> Tab4ListViewUserOutput;
+
+    @FXML
+    private ListView<String> Tab5ListViewCSVFiles;
+
+    @FXML
+    private LineChart<?, ?> TabGraphLineChart;
+
+    @FXML
+    private ToggleButton TabGraphsToggle;
+    
+    @FXML
+    private Button TabSearchButtonAction;
+
+    @FXML
+    private CheckBox TabSearchCheckBoxBinary;
+
+    @FXML
+    private CheckBox TabSearchCheckBoxBinaryRec;
+
+    @FXML
+    private CheckBox TabSearchCheckBoxSequential;
+
+    @FXML
+    private CheckBox TabSearchCheckBoxSequentialRec;
+
+    @FXML
+    private ListView<String> TabSearchListViewCSVFiles;
+
+    @FXML
+    private ListView<String> TabSearchListViewUserFiles;
+
+    @FXML
+    private TextArea TabSearchTextAreaFileViewer;
+
+    @FXML
+    private TextField TabSearchTextFieldFileName;
+
+    @FXML
+    private TextField TabSearchTextFieldFileNameCSV;
+
     @FXML
     private ProgressBar progressBar;
+
     @FXML
     private Label statusLabel;
-    @FXML
-    private ListView<String> userFiles11;
-    @FXML
-    private ListView<String> userFiles113;
 
     @FXML
-    public void initialize() {
-        // Set up Tab 1 Spinners (min, max, initialValue, step)
-        // TODO: Determine a better value to put on these spinners
-        Tab1SpinnerNumOfNum.setValueFactory(
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(100_000, 100_000_000, 1000, 100));
-        Tab1SpinnerMaxVal.setValueFactory(
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(10, 100_000_000, 10000, 100));
-        Tab1SpinnerNumOfFiles.setValueFactory(
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 50, 1, 1));
-
-        // Set up Tab 3 Spinners
-        Tab3SpinnerNumOfNum.setValueFactory(
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 1_000_000, 1000, 100));
-        Tab3SpinnerMaxVal.setValueFactory(
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(10, 10_000_000, 10000, 100));
-        Tab3SpinnerNumOfFiles.setValueFactory(
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 50, 1, 1));
-
-        // Listen for user clicking on buttons
-        Tab1ButtonAction.setOnAction(event -> createFileButton());
-        Tab2ButtonAction.setOnAction(event -> createTestFile());
-        Tab3ButtonAction.setOnAction(event -> autoTestCreateFileButton());
-
-        // Clicking a file in Tab 2 fills the filename box automatically
-        Tab2ListViewUserFiles.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
-            if (newVal != null) {
-                Tab2TextFieldFileName.setText(newVal);
-            }
-        });
-
-        refreshFileLists();
-        statusLabel.setText("Status: Ready");
+    void TabGraphsToggleAction(ActionEvent event) {
+        //TODO: Graphs Tab toggle button
     }
 
-    // creating a test file
+    // Tab 3: auto test
+    @FXML
+    private void autoTestCreateFileButton() {
+        try {
+            statusLabel.setText("Status: Running automated suite...");
+            int[] sizes = { 100, 1000, 5000, 10000 };
+            List<DataResults> results = runner.runAutoSuite(sizes, AUTO_FILES_DIR, "data/results.csv");
+
+            StringBuilder output = new StringBuilder();
+            output.append("Automated Suite Complete! Saved to data/results.csv\n");
+            output.append("Total tests run: ").append(results.size()).append("\n\n");
+            output.append(DataResults.getCsvHeader()).append("\n");
+
+            for (DataResults res : results) {
+                output.append(res.toCsvRow()).append("\n");
+            }
+
+            Tab3TextAreaFileViewer.setText(output.toString());
+            refreshFileLists();
+            progressBar.setProgress(1.0);
+            statusLabel.setText("Status: Auto suite complete.");
+        } catch (IOException e) {
+            statusLabel.setText("Status: Error running auto suite - " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    void createCSVButton(ActionEvent event) {
+        //TODO: Generate and save the CSV here.
+    }
+
+        // creating a test file
     @FXML
     private void createFileButton() {
         int count = Tab1SpinnerNumOfNum.getValue();
-        int numFiles = Tab1SpinnerNumOfFiles.getValue();
         String baseName = Tab1TextFieldFileName.getText().trim();
 
         if (baseName.isEmpty()) {
@@ -178,21 +256,15 @@ public class MainController {
 
         try {
             StringBuilder log = new StringBuilder();
-            for (int i = 1; i <= numFiles; i++) {
-                String fileName;
-                if (numFiles == 1) {
-                    fileName = baseName + ".txt";
-                } else {
-                    fileName = baseName + "_" + i + ".txt";
-                }
 
-                String fullPath = USER_FILES_DIR + "/" + fileName;
-                int[] data = DataGenerator.generateRandom(count);
-                FileManager.saveArray(data, fullPath);
+            String fileName = baseName + ".txt";
 
-                log.append("Created: ").append(fullPath)
-                        .append(" (").append(count).append(" numbers)\n");
-            }
+            String fullPath = USER_FILES_DIR + "/" + fileName;
+            int[] data = DataGenerator.generateRandom(count);
+            FileManager.saveArray(data, fullPath);
+
+            log.append("Created: ").append(fullPath)
+                    .append(" (").append(count).append(" numbers)\n");
 
             Tab1TextAreaFileViewer.setText(log.toString());
             refreshFileLists();
@@ -202,6 +274,11 @@ public class MainController {
             statusLabel.setText("Status: Error saving file - " + e.getMessage());
             e.printStackTrace();
         }
+    }
+
+    @FXML
+    void createFileButtonSearch(ActionEvent event) {
+        //TODO: Load the selected file, run the chosen searches, and show/save results.
     }
 
     // Tab 2: using a test file
@@ -255,37 +332,44 @@ public class MainController {
         }
     }
 
-    // Tab 3: auto test
     @FXML
-    private void autoTestCreateFileButton() {
-        try {
-            statusLabel.setText("Status: Running automated suite...");
-            int[] sizes = { 100, 1000, 5000, 10000 };
-            List<DataResults> results = runner.runAutoSuite(sizes, AUTO_FILES_DIR, "data/results.csv");
+    public void initialize() {
+        // Set up Tab 1 Spinners (min, max, initialValue, step)
+        // TODO: Determine a better value to put on these spinners
+        Tab1SpinnerMaxVal.setValueFactory(
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(10, 100_000_000, 10000, 100));
+        Tab1SpinnerNumOfNum.setValueFactory(
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 100_000_000, 1000, 100));
 
-            StringBuilder output = new StringBuilder();
-            output.append("Automated Suite Complete! Saved to data/results.csv\n");
-            output.append("Total tests run: ").append(results.size()).append("\n\n");
-            output.append(DataResults.getCsvHeader()).append("\n");
+        // Set up Tab 3 Spinners
+        Tab3SpinnerMin.setValueFactory(
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 99_999_999, 10, 100));
+        Tab3SpinnerMax.setValueFactory(
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 100_000_000, 1000, 100));
+        Tab3SpinnerNumOfTests.setValueFactory(
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 1_000_000, 100, 100));
+        Tab3SpinnerMaxVal.setValueFactory(
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(10, 10_000_000, 1000, 100));
 
-            for (DataResults res : results) {
-                output.append(res.toCsvRow()).append("\n");
+        // Listen for user clicking on buttons
+        Tab1ButtonAction.setOnAction(event -> createFileButton());
+        Tab2ButtonAction.setOnAction(event -> createTestFile());
+        Tab3ButtonAction.setOnAction(event -> autoTestCreateFileButton());
+
+        // Clicking a file in Tab 2 fills the filename box automatically
+        Tab2ListViewUserFiles.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal != null) {
+                Tab2TextFieldFileName.setText(newVal);
             }
+        });
 
-            Tab3TextAreaFileViewer.setText(output.toString());
-            refreshFileLists();
-            progressBar.setProgress(1.0);
-            statusLabel.setText("Status: Auto suite complete.");
-        } catch (IOException e) {
-            statusLabel.setText("Status: Error running auto suite - " + e.getMessage());
-            e.printStackTrace();
-        }
+        refreshFileLists();
+        statusLabel.setText("Status: Ready");
     }
 
     // Helper: refreshing the file list on the side to keep it updated
     private void refreshFileLists() {
-        loadFolderIntoLists(USER_FILES_DIR, Tab1ListViewUserFiles, Tab2ListViewUserFiles, Tab3ListViewUserFiles);
-        loadFolderIntoLists(AUTO_FILES_DIR, Tab1ListViewAutoFiles, Tab2ListViewAutoFiles, Tab3ListViewAutoFiles);
+        loadFolderIntoLists(USER_FILES_DIR, Tab1ListViewUserFiles, Tab2ListViewUserFiles);
     }
 
     @SafeVarargs
@@ -314,4 +398,5 @@ public class MainController {
             }
         }
     }
+
 }

@@ -59,6 +59,7 @@ public class FileManager {
         return arr; // output the array
     }
 
+    //TODO: currently rewites all data in CSV, change to add data
     // Exports all collected BenchmarkResults to a CSV file
     public static void saveCsv(List<DataResults> results, String filePath) throws IOException {
         // Step 1: Make sure the dump location exists.

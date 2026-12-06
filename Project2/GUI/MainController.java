@@ -194,6 +194,9 @@ public class MainController {
     private ListView<String> TabSearchListViewUserFiles;
 
     @FXML
+    private Spinner<Integer> TabSearchSpinnerTarget;
+
+    @FXML
     private TextArea TabSearchTextAreaFileViewer;
 
     @FXML
@@ -344,8 +347,51 @@ public class MainController {
     }
 
     @FXML
-    void createFileButtonSearch(ActionEvent event) {
-        //TODO: Load the selected file, run the chosen searches, and show/save results.
+    void createFileButtonSearch() {
+        //get file name from user input
+        String fileName = TabSearchTextFieldFileName.getText().trim();
+        if (fileName.isEmpty()) {
+            statusLabel.setText("Status: Select or enter a file name.");
+            return;
+        }
+
+        //get selected searching algorithms
+        List<String> selectedSorts = new ArrayList<>();
+        if (TabSearchCheckBoxSequential.isSelected())
+            selectedSorts.add("Sequential Search (Iterative)");
+        if (TabSearchCheckBoxSequentialRec.isSelected())
+            selectedSorts.add("Sequential Search (Recursive)");
+        if (TabSearchCheckBoxBinary.isSelected())
+            selectedSorts.add("Binary Search (Iterative)");
+        if (TabSearchCheckBoxBinaryRec.isSelected())
+            selectedSorts.add("Binary Search (Recursive)");
+
+        if (selectedSorts.isEmpty()) {
+            statusLabel.setText("Status: Check at least one algorithm.");
+            return;
+        }
+
+        try {
+            int[] data = FileManager.loadArray(SORTED_FILES_DIR + "/" + fileName);
+            StringBuilder output = new StringBuilder();
+            output.append("Results for ").append(fileName).append(" (n = ").append(data.length).append(")\n");
+            output.append("------------------------------------------------------------\n");
+
+            for (String algo : selectedSorts) {
+                DataResults res = runner.runSearch(algo, data, TabSearchSpinnerTarget.getValue(), null);
+                output.append(String.format("%-22s | Comparisons: %-10d | Time: %.4f ms\n",
+                        res.getAlgorithmName(), res.getComparisons(), res.getmilliSec()));
+            }
+
+            TabSearchTextAreaFileViewer.setText(output.toString());
+            progressBar.setProgress(1.0);
+            statusLabel.setText("Status: Tests complete.");
+        } catch (IOException e) {
+            statusLabel.setText("Status: Could not load file - " + e.getMessage());
+            e.printStackTrace();
+        }
+
+        //TODO: add output to csvFile
     }
 
     // Tab 2: using a test file
@@ -397,6 +443,9 @@ public class MainController {
             statusLabel.setText("Status: Could not load file - " + e.getMessage());
             e.printStackTrace();
         }
+
+        
+        //TODO: add output to CSV FILE
     }
 
     @FXML
@@ -404,9 +453,13 @@ public class MainController {
         // Set up Tab 1 Spinners (min, max, initialValue, step)
         // TODO: Determine a better value to put on these spinners
         Tab1SpinnerMaxVal.setValueFactory(
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(10, 100_000_000, 10000, 100));
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 100_000_000, 10000, 100));
         Tab1SpinnerNumOfNum.setValueFactory(
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 100_000_000, 1000, 100));
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(2, 100_000_000, 1000, 100));
+        
+        //Set up Tab search Spinners
+        TabSearchSpinnerTarget.setValueFactory(
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 100_000_000, 1, 1));
 
         // Set up Tab 3 Spinners
         Tab3SpinnerMin.setValueFactory(
@@ -414,13 +467,14 @@ public class MainController {
         Tab3SpinnerMax.setValueFactory(
                 new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 100_000_000, 1000, 100));
         Tab3SpinnerNumOfTests.setValueFactory(
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 1_000_000, 100, 100));
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 100_000, 100, 100));
         Tab3SpinnerMaxVal.setValueFactory(
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(10, 10_000_000, 1000, 100));
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(2, 100_000_000, 1000, 100));
 
         // Listen for user clicking on buttons
         Tab1ButtonAction.setOnAction(event -> createFileButton());
         Tab2ButtonAction.setOnAction(event -> createTestFile());
+        TabSearchButtonAction.setOnAction(event -> createFileButtonSearch());
         Tab3ButtonAction.setOnAction(event -> autoTestCreateFileButton());
         TabGraphsToggle.setOnAction(event -> TabGraphsToggleAction());
 

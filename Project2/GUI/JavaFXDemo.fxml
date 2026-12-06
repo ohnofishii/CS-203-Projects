@@ -110,7 +110,7 @@
                                                       <Insets bottom="5.0" />
                                                    </VBox.margin>
                                                 </Spinner>
-                                                <Label maxWidth="1.7976931348623157E308" text="Maxium Value of each Number">
+                                                <Label maxWidth="1.7976931348623157E308" text="Maximum Value of each Number">
                                                    <VBox.margin>
                                                       <Insets />
                                                    </VBox.margin>
@@ -368,9 +368,15 @@
                                        <children>
                                           <VBox maxHeight="1.7976931348623157E308" prefWidth="200.0">
                                              <children>
+                                                <Label maxWidth="1.7976931348623157E308" text="Target Value" />
+                                                <Spinner fx:id="TabSearchSpinnerTarget" editable="true" maxWidth="1.7976931348623157E308">
+                                                   <VBox.margin>
+                                                      <Insets bottom="5.0" />
+                                                   </VBox.margin>
+                                                </Spinner>
                                                 <Label maxWidth="1.7976931348623157E308" text="Name of File">
                                                    <VBox.margin>
-                                                      <Insets />
+                                                      <Insets top="5.0" />
                                                    </VBox.margin>
                                                 </Label>
                                                 <TextField fx:id="TabSearchTextFieldFileName" alignment="CENTER" maxWidth="1.7976931348623157E308" promptText="File Name">
@@ -592,7 +598,7 @@
                                                 <ListView fx:id="Tab4ListViewUserFiles" maxHeight="1.7976931348623157E308" />
                                              </content>
                                           </TitledPane>
-                                          <TitledPane maxHeight="1.7976931348623157E308" text="User output Files">
+                                          <TitledPane maxHeight="1.7976931348623157E308" text="Sorted Files">
                                              <content>
                                                 <ListView fx:id="Tab4ListViewUserOutput" maxHeight="1.7976931348623157E308" />
                                              </content>

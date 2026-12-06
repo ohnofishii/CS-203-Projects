@@ -217,13 +217,35 @@ public class MainController {
     @FXML
     private void autoTestCreateFileButton() {
         try {
+            
+            //get name of file from user
+            String name = Tab3TextFieldFileNameCSV.getText().trim();
+
+            if (name.isEmpty()) {
+                statusLabel.setText("Status: Enter a file name first.");
+                return;
+            }
+
             statusLabel.setText("Status: Running automated suite...");
-            int[] sizes = { 100, 1000, 5000, 10000 };
-            //TODO: change inputs for runAutoSuite, change "data/results.csv" to a csv file that is picked
-            List<DataResults> results = runner.runAutoSuite(sizes, CSV_FILES_DIR, "data/results.csv");
+
+            //collect and store the sizes for each test case
+            int[] sizes;
+            {
+                int numOfTests = Tab3SpinnerNumOfTests.getValue();
+                sizes = new int[numOfTests];
+
+                int min = Tab3SpinnerMin.getValue();
+                int max = Tab3SpinnerMax.getValue();
+                int increment = (max - min) / (numOfTests - 1);
+                for( int i = 0; i < sizes.length; i++) {
+                    sizes[i] = min + ( increment * i );
+                }
+            }
+
+            List<DataResults> results = runner.runAutoSuite(sizes, CSV_FILES_DIR, CSV_FILES_DIR +"/" + name);
 
             StringBuilder output = new StringBuilder();
-            output.append("Automated Suite Complete! Saved to data/results.csv\n");
+            output.append("Automated Suite Complete! Saved to ").append(CSV_FILES_DIR + "/" + name).append("\n");
             output.append("Total tests run: ").append(results.size()).append("\n\n");
             output.append(DataResults.getCsvHeader()).append("\n");
 
@@ -434,7 +456,7 @@ public class MainController {
             }
         });
         // Clicking a csv file in Tab graphs applies the csv to the graph automatically
-        Tab3ListViewCSVFiles.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+        Tab5ListViewCSVFiles.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
             if (newVal != null) {
                 //TODO: add function change graph through csv file.
             }

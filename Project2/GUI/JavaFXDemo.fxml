@@ -33,11 +33,11 @@
 -->
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.chart.CategoryAxis?>
 <?import javafx.scene.chart.LineChart?>
 <?import javafx.scene.chart.NumberAxis?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.ProgressBar?>
@@ -57,7 +57,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<VBox xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Project2.GUI.MainController">
    <children>
       <TabPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1000.0" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
         <tabs>
@@ -632,6 +632,11 @@
                            <items>
                               <VBox prefWidth="250.0">
                                  <children>
+                                    <ToggleButton fx:id="TabGraphsToggle" mnemonicParsing="false" onAction="#TabGraphsToggleAction" prefHeight="25.0" prefWidth="193.0" text="Showing: Basic Operation" />
+                                    <CheckBox fx:id="chkBoxAsc" mnemonicParsing="false" onAction="#plotGraph" prefHeight="17.0" prefWidth="193.0" text="Show Ascending Order" />
+                                    <CheckBox fx:id="chkBoxRand" mnemonicParsing="false" onAction="#plotGraph" prefHeight="17.0" prefWidth="193.0" text="Show Random Order" />
+                                    <CheckBox fx:id="chkBoxDesc" mnemonicParsing="false" onAction="#plotGraph" prefHeight="17.0" prefWidth="193.0" text="Show Descending Order" />
+                                    <ComboBox fx:id="ComboBoxAlgo" prefHeight="25.0" prefWidth="194.0" promptText="Set Algorithm" />
                                     <TitledPane text="CSV Files">
                                        <content>
                                           <ListView fx:id="Tab5ListViewCSVFiles" maxHeight="1.7976931348623157E308" prefHeight="601.0" prefWidth="343.0" />
@@ -641,15 +646,14 @@
                               </VBox>
                               <AnchorPane prefHeight="200.0" prefWidth="200.0">
                                  <children>
-                                    <LineChart fx:id="TabGraphLineChart" alternativeColumnFillVisible="true" legendSide="LEFT" title="--" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                    <LineChart fx:id="TabGraphLineChart" alternativeColumnFillVisible="true" title="--" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                       <xAxis>
-                                        <CategoryAxis side="BOTTOM" />
+                                        <NumberAxis label="Input Size (n)" side="BOTTOM" />
                                       </xAxis>
                                       <yAxis>
-                                        <NumberAxis side="LEFT" />
+                                        <NumberAxis label="Basic Operations" side="LEFT" />
                                       </yAxis>
                                     </LineChart>
-                                    <ToggleButton fx:id="TabGraphsToggle" layoutX="92.0" layoutY="2.0" mnemonicParsing="false" onAction="#TabGraphsToggleAction" text="ToggleButton" AnchorPane.leftAnchor="300.0" AnchorPane.rightAnchor="300.0" AnchorPane.topAnchor="6.0" />
                                  </children>
                               </AnchorPane>
                            </items>

@@ -7,6 +7,13 @@
     "configurations": [
       {
         "type": "java",
+        "name": "Main",
+        "request": "launch",
+        "mainClass": "Project2.GUI.Main",
+        "projectName": "CS-203-Projects_8b577fa5"
+      },
+      {
+        "type": "java",
         "name": "Launcher",
         "request": "launch",
         "mainClass": "Project2.GUI.Launcher",

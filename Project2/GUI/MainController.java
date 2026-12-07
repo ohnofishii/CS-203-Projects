@@ -7,11 +7,13 @@
 
 package Project2.GUI;
 
+// adding functions for analysis and handling files
 import Project2.Backend.DataResults;
 import Project2.Backend.DataRunner;
 import Project2.Backend.DataGenerator;
 import Project2.Backend.FileManager;
 
+// javaFX functions to be able to interact
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.chart.LineChart;
@@ -21,14 +23,20 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.control.Spinner;
-import javafx.scene.control.SpinnerValueFactory;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.ToggleButton;
 
+// javaFX plotting out a graph
+import javafx.scene.chart.XYChart;
+
+// basic required java functions
 import java.io.File;
 import java.io.IOException;
+import java.io.BufferedReader;
+import java.io.FileReader;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -165,7 +173,7 @@ public class MainController {
     private ListView<String> Tab5ListViewCSVFiles;
 
     @FXML
-    private LineChart<?, ?> TabGraphLineChart;
+    private LineChart<Number, Number> TabGraphLineChart;
 
     @FXML
     private ToggleButton TabGraphsToggle;
@@ -206,9 +214,42 @@ public class MainController {
     @FXML
     private Label statusLabel;
 
+    // Graphing results
     @FXML
-    void TabGraphsToggleAction(ActionEvent event) {
-        //TODO: Graphs Tab toggle button
+    private ComboBox<String> ComboBoxAlgo;
+    
+    @FXML
+    private CheckBox chkBoxAsc;
+
+    @FXML
+    private CheckBox chkBoxDesc;
+
+    @FXML
+    private CheckBox chkBoxRand;
+
+    @FXML
+    public void initialize() {
+        // Clicking a file in Tab 2 fills the filename box automatically
+        String selected = Tab2ListViewUserFiles.getSelectionModel().getSelectedItem();
+        if (selected != null) {
+            Tab2TextFieldFileName.setText(selected);
+        }
+
+        // populating the combo box in the "graph" tab
+        ComboBoxAlgo.getItems().addAll("Selection Sort", "Bubble Sort", "Optimized Bubble Sort", "Insertion Sort",
+                "Merge Sort", "Quick Sort", "Heap Sort", "Sequential Search", "Binary Search (Iterative)",
+                "Binary Search (Recursive)");
+        ComboBoxAlgo.getSelectionModel().selectFirst();
+
+        // Listen for user clicking on buttons
+        Tab1ButtonAction.setOnAction(event -> createFileButton());
+        Tab2ButtonAction.setOnAction(event -> createTestFile());
+        Tab3ButtonAction.setOnAction(event -> autoTestCreateFileButton());
+        ComboBoxAlgo.setOnAction(event -> plotGraph());
+        Tab5ListViewCSVFiles.setOnMouseClicked(event -> plotGraph());
+
+        refreshFileLists();
+        statusLabel.setText("Status: Ready");
     }
 
     // Tab 3: auto test
@@ -216,7 +257,7 @@ public class MainController {
     private void autoTestCreateFileButton() {
         try {
             statusLabel.setText("Status: Running automated suite...");
-            int[] sizes = { 100, 1000, 5000, 10000 };
+            int[] sizes = { 100_000, 200_000, 300_000, 400_000 };
             List<DataResults> results = runner.runAutoSuite(sizes, AUTO_FILES_DIR, "data/results.csv");
 
             StringBuilder output = new StringBuilder();
@@ -332,68 +373,128 @@ public class MainController {
         }
     }
 
+    // updating the toggle button to show what graph it is displaying
     @FXML
-    public void initialize() {
-        // Set up Tab 1 Spinners (min, max, initialValue, step)
-        // TODO: Determine a better value to put on these spinners
-        Tab1SpinnerMaxVal.setValueFactory(
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(10, 100_000_000, 10000, 100));
-        Tab1SpinnerNumOfNum.setValueFactory(
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 100_000_000, 1000, 100));
+    void TabGraphsToggleAction(ActionEvent event) {
+        if (TabGraphsToggle.isSelected()) {
+            TabGraphsToggle.setText("Showing: Time (ms)");
+        } else {
+            TabGraphsToggle.setText("Showing: Basic Operation");
+        }
+        plotGraph(); // will update the graph upon user clicking it to show what they like
+    }
 
-        // Set up Tab 3 Spinners
-        Tab3SpinnerMin.setValueFactory(
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 99_999_999, 10, 100));
-        Tab3SpinnerMax.setValueFactory(
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 100_000_000, 1000, 100));
-        Tab3SpinnerNumOfTests.setValueFactory(
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 1_000_000, 100, 100));
-        Tab3SpinnerMaxVal.setValueFactory(
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(10, 10_000_000, 1000, 100));
+    // plotting the best, avg, & worse case scenario of the selected algo
+    @FXML
+    private void plotGraph() {
+        String csvFile = Tab5ListViewCSVFiles.getSelectionModel().getSelectedItem();
+        String selectedAlgo = ComboBoxAlgo.getValue();
+        // error checking to make sure the csv and selected algorithm exists
+        if (csvFile == null || selectedAlgo == null) {
+            return;
+        }
 
-        // Listen for user clicking on buttons
-        Tab1ButtonAction.setOnAction(event -> createFileButton());
-        Tab2ButtonAction.setOnAction(event -> createTestFile());
-        Tab3ButtonAction.setOnAction(event -> autoTestCreateFileButton());
+        // Step 1: Prepare the foundations of the graph based on user selection
+        boolean showTime = TabGraphsToggle.isSelected(); // determine whether to show a y-axis time or basic operation
+        TabGraphLineChart.getData().clear(); // wipe out previous graph to prepare new one
+        TabGraphLineChart.setTitle(selectedAlgo); // show the graph name based on the user's selection
+        if (showTime) {
+            TabGraphLineChart.getYAxis().setLabel("Time (ms)");
+        } else {
+            TabGraphLineChart.getYAxis().setLabel("Basic Operations");
+        }
 
-        // Clicking a file in Tab 2 fills the filename box automatically
-        Tab2ListViewUserFiles.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
-            if (newVal != null) {
-                Tab2TextFieldFileName.setText(newVal);
+        // prepping the best, avg, and worse
+        XYChart.Series<Number, Number> asc = new XYChart.Series<>();
+        asc.setName("Ascending order");
+        XYChart.Series<Number, Number> rand = new XYChart.Series<>();
+        rand.setName("Random order");
+        XYChart.Series<Number, Number> desc = new XYChart.Series<>();
+        desc.setName("Descending order");
+
+        // Step 2: Read the CSV file results
+        try (BufferedReader br = new BufferedReader(new FileReader("data/" + csvFile))) {
+            br.readLine(); // skip reading the CSV header
+
+            String line;
+            while ((line = br.readLine()) != null) {
+                // 1. algo name, 2. case type, 3. input size, 4. basic op, 5. time, 6. found
+                // index (not needed)
+                String[] colResults = line.split(",");
+                // checking that the CSV file being read is in the correct format through the
+                // length of columns
+                if (colResults.length < 5) {
+                    continue;
+                }
+
+                String algoName = colResults[0];
+                String caseType = colResults[1];
+                // make sure the algorithm name is the same as what user selected
+                if (!algoName.equalsIgnoreCase(selectedAlgo)) {
+                    continue;
+                }
+
+                int inputSize = Integer.parseInt(colResults[2]);
+
+                double y_axis;
+                if (showTime) {
+                    y_axis = Double.parseDouble(colResults[4]); // y-axis = time (ms)
+                } else {
+                    y_axis = Double.parseDouble(colResults[3]); // y-axis = basic operations
+                }
+                // Step 3: Create the data point based on read data from CSV
+                XYChart.Data<Number, Number> dataPoint = new XYChart.Data<>(inputSize, y_axis);
+
+                // Step 4: Identifying the case scenario
+                if (caseType.equalsIgnoreCase("ASCENDING") || caseType.equalsIgnoreCase("BEST")) {
+                    asc.getData().add(dataPoint);
+                } else if (caseType.equalsIgnoreCase("RANDOM") || caseType.equalsIgnoreCase("AVERAGE")) {
+                    rand.getData().add(dataPoint);
+                } else if (caseType.equalsIgnoreCase("DESCENDING") || caseType.equalsIgnoreCase("WORST")) {
+                    desc.getData().add(dataPoint);
+                }
             }
-        });
 
-        refreshFileLists();
-        statusLabel.setText("Status: Ready");
+            // Step 5: Display the graph to user
+            // make sure the data is not empty to be able to display and not confuse user of still loading
+            // checking if user selected checkbox then display the graph to user
+            if (chkBoxAsc.isSelected() && !asc.getData().isEmpty()) { TabGraphLineChart.getData().add(asc); }
+            if (chkBoxRand.isSelected() && !rand.getData().isEmpty()) { TabGraphLineChart.getData().add(rand); }
+            if (chkBoxDesc.isSelected() && !desc.getData().isEmpty()) { TabGraphLineChart.getData().add(desc); }
+        } catch (IOException exception) {
+            statusLabel.setText("Status: Error reading CSV: " + exception.getMessage());
+        }
+
     }
 
     // Helper: refreshing the file list on the side to keep it updated
     private void refreshFileLists() {
-        loadFolderIntoLists(USER_FILES_DIR, Tab1ListViewUserFiles, Tab2ListViewUserFiles);
+        loadFolder(USER_FILES_DIR, Tab1ListViewUserFiles);
+        loadFolder(USER_FILES_DIR, Tab2ListViewUserFiles);
+        loadFolder("data", Tab5ListViewCSVFiles);
     }
 
-    @SafeVarargs
-    private final void loadFolderIntoLists(String folderPath, ListView<String>... listViews) {
+    // Desc: A function to load what ever files into the list view object based on what's inside the specified folder
+    // Input: Folder path to be analyzed, the list view to be modified
+    // Output: A list of files displayed to the list view object
+    private void loadFolder(String folderPath, ListView<String> listViews) {
+        // Step 1: Check list view exists before we modify
+        if (listViews == null) { return; } // making sure the list view exists
+        // Step 2: Clear out any old files presented in the list view to update it with the newest files
+        listViews.getItems().clear(); 
+
+        // Step 3: Make the folder path if it does not exist
         File folder = new File(folderPath);
-        if (!folder.exists()) {
-            folder.mkdirs();
-        }
+        folder.mkdirs();
 
-        for (ListView<String> lv : listViews) {
-            if (lv != null) {
-                lv.getItems().clear();
-            }
-        }
+        // Step 4: Read the files within that folder
+        File[] files = folder.listFiles(); 
 
-        File[] files = folder.listFiles();
+        // Step 5: Update the list view to show all the files
         if (files != null) {
-            for (File f : files) {
-                if (f.isFile()) {
-                    for (ListView<String> lv : listViews) {
-                        if (lv != null) {
-                            lv.getItems().add(f.getName());
-                        }
-                    }
+            for (File file : files) { // for every file in that folder, we will add to that list view
+                if (file.isFile()) {
+                    listViews.getItems().add(file.getName());
                 }
             }
         }

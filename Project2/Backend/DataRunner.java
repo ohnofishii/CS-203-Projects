@@ -81,7 +81,8 @@ public class DataRunner {
         long startTime = System.nanoTime(); // start the timer it takes to run algorithm
         int foundIndex;
         switch (algoName) {
-            case "Sequential Search":         foundIndex = searcher.sequentialSearch(copy, target); break;
+            case "Sequential Search (Iterative)": foundIndex = searcher.sequentialSearch(copy, target); break;
+            case "Sequential Search (Recursive)": foundIndex = searcher.sequentialSearchRecursive(copy, target); break;
             case "Binary Search (Iterative)": foundIndex = searcher.binarySearchIterative(copy, target); break;
             case "Binary Search (Recursive)": foundIndex = searcher.binarySearchRecursive(copy, target); break;
             default: throw new IllegalArgumentException("Unknown search: " + algoName);
@@ -144,6 +145,7 @@ public class DataRunner {
             FileManager.saveCsv(results, csvPath);
         }
 
+        //TODO: make the status bar indicator better 
         return results;
     }
 }

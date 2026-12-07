@@ -22,7 +22,9 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.control.RadioButton;
 import javafx.scene.control.Spinner;
+import javafx.scene.control.SpinnerValueFactory;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
@@ -44,7 +46,8 @@ public class MainController {
 
     private DataRunner runner = new DataRunner();
     private final String USER_FILES_DIR = "data/user_files";
-    private final String AUTO_FILES_DIR = "data/inputs";
+    private final String CSV_FILES_DIR = "data/CSV_files";
+    private final String SORTED_FILES_DIR = "data/sorted_files";
 
     @FXML
     private ToggleGroup SortOrSearch;
@@ -200,6 +203,9 @@ public class MainController {
     private ListView<String> TabSearchListViewUserFiles;
 
     @FXML
+    private Spinner<Integer> TabSearchSpinnerTarget;
+
+    @FXML
     private TextArea TabSearchTextAreaFileViewer;
 
     @FXML
@@ -227,41 +233,111 @@ public class MainController {
     @FXML
     private CheckBox chkBoxRand;
 
+    // on action functions to use for updating the list view to autofill text box
+    @FXML
+    private void tab2UserFileClick() { copyFileName(Tab2ListViewUserFiles, Tab2TextFieldFileName); }
+    @FXML
+    private void tab2CsvClick() { copyFileName(Tab2ListViewCSVFiles, Tab2TextFieldFileNameCSV); }
+    @FXML
+    private void searchTabUserFileClick() { copyFileName(TabSearchListViewUserFiles, TabSearchTextFieldFileName); }
+    @FXML
+    private void searchTabCsvClick() { copyFileName(TabSearchListViewCSVFiles, TabSearchTextFieldFileNameCSV); }
+    @FXML
+    private void tab3CsvClick() { copyFileName(Tab3ListViewCSVFiles, Tab3TextFieldFileNameCSV); }
+
     @FXML
     public void initialize() {
-        // Clicking a file in Tab 2 fills the filename box automatically
-        String selected = Tab2ListViewUserFiles.getSelectionModel().getSelectedItem();
-        if (selected != null) {
-            Tab2TextFieldFileName.setText(selected);
-        }
+        // Set up Tab 1 Spinners (min, max, initialValue, step)
+        Tab1SpinnerMaxVal.setValueFactory(
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 100_000_000, 10_000, 100));
+        Tab1SpinnerNumOfNum.setValueFactory(
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(2, 100_000_000, 1_000, 100));
 
-        // populating the combo box in the "graph" tab
-        ComboBoxAlgo.getItems().addAll("Selection Sort", "Bubble Sort", "Optimized Bubble Sort", "Insertion Sort",
-                "Merge Sort", "Quick Sort", "Heap Sort", "Sequential Search", "Binary Search (Iterative)",
-                "Binary Search (Recursive)");
-        ComboBoxAlgo.getSelectionModel().selectFirst();
+        /* 
+        // Set up Tab search Spinners
+        TabSearchSpinnerTarget.setValueFactory(
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 100_000_000, 1, 1));
+        */
+
+        // Set up Tab 3 Spinners
+        Tab3SpinnerMin.setValueFactory(
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 99_999_999, 10, 100));
+        Tab3SpinnerMax.setValueFactory(
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 100_000_000, 1_000, 100));
+        Tab3SpinnerNumOfTests.setValueFactory(
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(2, 100_000, 100, 100));
+        Tab3SpinnerMaxVal.setValueFactory(
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(2, 100_000_000, 1_000, 100));
 
         // Listen for user clicking on buttons
         Tab1ButtonAction.setOnAction(event -> createFileButton());
         Tab2ButtonAction.setOnAction(event -> createTestFile());
+        TabSearchButtonAction.setOnAction(event -> createFileButtonSearch());
         Tab3ButtonAction.setOnAction(event -> autoTestCreateFileButton());
+        TabGraphsToggle.setOnAction(event -> TabGraphsToggleAction());
         ComboBoxAlgo.setOnAction(event -> plotGraph());
-        Tab5ListViewCSVFiles.setOnMouseClicked(event -> plotGraph());
 
-        refreshFileLists();
-        statusLabel.setText("Status: Ready");
+        // Graph stuff
+        // Populate the algorithm dropdown and pick a default
+        ComboBoxAlgo.getItems().addAll(
+        "Insertion Sort",
+        "Selection Sort",
+        "Bubble Sort",
+        "Optimized Bubble Sort",
+        "Merge Sort",
+        "Quick Sort",
+        "Heap Sort",
+        "Sequential Search (Iterative)",
+        "Sequential Search (Recursive)",
+        "Binary Search (Iterative)",
+        "Binary Search (Recursive)");
+        ComboBoxAlgo.getSelectionModel().selectFirst();
+
+        // start with all 3 cases checked so the graph shows immediately
+        chkBoxAsc.setSelected(true);
+        chkBoxRand.setSelected(true);
+        chkBoxDesc.setSelected(true);
+
+        // Prevent lag when toggling between Time and Basic Operations
+        TabGraphLineChart.setAnimated(false);
+
+        refreshFileLists(); // update the list view to show current files when booting up the GUI
+        statusLabel.setText("Status: Ready"); // indicate that GUI is ready to be used
     }
 
     // Tab 3: auto test
     @FXML
     private void autoTestCreateFileButton() {
         try {
+            
+            //get name of file from user
+            String name = Tab3TextFieldFileNameCSV.getText().trim();
+
+            if (name.isEmpty()) {
+                statusLabel.setText("Status: Enter a file name first.");
+                return;
+            }
+
             statusLabel.setText("Status: Running automated suite...");
-            int[] sizes = { 100_000, 200_000, 300_000, 400_000 };
-            List<DataResults> results = runner.runAutoSuite(sizes, AUTO_FILES_DIR, "data/results.csv");
+
+            //collect and store the sizes for each test case
+            int[] sizes;
+            {
+                int numOfTests = Tab3SpinnerNumOfTests.getValue();
+                sizes = new int[numOfTests];
+
+                int min = Tab3SpinnerMin.getValue();
+                int max = Tab3SpinnerMax.getValue();
+                int increment = (max - min) / (numOfTests - 1);
+                for( int i = 0; i < sizes.length; i++) {
+                    sizes[i] = min + ( increment * i );
+                }
+            }
+
+            List<DataResults> results = runner.runAutoSuite(sizes, "data/inputs/", CSV_FILES_DIR + "/" + name + ".csv");
 
             StringBuilder output = new StringBuilder();
-            output.append("Automated Suite Complete! Saved to data/results.csv\n");
+            output.append("Automated Suite Complete! Saved to ").append(CSV_FILES_DIR + "/" + name).append("\n");
             output.append("Total tests run: ").append(results.size()).append("\n\n");
             output.append(DataResults.getCsvHeader()).append("\n");
 
@@ -279,14 +355,53 @@ public class MainController {
         }
     }
 
+
+    //creates the CSV file based on if sorting or searching is applied
     @FXML
     void createCSVButton(ActionEvent event) {
-        //TODO: Generate and save the CSV here.
+        //use radio button to get selected type
+        RadioButton selectedRadio = (RadioButton) SortOrSearch.getSelectedToggle();
+        String buttonText = selectedRadio.getText();
+
+        //get baseName from textField
+        String baseName = Tab1TextFieldFileNameCSV.getText().trim();
+        if (baseName.isEmpty()) {
+            statusLabel.setText("Status: Enter a file name first.");
+            return;
+        }
+
+        try {
+            StringBuilder log = new StringBuilder();
+
+            //append sorting or searching based on selection
+            String fileName;
+            if( buttonText.equals("Sorting"))
+                fileName = baseName + "_Sorting" + ".csv";
+            else
+                fileName = baseName + "_Searching" + ".csv";
+
+            String fullPath = CSV_FILES_DIR + "/" + fileName;
+            //create the file with header
+            FileManager.createEmptyCSV(fullPath);
+            
+            log.append("Created: ").append(fullPath);
+            
+            //send output for user
+            Tab1TextAreaFileViewer.setText(log.toString());
+            refreshFileLists();
+            progressBar.setProgress(1.0);
+            statusLabel.setText("Status: File(s) created.");
+        } catch (IOException e) {
+            statusLabel.setText("Status: Error saving file - " + e.getMessage());
+            e.printStackTrace();
+        }
+
     }
 
         // creating a test file
     @FXML
     private void createFileButton() {
+        //get size of array based on spinner
         int count = Tab1SpinnerNumOfNum.getValue();
         String baseName = Tab1TextFieldFileName.getText().trim();
 
@@ -301,12 +416,15 @@ public class MainController {
             String fileName = baseName + ".txt";
 
             String fullPath = USER_FILES_DIR + "/" + fileName;
+
+            //generate data and save to file
             int[] data = DataGenerator.generateRandom(count);
             FileManager.saveArray(data, fullPath);
 
             log.append("Created: ").append(fullPath)
                     .append(" (").append(count).append(" numbers)\n");
 
+            //send output for user
             Tab1TextAreaFileViewer.setText(log.toString());
             refreshFileLists();
             progressBar.setProgress(1.0);
@@ -318,8 +436,51 @@ public class MainController {
     }
 
     @FXML
-    void createFileButtonSearch(ActionEvent event) {
-        //TODO: Load the selected file, run the chosen searches, and show/save results.
+    void createFileButtonSearch() {
+        //get file name from user input
+        String fileName = TabSearchTextFieldFileName.getText().trim();
+        if (fileName.isEmpty()) {
+            statusLabel.setText("Status: Select or enter a file name.");
+            return;
+        }
+
+        //get selected searching algorithms
+        List<String> selectedSorts = new ArrayList<>();
+        if (TabSearchCheckBoxSequential.isSelected())
+            selectedSorts.add("Sequential Search (Iterative)");
+        if (TabSearchCheckBoxSequentialRec.isSelected())
+            selectedSorts.add("Sequential Search (Recursive)");
+        if (TabSearchCheckBoxBinary.isSelected())
+            selectedSorts.add("Binary Search (Iterative)");
+        if (TabSearchCheckBoxBinaryRec.isSelected())
+            selectedSorts.add("Binary Search (Recursive)");
+
+        if (selectedSorts.isEmpty()) {
+            statusLabel.setText("Status: Check at least one algorithm.");
+            return;
+        }
+
+        try {
+            int[] data = FileManager.loadArray(SORTED_FILES_DIR + "/" + fileName);
+            StringBuilder output = new StringBuilder();
+            output.append("Results for ").append(fileName).append(" (n = ").append(data.length).append(")\n");
+            output.append("------------------------------------------------------------\n");
+
+            for (String algo : selectedSorts) {
+                DataResults res = runner.runSearch(algo, data, TabSearchSpinnerTarget.getValue(), null);
+                output.append(String.format("%-22s | Comparisons: %-10d | Time: %.4f ms\n",
+                        res.getAlgorithmName(), res.getComparisons(), res.getmilliSec()));
+            }
+
+            TabSearchTextAreaFileViewer.setText(output.toString());
+            progressBar.setProgress(1.0);
+            statusLabel.setText("Status: Tests complete.");
+        } catch (IOException e) {
+            statusLabel.setText("Status: Could not load file - " + e.getMessage());
+            e.printStackTrace();
+        }
+
+        //TODO: add output to csvFile
     }
 
     // Tab 2: using a test file
@@ -371,11 +532,14 @@ public class MainController {
             statusLabel.setText("Status: Could not load file - " + e.getMessage());
             e.printStackTrace();
         }
+
+        
+        //TODO: add output to CSV FILE
     }
 
     // updating the toggle button to show what graph it is displaying
     @FXML
-    void TabGraphsToggleAction(ActionEvent event) {
+    void TabGraphsToggleAction() {
         if (TabGraphsToggle.isSelected()) {
             TabGraphsToggle.setText("Showing: Time (ms)");
         } else {
@@ -413,7 +577,7 @@ public class MainController {
         desc.setName("Descending order");
 
         // Step 2: Read the CSV file results
-        try (BufferedReader br = new BufferedReader(new FileReader("data/" + csvFile))) {
+        try (BufferedReader br = new BufferedReader(new FileReader(CSV_FILES_DIR + "/" + csvFile))) {
             br.readLine(); // skip reading the CSV header
 
             String line;
@@ -454,7 +618,6 @@ public class MainController {
                     desc.getData().add(dataPoint);
                 }
             }
-
             // Step 5: Display the graph to user
             // make sure the data is not empty to be able to display and not confuse user of still loading
             // checking if user selected checkbox then display the graph to user
@@ -464,14 +627,47 @@ public class MainController {
         } catch (IOException exception) {
             statusLabel.setText("Status: Error reading CSV: " + exception.getMessage());
         }
-
     }
 
-    // Helper: refreshing the file list on the side to keep it updated
+    // Desc: a helper function that refresh the list view of all files on the side to keep it updated
+    // Input: N/A
+    // Output: All list views in the GUI will be refreshed to be up-to-date
     private void refreshFileLists() {
+        // Tab 1 list views
         loadFolder(USER_FILES_DIR, Tab1ListViewUserFiles);
+        loadFolder(CSV_FILES_DIR, Tab1ListViewCSVFiles);
+
+        // Tab 2 list views
         loadFolder(USER_FILES_DIR, Tab2ListViewUserFiles);
-        loadFolder("data", Tab5ListViewCSVFiles);
+        loadFolder(CSV_FILES_DIR, Tab2ListViewCSVFiles);
+
+        // Tab 3 list views
+        loadFolder(CSV_FILES_DIR, Tab3ListViewCSVFiles);
+
+        // Tab 4 list views
+        loadFolder(USER_FILES_DIR, Tab4ListViewUserFiles);
+        loadFolder(CSV_FILES_DIR, Tab4ListViewCSVFiles);
+        loadFolder(SORTED_FILES_DIR, Tab4ListViewUserOutput);
+
+        // Tab 5 list views
+        loadFolder(CSV_FILES_DIR, Tab5ListViewCSVFiles);
+
+        // Search tab list views
+        loadFolder(SORTED_FILES_DIR, TabSearchListViewUserFiles);
+        loadFolder(CSV_FILES_DIR, TabSearchListViewCSVFiles);
+    }
+
+    // Desc: a helper function that will copy what file the user clicks from the list view
+    // afterwards, it will autofill a textbox that the user usually fills
+    // Input: The list view we are listening for clicks, the text field that requires autofill
+    // Output: File name is copied over to a text field
+    private void copyFileName(ListView<String> listView, TextField txtbox) {
+        // getting whatever user clicked from list view
+        String selected = listView.getSelectionModel().getSelectedItem(); 
+        if (selected != null) {
+            // set the text to what user chose
+            txtbox.setText(selected);
+        }
     }
 
     // Desc: A function to load what ever files into the list view object based on what's inside the specified folder
@@ -499,5 +695,4 @@ public class MainController {
             }
         }
     }
-
 }

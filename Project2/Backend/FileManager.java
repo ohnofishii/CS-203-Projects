@@ -59,6 +59,7 @@ public class FileManager {
         return arr; // output the array
     }
 
+    //TODO: currently rewites all data in CSV, change to add data
     // Exports all collected BenchmarkResults to a CSV file
     public static void saveCsv(List<DataResults> results, String filePath) throws IOException {
         // Step 1: Make sure the dump location exists.
@@ -73,6 +74,16 @@ public class FileManager {
                 bw.write(res.toCsvRow()); // wriitng out results
                 bw.newLine(); // go to new line of next results
             }
+        }
+    }
+    public static void createEmptyCSV(String filePath) throws IOException {
+        // Step 1: Make sure the dump location exists.
+        createMissingFolder(filePath);
+        // Step 2: createFile
+        // Creating a buffered writer and using it to write the CSV out
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(filePath))) {
+            bw.write(DataResults.getCsvHeader()); // writing out the header of the file
+            bw.newLine(); // go to new line
         }
     }
 

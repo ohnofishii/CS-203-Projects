@@ -265,7 +265,7 @@ public class MainController {
         Tab3SpinnerMax.setValueFactory(
                 new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 100_000_000, 1_000, 100));
         Tab3SpinnerNumOfTests.setValueFactory(
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(2, 100_000, 100, 100));
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 100_000, 100, 100));
         Tab3SpinnerMaxVal.setValueFactory(
                 new SpinnerValueFactory.IntegerSpinnerValueFactory(2, 100_000_000, 1_000, 100));
 
@@ -324,13 +324,20 @@ public class MainController {
             int[] sizes;
             {
                 int numOfTests = Tab3SpinnerNumOfTests.getValue();
-                sizes = new int[numOfTests];
-
-                int min = Tab3SpinnerMin.getValue();
-                int max = Tab3SpinnerMax.getValue();
-                int increment = (max - min) / (numOfTests - 1);
-                for( int i = 0; i < sizes.length; i++) {
-                    sizes[i] = min + ( increment * i );
+                if (numOfTests == 1)
+                    {
+                        sizes = new int[]{Tab3SpinnerMax.getValue()};
+                    }
+                else
+                    {
+                        sizes = new int[numOfTests];
+                        int min = Tab3SpinnerMin.getValue();
+                        int max = Tab3SpinnerMax.getValue();
+                        int increment = (max - min) / (numOfTests - 1);
+                        for (int i = 0; i < sizes.length; i++) {
+                            sizes[i] = min + (increment * i);
+                        }
+                
                 }
             }
 

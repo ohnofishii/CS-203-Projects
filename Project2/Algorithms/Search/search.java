@@ -7,9 +7,9 @@
 package Project2.Algorithms.Search;
 
 public class search {
-    private int count;
+    private long count;
 
-    public int getCount() {
+    public long getCount() {
         return count;
     }
 
@@ -107,17 +107,32 @@ public class search {
             return -1; // input size is zero; exit with -1 to indiciate number not found
         }
 
-        return sequentialSearchRecursiveHelper(arr, input, 0);
+        return sequentialSearchRecursiveHelper(arr, input, 0, arr.length - 1);
     }
 
-    // sequential search recursive helper
-    private int sequentialSearchRecursiveHelper(int[] arr, int input, int index)
+    // sequential search recursive helper via divide and conquer
+    private int sequentialSearchRecursiveHelper(int[] arr, int input, int left, int right)
     {
-        if (index >= arr.length) {return -1; } // base case: reached end of array
+        if (left > right) {return -1; } // invalid range, so there is nothing to check
+        // elements match
+        if (left == right) {
+            count++; // count the comparison
+            if (arr[left] == input) {
+                return left; // found it
+            }
+            return -1; // not a match
+        }
 
-        count++;
-        if(arr[index] == input) return index;
-        return sequentialSearchRecursiveHelper(arr, input, index + 1);
+        // find the midpoint to split the current array length into 2
+        int midPoint = left + (right - left) / 2;
+
+        // Work on the left side of the array first
+        int foundLeft = sequentialSearchRecursiveHelper(arr, input, left, midPoint);
+        if (foundLeft != -1) { return foundLeft; }
+
+        // Work on the right half if the left side did not find the input
+        int foundRight = sequentialSearchRecursiveHelper(arr, input, midPoint + 1, right);
+        return foundRight;
     }
 
 }

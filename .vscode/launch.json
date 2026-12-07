@@ -3,7 +3,7 @@
     "name": "GuiMain",
     "request": "launch",
     "mainClass": "Project2.GUI.GuiMain",
-    "vmArgs": "--module-path \"${workspaceFolder}/Project2/GUI/javafx-sdk-27.0.1/lib\" --add-modules javafx.controls,javafx.fxml",
+    "vmArgs": "-Xss128m --module-path \"${workspaceFolder}/Project2/GUI/javafx-sdk-27.0.1/lib\" --add-modules javafx.controls,javafx.fxml",
     "configurations": [
       {
         "type": "java",
@@ -17,7 +17,7 @@
         "name": "Launcher",
         "request": "launch",
         "mainClass": "Project2.GUI.Launcher",
-        "projectName": "CS-203-Projects_7f9fb276",
+        "projectName": "CS-203-Projects_8b577fa5",
         "vmArgs": "--module-path \"${workspaceFolder}/Project2/GUI/javafx-sdk-27.0.1/lib\" --add-modules javafx.controls,javafx.fxml"
       },
       {
@@ -25,7 +25,7 @@
         "name": "GuiLauncher",
         "request": "launch",
         "mainClass": "Project2.GUI.GuiLauncher",
-        "projectName": "CS-203-Projects_7f9fb276",
+        "projectName": "CS-203-Projects_8b577fa5",
         "vmArgs": "--module-path \"${workspaceFolder}/Project2/GUI/javafx-sdk-27.0.1/lib\" --add-modules javafx.controls,javafx.fxml"
       },
       {

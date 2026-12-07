@@ -7,9 +7,9 @@
 package Project2.Algorithms.Sort;
 
 public class sort {
-    private int count;
+    private long count;
 
-    public int getCount() {
+    public long getCount() {
         return count;
     }
 
@@ -232,12 +232,23 @@ public class sort {
         // NOTE: We can perform insertion sort when the subarray is small
         // NOTE: We can perform quick sort iteratively instead of recursively
 
-        if (left < right) {
-            // Step 1: Get the pivot via Lomuto Partitioning
+        // Keep on performing the recursion until our subarray has 0 or 1 element left
+        while (left < right) {
+            // Step 1: partition the subarray to get the final index of pivot
             int partitionNum = lomutoPartition(arr, left, right);
-            // Step 2: Quick sort of left-right & right-left subarrays
-            quickSortRecursive(arr, left, partitionNum - 1);
-            quickSortRecursive(arr, partitionNum + 1, right);
+
+            // Step 2: Checking which side of the pivot is smaller
+            if (partitionNum - left < right - partitionNum) {
+                // Left side smaller; go into the left subarray
+                quickSortRecursive(arr, left, partitionNum - 1);
+                // moving the left bound past the pivot to sort right side next
+                left = partitionNum + 1;
+            } else {
+                // Right side smaller; go into right subarray
+                quickSortRecursive(arr, partitionNum + 1, right);
+                // moving the right bound before the pivot to sort left side next
+                right = partitionNum - 1;
+            }
         }
     }
 

@@ -32,7 +32,8 @@ public class DataRunner {
     };
 
     public static final String[] SEARCH_NAMES = {
-        "Sequential Search",
+        "Sequential Search (Iterative)",
+        "Sequential Search (Recursive)",
         "Binary Search (Iterative)",
         "Binary Search (Recursive)"
     };
@@ -124,9 +125,11 @@ public class DataRunner {
             int seqAvgCaseTarget = ascArr[size / 2]; // middle element
             int seqBestCaseTarget = ascArr[0]; // first element
             int searchWorstCaseTarget = -1; // does not exist
-            results.add(runSearch("Sequential Search", ascArr, seqBestCaseTarget, "BEST"));
-            results.add(runSearch("Sequential Search", ascArr, seqAvgCaseTarget, "AVERAGE"));
-            results.add(runSearch("Sequential Search", ascArr, searchWorstCaseTarget, "WORST"));
+            for (String seqName : new String[]{"Sequential Search (Iterative)", "Sequential Search (Recursive)"}) {
+                results.add(runSearch(seqName, ascArr, seqBestCaseTarget, "BEST"));
+                results.add(runSearch(seqName, ascArr, seqAvgCaseTarget, "AVERAGE"));
+                results.add(runSearch(seqName, ascArr, searchWorstCaseTarget, "WORST"));
+            }
 
             // Test Binary Searches 
             Random rand = new Random();
@@ -134,8 +137,8 @@ public class DataRunner {
             int binaryAvgCaseTarget = ascArr[randomIndex]; // randomly selected element
             int binaryBestCaseTarget = ascArr[size / 2]; // middle element
             for (String binName : new String[]{"Binary Search (Iterative)", "Binary Search (Recursive)"}) {
-                results.add(runSearch(binName, ascArr, binaryAvgCaseTarget, "BEST"));
-                results.add(runSearch(binName, ascArr, binaryBestCaseTarget, "AVERAGE"));
+                results.add(runSearch(binName, ascArr, binaryBestCaseTarget, "BEST"));
+                results.add(runSearch(binName, ascArr, binaryAvgCaseTarget, "AVERAGE"));
                 results.add(runSearch(binName, ascArr, searchWorstCaseTarget, "WORST"));
             }
         }

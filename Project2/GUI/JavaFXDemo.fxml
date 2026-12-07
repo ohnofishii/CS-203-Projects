@@ -110,7 +110,7 @@
                                                       <Insets bottom="5.0" />
                                                    </VBox.margin>
                                                 </Spinner>
-                                                <Label maxWidth="1.7976931348623157E308" text="Maximum Value of each Number">
+                                                <Label maxWidth="1.7976931348623157E308" text="Maxium Value of each Number">
                                                    <VBox.margin>
                                                       <Insets />
                                                    </VBox.margin>
@@ -125,7 +125,7 @@
                                                       <Insets />
                                                    </VBox.margin>
                                                 </Label>
-                                                <TextField fx:id="Tab1TextFieldFileName" alignment="CENTER" maxWidth="1.7976931348623157E308" promptText="File Name">
+                                                <TextField fx:id="Tab1TextFieldFileName" alignment="CENTER" maxWidth="1.7976931348623157E308" promptText="USER_(file name).txt">
                                                    <VBox.margin>
                                                       <Insets bottom="5.0" />
                                                    </VBox.margin>
@@ -159,7 +159,7 @@
                                                       <Insets />
                                                    </VBox.margin>
                                                 </Label>
-                                                <TextField fx:id="Tab1TextFieldFileNameCSV" alignment="CENTER" maxWidth="1.7976931348623157E308" promptText="File Name">
+                                                <TextField fx:id="Tab1TextFieldFileNameCSV" alignment="CENTER" maxWidth="1.7976931348623157E308" promptText="(SORT/SEARCH)_(file name).csv">
                                                    <VBox.margin>
                                                       <Insets bottom="5.0" />
                                                    </VBox.margin>
@@ -219,12 +219,12 @@
                                        <items>
                                           <TitledPane text="User Files">
                                              <content>
-                                                <ListView fx:id="Tab2ListViewUserFiles" maxHeight="1.7976931348623157E308" prefHeight="601.0" prefWidth="343.0" />
+                                                <ListView fx:id="Tab2ListViewUserFiles" maxHeight="1.7976931348623157E308" onMouseClicked="#tab2UserFileClick" prefHeight="601.0" prefWidth="343.0" />
                                              </content>
                                           </TitledPane>
                                           <TitledPane text="CSV Files">
                                              <content>
-                                                <ListView fx:id="Tab2ListViewCSVFiles" maxHeight="1.7976931348623157E308" prefHeight="601.0" prefWidth="343.0" />
+                                                <ListView fx:id="Tab2ListViewCSVFiles" maxHeight="1.7976931348623157E308" onMouseClicked="#tab2CsvClick" prefHeight="601.0" prefWidth="343.0" />
                                              </content>
                                           </TitledPane>
                                        </items>
@@ -341,12 +341,12 @@
                                        <items>
                                           <TitledPane text="Sorted Files">
                                              <content>
-                                                <ListView fx:id="TabSearchListViewUserFiles" maxHeight="1.7976931348623157E308" prefHeight="601.0" prefWidth="343.0" />
+                                                <ListView fx:id="TabSearchListViewUserFiles" maxHeight="1.7976931348623157E308" onMouseClicked="#searchTabUserFileClick" prefHeight="601.0" prefWidth="343.0" />
                                              </content>
                                           </TitledPane>
                                           <TitledPane text="CSV Files">
                                              <content>
-                                                <ListView fx:id="TabSearchListViewCSVFiles" maxHeight="1.7976931348623157E308" prefHeight="601.0" prefWidth="343.0" />
+                                                <ListView fx:id="TabSearchListViewCSVFiles" maxHeight="1.7976931348623157E308" onMouseClicked="#searchTabCsvClick" prefHeight="601.0" prefWidth="343.0" />
                                              </content>
                                           </TitledPane>
                                        </items>
@@ -368,15 +368,9 @@
                                        <children>
                                           <VBox maxHeight="1.7976931348623157E308" prefWidth="200.0">
                                              <children>
-                                                <Label maxWidth="1.7976931348623157E308" text="Target Value" />
-                                                <Spinner fx:id="TabSearchSpinnerTarget" editable="true" maxWidth="1.7976931348623157E308">
-                                                   <VBox.margin>
-                                                      <Insets bottom="5.0" />
-                                                   </VBox.margin>
-                                                </Spinner>
                                                 <Label maxWidth="1.7976931348623157E308" text="Name of File">
                                                    <VBox.margin>
-                                                      <Insets top="5.0" />
+                                                      <Insets />
                                                    </VBox.margin>
                                                 </Label>
                                                 <TextField fx:id="TabSearchTextFieldFileName" alignment="CENTER" maxWidth="1.7976931348623157E308" promptText="File Name">
@@ -454,7 +448,7 @@
                                        <items>
                                           <TitledPane text="CSV Files">
                                              <content>
-                                                <ListView fx:id="Tab3ListViewCSVFiles" maxHeight="1.7976931348623157E308" prefHeight="601.0" prefWidth="343.0" />
+                                                <ListView fx:id="Tab3ListViewCSVFiles" maxHeight="1.7976931348623157E308" onMouseClicked="#tab3CsvClick" prefHeight="601.0" prefWidth="343.0" />
                                              </content>
                                           </TitledPane>
                                        </items>
@@ -598,7 +592,7 @@
                                                 <ListView fx:id="Tab4ListViewUserFiles" maxHeight="1.7976931348623157E308" />
                                              </content>
                                           </TitledPane>
-                                          <TitledPane maxHeight="1.7976931348623157E308" text="Sorted Files">
+                                          <TitledPane maxHeight="1.7976931348623157E308" text="User output Files">
                                              <content>
                                                 <ListView fx:id="Tab4ListViewUserOutput" maxHeight="1.7976931348623157E308" />
                                              </content>
@@ -639,13 +633,13 @@
                               <VBox prefWidth="250.0">
                                  <children>
                                     <ToggleButton fx:id="TabGraphsToggle" mnemonicParsing="false" onAction="#TabGraphsToggleAction" prefHeight="25.0" prefWidth="193.0" text="Showing: Basic Operation" />
-                                    <CheckBox fx:id="chkBoxAsc" mnemonicParsing="false" onAction="#plotGraph" prefHeight="17.0" prefWidth="193.0" text="Show Ascending Order" />
-                                    <CheckBox fx:id="chkBoxRand" mnemonicParsing="false" onAction="#plotGraph" prefHeight="17.0" prefWidth="193.0" text="Show Random Order" />
-                                    <CheckBox fx:id="chkBoxDesc" mnemonicParsing="false" onAction="#plotGraph" prefHeight="17.0" prefWidth="193.0" text="Show Descending Order" />
+                                    <CheckBox fx:id="chkBoxAsc" mnemonicParsing="false" onAction="#plotGraph" onMouseClicked="#plotGraph" prefHeight="17.0" prefWidth="193.0" text="Show Ascending Order" />
+                                    <CheckBox fx:id="chkBoxRand" mnemonicParsing="false" onAction="#plotGraph" onMouseClicked="#plotGraph" prefHeight="17.0" prefWidth="193.0" text="Show Random Order" />
+                                    <CheckBox fx:id="chkBoxDesc" mnemonicParsing="false" onAction="#plotGraph" onMouseClicked="#plotGraph" prefHeight="17.0" prefWidth="193.0" text="Show Descending Order" />
                                     <ComboBox fx:id="ComboBoxAlgo" prefHeight="25.0" prefWidth="194.0" promptText="Set Algorithm" />
-                                    <TitledPane text="CSV Files">
+                                    <TitledPane onMouseClicked="#plotGraph" text="CSV Files">
                                        <content>
-                                          <ListView fx:id="Tab5ListViewCSVFiles" maxHeight="1.7976931348623157E308" prefHeight="601.0" prefWidth="343.0" />
+                                          <ListView fx:id="Tab5ListViewCSVFiles" maxHeight="1.7976931348623157E308" onMouseClicked="#plotGraph" prefHeight="601.0" prefWidth="343.0" />
                                        </content>
                                     </TitledPane>
                                  </children>

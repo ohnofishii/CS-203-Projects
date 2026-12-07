@@ -33,8 +33,11 @@
 -->
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.ProgressBar?>
@@ -47,14 +50,14 @@
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
-<?import javafx.scene.web.WebView?>
 
-<VBox xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<VBox xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Project2.GUI.MainController">
    <children>
       <TabPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1000.0" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
         <tabs>
@@ -122,7 +125,7 @@
                                                       <Insets />
                                                    </VBox.margin>
                                                 </Label>
-                                                <TextField fx:id="Tab1TextFieldFileName" alignment="CENTER" maxWidth="1.7976931348623157E308" promptText="File Name">
+                                                <TextField fx:id="Tab1TextFieldFileName" alignment="CENTER" maxWidth="1.7976931348623157E308" promptText="USER_(file name).txt">
                                                    <VBox.margin>
                                                       <Insets bottom="5.0" />
                                                    </VBox.margin>
@@ -156,7 +159,7 @@
                                                       <Insets />
                                                    </VBox.margin>
                                                 </Label>
-                                                <TextField fx:id="Tab1TextFieldFileNameCSV" alignment="CENTER" maxWidth="1.7976931348623157E308" promptText="File Name">
+                                                <TextField fx:id="Tab1TextFieldFileNameCSV" alignment="CENTER" maxWidth="1.7976931348623157E308" promptText="(SORT/SEARCH)_(file name).csv">
                                                    <VBox.margin>
                                                       <Insets bottom="5.0" />
                                                    </VBox.margin>
@@ -216,12 +219,12 @@
                                        <items>
                                           <TitledPane text="User Files">
                                              <content>
-                                                <ListView fx:id="Tab2ListViewUserFiles" maxHeight="1.7976931348623157E308" prefHeight="601.0" prefWidth="343.0" />
+                                                <ListView fx:id="Tab2ListViewUserFiles" maxHeight="1.7976931348623157E308" onMouseClicked="#tab2UserFileClick" prefHeight="601.0" prefWidth="343.0" />
                                              </content>
                                           </TitledPane>
                                           <TitledPane text="CSV Files">
                                              <content>
-                                                <ListView fx:id="Tab2ListViewCSVFiles" maxHeight="1.7976931348623157E308" prefHeight="601.0" prefWidth="343.0" />
+                                                <ListView fx:id="Tab2ListViewCSVFiles" maxHeight="1.7976931348623157E308" onMouseClicked="#tab2CsvClick" prefHeight="601.0" prefWidth="343.0" />
                                              </content>
                                           </TitledPane>
                                        </items>
@@ -308,7 +311,7 @@
                                                 <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                                              </padding>
                                           </VBox>
-                                          <TextArea fx:id="Tab2TextAreaFileViewer" prefHeight="200.0" prefWidth="200.0" promptText="Benchmark Results" wrapText="true" HBox.hgrow="ALWAYS">
+                                          <TextArea fx:id="Tab2TextAreaFileViewer" editable="false" prefHeight="200.0" prefWidth="200.0" promptText="Benchmark Results" wrapText="true" HBox.hgrow="ALWAYS">
                                              <HBox.margin>
                                                 <Insets bottom="5.0" right="5.0" top="5.0" />
                                              </HBox.margin>
@@ -338,12 +341,12 @@
                                        <items>
                                           <TitledPane text="Sorted Files">
                                              <content>
-                                                <ListView fx:id="TabSearchListViewUserFiles" maxHeight="1.7976931348623157E308" prefHeight="601.0" prefWidth="343.0" />
+                                                <ListView fx:id="TabSearchListViewUserFiles" maxHeight="1.7976931348623157E308" onMouseClicked="#searchTabUserFileClick" prefHeight="601.0" prefWidth="343.0" />
                                              </content>
                                           </TitledPane>
                                           <TitledPane text="CSV Files">
                                              <content>
-                                                <ListView fx:id="TabSearchListViewCSVFiles" maxHeight="1.7976931348623157E308" prefHeight="601.0" prefWidth="343.0" />
+                                                <ListView fx:id="TabSearchListViewCSVFiles" maxHeight="1.7976931348623157E308" onMouseClicked="#searchTabCsvClick" prefHeight="601.0" prefWidth="343.0" />
                                              </content>
                                           </TitledPane>
                                        </items>
@@ -415,7 +418,7 @@
                                                 <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                                              </padding>
                                           </VBox>
-                                          <TextArea fx:id="TabSearchTextAreaFileViewer" prefHeight="200.0" prefWidth="200.0" promptText="Benchmark Results" wrapText="true" HBox.hgrow="ALWAYS">
+                                          <TextArea fx:id="TabSearchTextAreaFileViewer" editable="false" prefHeight="200.0" prefWidth="200.0" promptText="Benchmark Results" wrapText="true" HBox.hgrow="ALWAYS">
                                              <HBox.margin>
                                                 <Insets bottom="5.0" right="5.0" top="5.0" />
                                              </HBox.margin>
@@ -445,7 +448,7 @@
                                        <items>
                                           <TitledPane text="CSV Files">
                                              <content>
-                                                <ListView fx:id="Tab3ListViewCSVFiles" maxHeight="1.7976931348623157E308" prefHeight="601.0" prefWidth="343.0" />
+                                                <ListView fx:id="Tab3ListViewCSVFiles" maxHeight="1.7976931348623157E308" onMouseClicked="#tab3CsvClick" prefHeight="601.0" prefWidth="343.0" />
                                              </content>
                                           </TitledPane>
                                        </items>
@@ -467,7 +470,7 @@
                                        <children>
                                           <VBox maxHeight="1.7976931348623157E308" prefWidth="200.0">
                                              <children>
-                                                <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Min and Max size of Array">
+                                                <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Min and Max size of Arrays">
                                                    <VBox.margin>
                                                       <Insets />
                                                    </VBox.margin>
@@ -501,16 +504,6 @@
                                                       <Insets bottom="5.0" />
                                                    </VBox.margin>
                                                 </Spinner>
-                                                <Label maxWidth="1.7976931348623157E308" text="Base Name of File(s)">
-                                                   <VBox.margin>
-                                                      <Insets />
-                                                   </VBox.margin>
-                                                </Label>
-                                                <TextField fx:id="Tab3TextFieldFileName" alignment="CENTER" maxWidth="1.7976931348623157E308" promptText="File Name">
-                                                   <VBox.margin>
-                                                      <Insets bottom="5.0" />
-                                                   </VBox.margin>
-                                                </TextField>
                                                 <CheckBox fx:id="Tab3CheckBoxInsertion" mnemonicParsing="false" text="Insertion Sort">
                                                    <padding>
                                                       <Insets bottom="5.0" top="5.0" />
@@ -566,7 +559,7 @@
                                                 <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                                              </padding>
                                           </VBox>
-                                          <TextArea fx:id="Tab3TextAreaFileViewer" prefHeight="200.0" prefWidth="200.0" promptText="Benchmark Results" wrapText="true" HBox.hgrow="ALWAYS">
+                                          <TextArea fx:id="Tab3TextAreaFileViewer" editable="false" prefHeight="200.0" prefWidth="200.0" promptText="Benchmark Results" wrapText="true" HBox.hgrow="ALWAYS">
                                              <HBox.margin>
                                                 <Insets bottom="5.0" right="5.0" top="5.0" />
                                              </HBox.margin>
@@ -599,9 +592,9 @@
                                                 <ListView fx:id="Tab4ListViewUserFiles" maxHeight="1.7976931348623157E308" />
                                              </content>
                                           </TitledPane>
-                                          <TitledPane text="Automated Files">
+                                          <TitledPane maxHeight="1.7976931348623157E308" text="User output Files">
                                              <content>
-                                                <ListView fx:id="Tab4ListViewAutoFiles" maxHeight="1.7976931348623157E308" prefHeight="601.0" prefWidth="343.0" />
+                                                <ListView fx:id="Tab4ListViewUserOutput" maxHeight="1.7976931348623157E308" />
                                              </content>
                                           </TitledPane>
                                        </items>
@@ -610,13 +603,8 @@
                               </VBox>
                               <VBox prefWidth="250.0">
                                  <children>
-                                    <SplitPane dividerPositions="0.5" orientation="VERTICAL">
+                                    <SplitPane orientation="VERTICAL">
                                        <items>
-                                          <TitledPane maxHeight="1.7976931348623157E308" text="Sorted Files">
-                                             <content>
-                                                <ListView fx:id="Tab4ListViewSortedFiles" maxHeight="1.7976931348623157E308" />
-                                             </content>
-                                          </TitledPane>
                                           <TitledPane text="CSV Files">
                                              <content>
                                                 <ListView fx:id="Tab4ListViewCSVFiles" maxHeight="1.7976931348623157E308" prefHeight="601.0" prefWidth="343.0" />
@@ -626,7 +614,7 @@
                                     </SplitPane>
                                  </children>
                               </VBox>
-                              <TextArea prefHeight="200.0" prefWidth="200.0" promptText="File Viewer" />
+                              <TextArea editable="false" prefHeight="200.0" prefWidth="200.0" promptText="File Viewer" />
                            </items>
                         </SplitPane>
                      </children>
@@ -644,16 +632,28 @@
                            <items>
                               <VBox prefWidth="250.0">
                                  <children>
-                                    <TitledPane fx:id="Tab5ListViewCSVFiles" text="CSV Files">
+                                    <ToggleButton fx:id="TabGraphsToggle" mnemonicParsing="false" onAction="#TabGraphsToggleAction" prefHeight="25.0" prefWidth="193.0" text="Showing: Basic Operation" />
+                                    <CheckBox fx:id="chkBoxAsc" mnemonicParsing="false" onAction="#plotGraph" onMouseClicked="#plotGraph" prefHeight="17.0" prefWidth="193.0" text="Show Ascending Order" />
+                                    <CheckBox fx:id="chkBoxRand" mnemonicParsing="false" onAction="#plotGraph" onMouseClicked="#plotGraph" prefHeight="17.0" prefWidth="193.0" text="Show Random Order" />
+                                    <CheckBox fx:id="chkBoxDesc" mnemonicParsing="false" onAction="#plotGraph" onMouseClicked="#plotGraph" prefHeight="17.0" prefWidth="193.0" text="Show Descending Order" />
+                                    <ComboBox fx:id="ComboBoxAlgo" prefHeight="25.0" prefWidth="194.0" promptText="Set Algorithm" />
+                                    <TitledPane onMouseClicked="#plotGraph" text="CSV Files">
                                        <content>
-                                          <ListView fx:id="userFiles113" maxHeight="1.7976931348623157E308" prefHeight="601.0" prefWidth="343.0" />
+                                          <ListView fx:id="Tab5ListViewCSVFiles" maxHeight="1.7976931348623157E308" onMouseClicked="#plotGraph" prefHeight="601.0" prefWidth="343.0" />
                                        </content>
                                     </TitledPane>
                                  </children>
                               </VBox>
                               <AnchorPane prefHeight="200.0" prefWidth="200.0">
                                  <children>
-                                    <WebView prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+                                    <LineChart fx:id="TabGraphLineChart" alternativeColumnFillVisible="true" title="--" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                      <xAxis>
+                                        <NumberAxis label="Input Size (n)" side="BOTTOM" />
+                                      </xAxis>
+                                      <yAxis>
+                                        <NumberAxis label="Basic Operations" side="LEFT" />
+                                      </yAxis>
+                                    </LineChart>
                                  </children>
                               </AnchorPane>
                            </items>

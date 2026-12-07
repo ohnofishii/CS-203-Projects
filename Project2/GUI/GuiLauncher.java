@@ -3,6 +3,8 @@
 * CS203
 * Fall 26
 * Project Activity #2
+* Desc: This is used to set up the GUI to be launched through Launcher.java
+* 
 */
 package Project2.GUI;
 
@@ -26,7 +28,7 @@ public class GuiLauncher extends Application{
     }
 
     public static void main(String[] args) {
-        // Launch JavaFX and starts it
+        // Launch JavaFX 
         launch(args);
     }
 }

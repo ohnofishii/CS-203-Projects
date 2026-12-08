@@ -301,7 +301,7 @@
                                                       <Insets bottom="5.0" top="5.0" />
                                                    </VBox.margin>
                                                 </CheckBox>
-                                                <Button fx:id="Tab2ButtonAction" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#createTestFile" text="Test File">
+                                                <Button fx:id="Tab2ButtonAction" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#testUserFile" text="Test File">
                                                    <VBox.margin>
                                                       <Insets bottom="4.0" left="20.0" right="20.0" top="4.0" />
                                                    </VBox.margin>
@@ -587,40 +587,53 @@
                <content>
                   <AnchorPane minHeight="0.0" minWidth="0.0">
                      <children>
-                        <SplitPane dividerPositions="0.2, 0.4" layoutX="10.0" layoutY="10.0" maxWidth="1.7976931348623157E308" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <SplitPane dividerPositions="0.4" layoutX="10.0" layoutY="10.0" maxWidth="1.7976931348623157E308" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <items>
-                              <VBox prefWidth="250.0">
+                              <VBox>
                                  <children>
-                                    <SplitPane dividerPositions="0.5" orientation="VERTICAL">
+                                    <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#Tab4DeleteFileAction" text="Delete File">
+                                       <VBox.margin>
+                                          <Insets bottom="5.0" left="50.0" right="50.0" top="5.0" />
+                                       </VBox.margin>
+                                    </Button>
+                                    <SplitPane dividerPositions="0.5">
                                        <items>
-                                          <TitledPane text="User Files">
-                                             <content>
-                                                <ListView fx:id="Tab4ListViewUserFiles" maxHeight="1.7976931348623157E308" />
-                                             </content>
-                                          </TitledPane>
-                                          <TitledPane maxHeight="1.7976931348623157E308" text="User output Files">
-                                             <content>
-                                                <ListView fx:id="Tab4ListViewUserOutput" maxHeight="1.7976931348623157E308" />
-                                             </content>
-                                          </TitledPane>
+                                          <VBox prefWidth="250.0">
+                                             <children>
+                                                <SplitPane dividerPositions="0.5" orientation="VERTICAL">
+                                                   <items>
+                                                      <TitledPane text="User Files">
+                                                         <content>
+                                                            <ListView fx:id="Tab4ListViewUserFiles" maxHeight="1.7976931348623157E308" onMouseClicked="#Tab4ListViewUserFilesClick" />
+                                                         </content>
+                                                      </TitledPane>
+                                                      <TitledPane maxHeight="1.7976931348623157E308" text="User output Files">
+                                                         <content>
+                                                            <ListView fx:id="Tab4ListViewUserOutput" maxHeight="1.7976931348623157E308" onMouseClicked="#Tab4ListViewUserOutputClick" />
+                                                         </content>
+                                                      </TitledPane>
+                                                   </items>
+                                                </SplitPane>
+                                             </children>
+                                          </VBox>
+                                          <VBox prefWidth="250.0">
+                                             <children>
+                                                <SplitPane orientation="VERTICAL">
+                                                   <items>
+                                                      <TitledPane text="CSV Files">
+                                                         <content>
+                                                            <ListView fx:id="Tab4ListViewCSVFiles" maxHeight="1.7976931348623157E308" onMouseClicked="#Tab4ListViewCSVFilesClick" prefHeight="601.0" prefWidth="343.0" />
+                                                         </content>
+                                                      </TitledPane>
+                                                   </items>
+                                                </SplitPane>
+                                             </children>
+                                          </VBox>
                                        </items>
                                     </SplitPane>
                                  </children>
                               </VBox>
-                              <VBox prefWidth="250.0">
-                                 <children>
-                                    <SplitPane orientation="VERTICAL">
-                                       <items>
-                                          <TitledPane text="CSV Files">
-                                             <content>
-                                                <ListView fx:id="Tab4ListViewCSVFiles" maxHeight="1.7976931348623157E308" prefHeight="601.0" prefWidth="343.0" />
-                                             </content>
-                                          </TitledPane>
-                                       </items>
-                                    </SplitPane>
-                                 </children>
-                              </VBox>
-                              <TextArea editable="false" prefHeight="200.0" prefWidth="200.0" promptText="File Viewer" />
+                              <TextArea fx:id="tab4TextArea" editable="false" prefHeight="200.0" prefWidth="200.0" promptText="File Viewer" />
                            </items>
                         </SplitPane>
                      </children>

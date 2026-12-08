@@ -12,8 +12,10 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
+import java.nio.file.Path;
 
 public class FileManager {
 
@@ -94,5 +96,18 @@ public class FileManager {
         if (parent != null && !parent.exists()) {
             parent.mkdirs(); // make the directory
         }
+    }
+
+    //Desc:deletes a file using the specified directory
+    //Input: a director
+    //Output: a boolean - true if it deleted a file - false if it could not find a file
+    public static boolean deleteFile(Path dir)
+    {
+        try {
+            return Files.deleteIfExists(dir);
+        } catch (IOException e) {
+            System.err.println("Failed to delete file: " + e.getMessage());
+        }
+        return false;
     }
 }

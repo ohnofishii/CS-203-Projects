@@ -1,0 +1,3301 @@
+Algorithm,CaseType,InputSize,Comparisons,milliSec,SearchIndex
+Selection Sort,RANDOM,10,45,0.0103,-2
+Selection Sort,ASCENDING,10,45,0.0010,-2
+Selection Sort,DESCENDING,10,45,0.0015,-2
+Bubble Sort,RANDOM,10,45,0.0064,-2
+Bubble Sort,ASCENDING,10,45,0.0010,-2
+Bubble Sort,DESCENDING,10,45,0.0011,-2
+Optimized Bubble Sort,RANDOM,10,45,0.0068,-2
+Optimized Bubble Sort,ASCENDING,10,9,0.0004,-2
+Optimized Bubble Sort,DESCENDING,10,45,0.0009,-2
+Insertion Sort,RANDOM,10,36,0.0063,-2
+Insertion Sort,ASCENDING,10,9,0.0003,-2
+Insertion Sort,DESCENDING,10,45,0.0009,-2
+Merge Sort,RANDOM,10,22,0.0127,-2
+Merge Sort,ASCENDING,10,15,0.0015,-2
+Merge Sort,DESCENDING,10,19,0.0014,-2
+Quick Sort,RANDOM,10,24,0.0159,-2
+Quick Sort,ASCENDING,10,45,0.0012,-2
+Quick Sort,DESCENDING,10,45,0.0012,-2
+Heap Sort,RANDOM,10,37,0.0165,-2
+Heap Sort,ASCENDING,10,41,0.0015,-2
+Heap Sort,DESCENDING,10,35,0.0009,-2
+Sequential Search (Iterative),BEST,10,1,0.0054,0
+Sequential Search (Iterative),AVERAGE,10,6,0.0004,5
+Sequential Search (Iterative),WORST,10,10,0.0002,-1
+Sequential Search (Recursive),BEST,10,1,0.0164,0
+Sequential Search (Recursive),AVERAGE,10,6,0.0012,5
+Sequential Search (Recursive),WORST,10,10,0.0006,-1
+Binary Search (Iterative),BEST,10,1,0.0057,5
+Binary Search (Iterative),AVERAGE,10,5,0.0005,7
+Binary Search (Iterative),WORST,10,8,0.0005,-1
+Binary Search (Recursive),BEST,10,1,0.0064,5
+Binary Search (Recursive),AVERAGE,10,5,0.0008,7
+Binary Search (Recursive),WORST,10,8,0.0005,-1
+Selection Sort,RANDOM,20,190,0.0038,-2
+Selection Sort,ASCENDING,20,190,0.0015,-2
+Selection Sort,DESCENDING,20,190,0.0022,-2
+Bubble Sort,RANDOM,20,190,0.0030,-2
+Bubble Sort,ASCENDING,20,190,0.0014,-2
+Bubble Sort,DESCENDING,20,190,0.0015,-2
+Optimized Bubble Sort,RANDOM,20,169,0.0028,-2
+Optimized Bubble Sort,ASCENDING,20,19,0.0004,-2
+Optimized Bubble Sort,DESCENDING,20,190,0.0014,-2
+Insertion Sort,RANDOM,20,120,0.0020,-2
+Insertion Sort,ASCENDING,20,19,0.0002,-2
+Insertion Sort,DESCENDING,20,190,0.0015,-2
+Merge Sort,RANDOM,20,66,0.0047,-2
+Merge Sort,ASCENDING,20,40,0.0017,-2
+Merge Sort,DESCENDING,20,48,0.0016,-2
+Quick Sort,RANDOM,20,58,0.0027,-2
+Quick Sort,ASCENDING,20,190,0.0015,-2
+Quick Sort,DESCENDING,20,190,0.0013,-2
+Heap Sort,RANDOM,20,115,0.0028,-2
+Heap Sort,ASCENDING,20,121,0.0021,-2
+Heap Sort,DESCENDING,20,105,0.0016,-2
+Sequential Search (Iterative),BEST,20,1,0.0005,0
+Sequential Search (Iterative),AVERAGE,20,11,0.0001,10
+Sequential Search (Iterative),WORST,20,20,0.0002,-1
+Sequential Search (Recursive),BEST,20,1,0.0030,0
+Sequential Search (Recursive),AVERAGE,20,11,0.0010,10
+Sequential Search (Recursive),WORST,20,20,0.0004,-1
+Binary Search (Iterative),BEST,20,1,0.0006,10
+Binary Search (Iterative),AVERAGE,20,9,0.0004,11
+Binary Search (Iterative),WORST,20,10,0.0003,-1
+Binary Search (Recursive),BEST,20,1,0.0010,10
+Binary Search (Recursive),AVERAGE,20,9,0.0006,11
+Binary Search (Recursive),WORST,20,10,0.0004,-1
+Selection Sort,RANDOM,30,435,0.0053,-2
+Selection Sort,ASCENDING,30,435,0.0021,-2
+Selection Sort,DESCENDING,30,435,0.0034,-2
+Bubble Sort,RANDOM,30,435,0.0053,-2
+Bubble Sort,ASCENDING,30,435,0.0015,-2
+Bubble Sort,DESCENDING,30,435,0.0022,-2
+Optimized Bubble Sort,RANDOM,30,414,0.0051,-2
+Optimized Bubble Sort,ASCENDING,30,29,0.0003,-2
+Optimized Bubble Sort,DESCENDING,30,435,0.0019,-2
+Insertion Sort,RANDOM,30,268,0.0027,-2
+Insertion Sort,ASCENDING,30,29,0.0004,-2
+Insertion Sort,DESCENDING,30,435,0.0023,-2
+Merge Sort,RANDOM,30,115,0.0057,-2
+Merge Sort,ASCENDING,30,71,0.0024,-2
+Merge Sort,DESCENDING,30,77,0.0025,-2
+Quick Sort,RANDOM,30,107,0.0038,-2
+Quick Sort,ASCENDING,30,435,0.0022,-2
+Quick Sort,DESCENDING,30,435,0.0018,-2
+Heap Sort,RANDOM,30,203,0.0039,-2
+Heap Sort,ASCENDING,30,211,0.0029,-2
+Heap Sort,DESCENDING,30,188,0.0022,-2
+Sequential Search (Iterative),BEST,30,1,0.0005,0
+Sequential Search (Iterative),AVERAGE,30,16,0.0001,15
+Sequential Search (Iterative),WORST,30,30,0.0002,-1
+Sequential Search (Recursive),BEST,30,1,0.0027,0
+Sequential Search (Recursive),AVERAGE,30,16,0.0007,15
+Sequential Search (Recursive),WORST,30,30,0.0007,-1
+Binary Search (Iterative),BEST,30,1,0.0006,15
+Binary Search (Iterative),AVERAGE,30,9,0.0003,6
+Binary Search (Iterative),WORST,30,10,0.0003,-1
+Binary Search (Recursive),BEST,30,1,0.0008,15
+Binary Search (Recursive),AVERAGE,30,9,0.0005,6
+Binary Search (Recursive),WORST,30,10,0.0004,-1
+Selection Sort,RANDOM,40,780,0.0085,-2
+Selection Sort,ASCENDING,40,780,0.0034,-2
+Selection Sort,DESCENDING,40,780,0.0051,-2
+Bubble Sort,RANDOM,40,780,0.0090,-2
+Bubble Sort,ASCENDING,40,780,0.0030,-2
+Bubble Sort,DESCENDING,40,780,0.0031,-2
+Optimized Bubble Sort,RANDOM,40,770,0.0092,-2
+Optimized Bubble Sort,ASCENDING,40,39,0.0004,-2
+Optimized Bubble Sort,DESCENDING,40,780,0.0033,-2
+Insertion Sort,RANDOM,40,445,0.0036,-2
+Insertion Sort,ASCENDING,40,39,0.0005,-2
+Insertion Sort,DESCENDING,40,780,0.0036,-2
+Merge Sort,RANDOM,40,162,0.0092,-2
+Merge Sort,ASCENDING,40,100,0.0036,-2
+Merge Sort,DESCENDING,40,116,0.0033,-2
+Quick Sort,RANDOM,40,178,0.0058,-2
+Quick Sort,ASCENDING,40,780,0.0041,-2
+Quick Sort,DESCENDING,40,780,0.0035,-2
+Heap Sort,RANDOM,40,303,0.0056,-2
+Heap Sort,ASCENDING,40,321,0.0056,-2
+Heap Sort,DESCENDING,40,278,0.0039,-2
+Sequential Search (Iterative),BEST,40,1,0.0007,0
+Sequential Search (Iterative),AVERAGE,40,21,0.0004,20
+Sequential Search (Iterative),WORST,40,40,0.0003,-1
+Sequential Search (Recursive),BEST,40,1,0.0031,0
+Sequential Search (Recursive),AVERAGE,40,21,0.0015,20
+Sequential Search (Recursive),WORST,40,40,0.0009,-1
+Binary Search (Iterative),BEST,40,1,0.0006,20
+Binary Search (Iterative),AVERAGE,40,9,0.0002,1
+Binary Search (Iterative),WORST,40,12,0.0004,-1
+Binary Search (Recursive),BEST,40,1,0.0015,20
+Binary Search (Recursive),AVERAGE,40,9,0.0007,1
+Binary Search (Recursive),WORST,40,12,0.0005,-1
+Selection Sort,RANDOM,50,1225,0.0090,-2
+Selection Sort,ASCENDING,50,1225,0.0036,-2
+Selection Sort,DESCENDING,50,1225,0.0054,-2
+Bubble Sort,RANDOM,50,1225,0.0100,-2
+Bubble Sort,ASCENDING,50,1225,0.0027,-2
+Bubble Sort,DESCENDING,50,1225,0.0034,-2
+Optimized Bubble Sort,RANDOM,50,1159,0.0107,-2
+Optimized Bubble Sort,ASCENDING,50,49,0.0004,-2
+Optimized Bubble Sort,DESCENDING,50,1225,0.0033,-2
+Insertion Sort,RANDOM,50,671,0.0038,-2
+Insertion Sort,ASCENDING,50,49,0.0004,-2
+Insertion Sort,DESCENDING,50,1225,0.0036,-2
+Merge Sort,RANDOM,50,215,0.0094,-2
+Merge Sort,ASCENDING,50,133,0.0038,-2
+Merge Sort,DESCENDING,50,153,0.0035,-2
+Quick Sort,RANDOM,50,272,0.0064,-2
+Quick Sort,ASCENDING,50,1225,0.0042,-2
+Quick Sort,DESCENDING,50,1225,0.0038,-2
+Heap Sort,RANDOM,50,416,0.0062,-2
+Heap Sort,ASCENDING,50,434,0.0052,-2
+Heap Sort,DESCENDING,50,379,0.0046,-2
+Sequential Search (Iterative),BEST,50,1,0.0005,0
+Sequential Search (Iterative),AVERAGE,50,26,0.0002,25
+Sequential Search (Iterative),WORST,50,50,0.0002,-1
+Sequential Search (Recursive),BEST,50,1,0.0031,0
+Sequential Search (Recursive),AVERAGE,50,26,0.0011,25
+Sequential Search (Recursive),WORST,50,50,0.0008,-1
+Binary Search (Iterative),BEST,50,1,0.0007,25
+Binary Search (Iterative),AVERAGE,50,5,0.0003,19
+Binary Search (Iterative),WORST,50,12,0.0003,-1
+Binary Search (Recursive),BEST,50,1,0.0011,25
+Binary Search (Recursive),AVERAGE,50,5,0.0007,19
+Binary Search (Recursive),WORST,50,12,0.0004,-1
+Selection Sort,RANDOM,60,1770,0.0110,-2
+Selection Sort,ASCENDING,60,1770,0.0042,-2
+Selection Sort,DESCENDING,60,1770,0.0067,-2
+Bubble Sort,RANDOM,60,1770,0.0158,-2
+Bubble Sort,ASCENDING,60,1770,0.0058,-2
+Bubble Sort,DESCENDING,60,1770,0.0059,-2
+Optimized Bubble Sort,RANDOM,60,1704,0.0198,-2
+Optimized Bubble Sort,ASCENDING,60,59,0.0006,-2
+Optimized Bubble Sort,DESCENDING,60,1770,0.0057,-2
+Insertion Sort,RANDOM,60,860,0.0047,-2
+Insertion Sort,ASCENDING,60,59,0.0004,-2
+Insertion Sort,DESCENDING,60,1770,0.0059,-2
+Merge Sort,RANDOM,60,285,0.0128,-2
+Merge Sort,ASCENDING,60,172,0.0051,-2
+Merge Sort,DESCENDING,60,184,0.0048,-2
+Quick Sort,RANDOM,60,297,0.0083,-2
+Quick Sort,ASCENDING,60,1770,0.0079,-2
+Quick Sort,DESCENDING,60,1770,0.0061,-2
+Heap Sort,RANDOM,60,534,0.0088,-2
+Heap Sort,ASCENDING,60,546,0.0072,-2
+Heap Sort,DESCENDING,60,484,0.0059,-2
+Sequential Search (Iterative),BEST,60,1,0.0006,0
+Sequential Search (Iterative),AVERAGE,60,31,0.0003,30
+Sequential Search (Iterative),WORST,60,60,0.0004,-1
+Sequential Search (Recursive),BEST,60,1,0.0033,0
+Sequential Search (Recursive),AVERAGE,60,31,0.0014,30
+Sequential Search (Recursive),WORST,60,60,0.0011,-1
+Binary Search (Iterative),BEST,60,1,0.0007,30
+Binary Search (Iterative),AVERAGE,60,11,0.0005,58
+Binary Search (Iterative),WORST,60,12,0.0004,-1
+Binary Search (Recursive),BEST,60,1,0.0020,30
+Binary Search (Recursive),AVERAGE,60,11,0.0018,58
+Binary Search (Recursive),WORST,60,12,0.0008,-1
+Selection Sort,RANDOM,70,2415,0.0130,-2
+Selection Sort,ASCENDING,70,2415,0.0054,-2
+Selection Sort,DESCENDING,70,2415,0.0086,-2
+Bubble Sort,RANDOM,70,2415,0.0196,-2
+Bubble Sort,ASCENDING,70,2415,0.0050,-2
+Bubble Sort,DESCENDING,70,2415,0.0051,-2
+Optimized Bubble Sort,RANDOM,70,2400,0.0193,-2
+Optimized Bubble Sort,ASCENDING,70,69,0.0002,-2
+Optimized Bubble Sort,DESCENDING,70,2415,0.0052,-2
+Insertion Sort,RANDOM,70,1266,0.0050,-2
+Insertion Sort,ASCENDING,70,69,0.0003,-2
+Insertion Sort,DESCENDING,70,2415,0.0051,-2
+Merge Sort,RANDOM,70,340,0.0142,-2
+Merge Sort,ASCENDING,70,205,0.0051,-2
+Merge Sort,DESCENDING,70,227,0.0042,-2
+Quick Sort,RANDOM,70,354,0.0083,-2
+Quick Sort,ASCENDING,70,2415,0.0070,-2
+Quick Sort,DESCENDING,70,2415,0.0057,-2
+Heap Sort,RANDOM,70,639,0.0082,-2
+Heap Sort,ASCENDING,70,674,0.0080,-2
+Heap Sort,DESCENDING,70,592,0.0066,-2
+Sequential Search (Iterative),BEST,70,1,0.0008,0
+Sequential Search (Iterative),AVERAGE,70,36,0.0003,35
+Sequential Search (Iterative),WORST,70,70,0.0002,-1
+Sequential Search (Recursive),BEST,70,1,0.0036,0
+Sequential Search (Recursive),AVERAGE,70,36,0.0017,35
+Sequential Search (Recursive),WORST,70,70,0.0012,-1
+Binary Search (Iterative),BEST,70,1,0.0009,35
+Binary Search (Iterative),AVERAGE,70,11,0.0005,21
+Binary Search (Iterative),WORST,70,14,0.0003,-1
+Binary Search (Recursive),BEST,70,1,0.0013,35
+Binary Search (Recursive),AVERAGE,70,11,0.0007,21
+Binary Search (Recursive),WORST,70,14,0.0005,-1
+Selection Sort,RANDOM,80,3160,0.0181,-2
+Selection Sort,ASCENDING,80,3160,0.0079,-2
+Selection Sort,DESCENDING,80,3160,0.0128,-2
+Bubble Sort,RANDOM,80,3160,0.0270,-2
+Bubble Sort,ASCENDING,80,3160,0.0084,-2
+Bubble Sort,DESCENDING,80,3160,0.0081,-2
+Optimized Bubble Sort,RANDOM,80,3105,0.0256,-2
+Optimized Bubble Sort,ASCENDING,80,79,0.0005,-2
+Optimized Bubble Sort,DESCENDING,80,3160,0.0079,-2
+Insertion Sort,RANDOM,80,1557,0.0059,-2
+Insertion Sort,ASCENDING,80,79,0.0006,-2
+Insertion Sort,DESCENDING,80,3160,0.0082,-2
+Merge Sort,RANDOM,80,410,0.0155,-2
+Merge Sort,ASCENDING,80,240,0.0057,-2
+Merge Sort,DESCENDING,80,272,0.0060,-2
+Quick Sort,RANDOM,80,487,0.0098,-2
+Quick Sort,ASCENDING,80,3160,0.0102,-2
+Quick Sort,DESCENDING,80,3160,0.0074,-2
+Heap Sort,RANDOM,80,774,0.0099,-2
+Heap Sort,ASCENDING,80,809,0.0085,-2
+Heap Sort,DESCENDING,80,710,0.0070,-2
+Sequential Search (Iterative),BEST,80,1,0.0009,0
+Sequential Search (Iterative),AVERAGE,80,41,0.0002,40
+Sequential Search (Iterative),WORST,80,80,0.0002,-1
+Sequential Search (Recursive),BEST,80,1,0.0512,0
+Sequential Search (Recursive),AVERAGE,80,41,0.0011,40
+Sequential Search (Recursive),WORST,80,80,0.0010,-1
+Binary Search (Iterative),BEST,80,1,0.0006,40
+Binary Search (Iterative),AVERAGE,80,11,0.0004,72
+Binary Search (Iterative),WORST,80,14,0.0003,-1
+Binary Search (Recursive),BEST,80,1,0.0032,40
+Binary Search (Recursive),AVERAGE,80,11,0.0007,72
+Binary Search (Recursive),WORST,80,14,0.0004,-1
+Selection Sort,RANDOM,90,4005,0.0170,-2
+Selection Sort,ASCENDING,90,4005,0.0074,-2
+Selection Sort,DESCENDING,90,4005,0.0113,-2
+Bubble Sort,RANDOM,90,4005,0.0285,-2
+Bubble Sort,ASCENDING,90,4005,0.0068,-2
+Bubble Sort,DESCENDING,90,4005,0.0083,-2
+Optimized Bubble Sort,RANDOM,90,3852,0.0339,-2
+Optimized Bubble Sort,ASCENDING,90,89,0.0004,-2
+Optimized Bubble Sort,DESCENDING,90,4005,0.0105,-2
+Insertion Sort,RANDOM,90,1927,0.0082,-2
+Insertion Sort,ASCENDING,90,89,0.0008,-2
+Insertion Sort,DESCENDING,90,4005,0.0093,-2
+Merge Sort,RANDOM,90,471,0.0187,-2
+Merge Sort,ASCENDING,90,275,0.0078,-2
+Merge Sort,DESCENDING,90,317,0.0071,-2
+Quick Sort,RANDOM,90,594,0.0127,-2
+Quick Sort,ASCENDING,90,4005,0.0159,-2
+Quick Sort,DESCENDING,90,4005,0.0114,-2
+Heap Sort,RANDOM,90,891,0.0132,-2
+Heap Sort,ASCENDING,90,946,0.0121,-2
+Heap Sort,DESCENDING,90,825,0.0098,-2
+Sequential Search (Iterative),BEST,90,1,0.0009,0
+Sequential Search (Iterative),AVERAGE,90,46,0.0004,45
+Sequential Search (Iterative),WORST,90,90,0.0002,-1
+Sequential Search (Recursive),BEST,90,1,0.0133,0
+Sequential Search (Recursive),AVERAGE,90,46,0.0573,45
+Sequential Search (Recursive),WORST,90,90,0.0012,-1
+Binary Search (Iterative),BEST,90,1,0.0007,45
+Binary Search (Iterative),AVERAGE,90,13,0.0006,41
+Binary Search (Iterative),WORST,90,14,0.0003,-1
+Binary Search (Recursive),BEST,90,1,0.0037,45
+Binary Search (Recursive),AVERAGE,90,13,0.0222,41
+Binary Search (Recursive),WORST,90,14,0.0005,-1
+Selection Sort,RANDOM,100,4950,0.0218,-2
+Selection Sort,ASCENDING,100,4950,0.0092,-2
+Selection Sort,DESCENDING,100,4950,0.0129,-2
+Bubble Sort,RANDOM,100,4950,0.0317,-2
+Bubble Sort,ASCENDING,100,4950,0.0073,-2
+Bubble Sort,DESCENDING,100,4950,0.0080,-2
+Optimized Bubble Sort,RANDOM,100,4797,0.0317,-2
+Optimized Bubble Sort,ASCENDING,100,99,0.0006,-2
+Optimized Bubble Sort,DESCENDING,100,4950,0.0081,-2
+Insertion Sort,RANDOM,100,2359,0.0073,-2
+Insertion Sort,ASCENDING,100,99,0.0005,-2
+Insertion Sort,DESCENDING,100,4950,0.0083,-2
+Merge Sort,RANDOM,100,541,0.0169,-2
+Merge Sort,ASCENDING,100,316,0.0061,-2
+Merge Sort,DESCENDING,100,356,0.0053,-2
+Quick Sort,RANDOM,100,583,0.0121,-2
+Quick Sort,ASCENDING,100,4950,0.0117,-2
+Quick Sort,DESCENDING,100,4950,0.0090,-2
+Heap Sort,RANDOM,100,1027,0.0123,-2
+Heap Sort,ASCENDING,100,1081,0.0116,-2
+Heap Sort,DESCENDING,100,944,0.0093,-2
+Sequential Search (Iterative),BEST,100,1,0.0008,0
+Sequential Search (Iterative),AVERAGE,100,51,0.0002,50
+Sequential Search (Iterative),WORST,100,100,0.0004,-1
+Sequential Search (Recursive),BEST,100,1,0.0007,0
+Sequential Search (Recursive),AVERAGE,100,51,0.0010,50
+Sequential Search (Recursive),WORST,100,100,0.0008,-1
+Binary Search (Iterative),BEST,100,1,0.0006,50
+Binary Search (Iterative),AVERAGE,100,13,0.0004,17
+Binary Search (Iterative),WORST,100,14,0.0003,-1
+Binary Search (Recursive),BEST,100,1,0.0006,50
+Binary Search (Recursive),AVERAGE,100,13,0.0005,17
+Binary Search (Recursive),WORST,100,14,0.0002,-1
+Selection Sort,RANDOM,110,5995,0.0236,-2
+Selection Sort,ASCENDING,110,5995,0.0103,-2
+Selection Sort,DESCENDING,110,5995,0.0147,-2
+Bubble Sort,RANDOM,110,5995,0.0465,-2
+Bubble Sort,ASCENDING,110,5995,0.0122,-2
+Bubble Sort,DESCENDING,110,5995,0.0117,-2
+Optimized Bubble Sort,RANDOM,110,5904,0.0384,-2
+Optimized Bubble Sort,ASCENDING,110,109,0.0003,-2
+Optimized Bubble Sort,DESCENDING,110,5995,0.0092,-2
+Insertion Sort,RANDOM,110,3183,0.0078,-2
+Insertion Sort,ASCENDING,110,109,0.0007,-2
+Insertion Sort,DESCENDING,110,5995,0.0095,-2
+Merge Sort,RANDOM,110,623,0.0176,-2
+Merge Sort,ASCENDING,110,357,0.0065,-2
+Merge Sort,DESCENDING,110,395,0.0061,-2
+Quick Sort,RANDOM,110,722,0.0133,-2
+Quick Sort,ASCENDING,110,5995,0.0137,-2
+Quick Sort,DESCENDING,110,5995,0.0106,-2
+Heap Sort,RANDOM,110,1159,0.0140,-2
+Heap Sort,ASCENDING,110,1214,0.0132,-2
+Heap Sort,DESCENDING,110,1071,0.0119,-2
+Sequential Search (Iterative),BEST,110,1,0.0010,0
+Sequential Search (Iterative),AVERAGE,110,56,0.0003,55
+Sequential Search (Iterative),WORST,110,110,0.0003,-1
+Sequential Search (Recursive),BEST,110,1,0.0009,0
+Sequential Search (Recursive),AVERAGE,110,56,0.0011,55
+Sequential Search (Recursive),WORST,110,110,0.0012,-1
+Binary Search (Iterative),BEST,110,1,0.0007,55
+Binary Search (Iterative),AVERAGE,110,11,0.0005,8
+Binary Search (Iterative),WORST,110,14,0.0003,-1
+Binary Search (Recursive),BEST,110,1,0.0006,55
+Binary Search (Recursive),AVERAGE,110,11,0.0004,8
+Binary Search (Recursive),WORST,110,14,0.0003,-1
+Selection Sort,RANDOM,120,7140,0.0301,-2
+Selection Sort,ASCENDING,120,7140,0.0168,-2
+Selection Sort,DESCENDING,120,7140,0.0194,-2
+Bubble Sort,RANDOM,120,7140,0.0553,-2
+Bubble Sort,ASCENDING,120,7140,0.0161,-2
+Bubble Sort,DESCENDING,120,7140,0.0172,-2
+Optimized Bubble Sort,RANDOM,120,7112,0.0710,-2
+Optimized Bubble Sort,ASCENDING,120,119,0.0003,-2
+Optimized Bubble Sort,DESCENDING,120,7140,0.0126,-2
+Insertion Sort,RANDOM,120,3787,0.0092,-2
+Insertion Sort,ASCENDING,120,119,0.0005,-2
+Insertion Sort,DESCENDING,120,7140,0.0106,-2
+Merge Sort,RANDOM,120,674,0.0193,-2
+Merge Sort,ASCENDING,120,404,0.0068,-2
+Merge Sort,DESCENDING,120,428,0.0068,-2
+Quick Sort,RANDOM,120,1041,0.0146,-2
+Quick Sort,ASCENDING,120,7140,0.0157,-2
+Quick Sort,DESCENDING,120,7140,0.0122,-2
+Heap Sort,RANDOM,120,1272,0.0155,-2
+Heap Sort,ASCENDING,120,1350,0.0134,-2
+Heap Sort,DESCENDING,120,1196,0.0107,-2
+Sequential Search (Iterative),BEST,120,1,0.0009,0
+Sequential Search (Iterative),AVERAGE,120,61,0.0003,60
+Sequential Search (Iterative),WORST,120,120,0.0005,-1
+Sequential Search (Recursive),BEST,120,1,0.0007,0
+Sequential Search (Recursive),AVERAGE,120,61,0.0011,60
+Sequential Search (Recursive),WORST,120,120,0.0011,-1
+Binary Search (Iterative),BEST,120,1,0.0006,60
+Binary Search (Iterative),AVERAGE,120,13,0.0004,91
+Binary Search (Iterative),WORST,120,14,0.0003,-1
+Binary Search (Recursive),BEST,120,1,0.0006,60
+Binary Search (Recursive),AVERAGE,120,13,0.0005,91
+Binary Search (Recursive),WORST,120,14,0.0002,-1
+Selection Sort,RANDOM,130,8385,0.0369,-2
+Selection Sort,ASCENDING,130,8385,0.0189,-2
+Selection Sort,DESCENDING,130,8385,0.0261,-2
+Bubble Sort,RANDOM,130,8385,0.0586,-2
+Bubble Sort,ASCENDING,130,8385,0.0207,-2
+Bubble Sort,DESCENDING,130,8385,0.0216,-2
+Optimized Bubble Sort,RANDOM,130,8294,0.0560,-2
+Optimized Bubble Sort,ASCENDING,130,129,0.0004,-2
+Optimized Bubble Sort,DESCENDING,130,8385,0.0118,-2
+Insertion Sort,RANDOM,130,4632,0.0091,-2
+Insertion Sort,ASCENDING,130,129,0.0006,-2
+Insertion Sort,DESCENDING,130,8385,0.0119,-2
+Merge Sort,RANDOM,130,753,0.0219,-2
+Merge Sort,ASCENDING,130,451,0.0076,-2
+Merge Sort,DESCENDING,130,463,0.0069,-2
+Quick Sort,RANDOM,130,931,0.0162,-2
+Quick Sort,ASCENDING,130,8385,0.0185,-2
+Quick Sort,DESCENDING,130,8385,0.0143,-2
+Heap Sort,RANDOM,130,1428,0.0168,-2
+Heap Sort,ASCENDING,130,1490,0.0144,-2
+Heap Sort,DESCENDING,130,1326,0.0123,-2
+Sequential Search (Iterative),BEST,130,1,0.0008,0
+Sequential Search (Iterative),AVERAGE,130,66,0.0002,65
+Sequential Search (Iterative),WORST,130,130,0.0005,-1
+Sequential Search (Recursive),BEST,130,1,0.0007,0
+Sequential Search (Recursive),AVERAGE,130,66,0.0011,65
+Sequential Search (Recursive),WORST,130,130,0.0010,-1
+Binary Search (Iterative),BEST,130,1,0.0007,65
+Binary Search (Iterative),AVERAGE,130,13,0.0004,11
+Binary Search (Iterative),WORST,130,16,0.0003,-1
+Binary Search (Recursive),BEST,130,1,0.0006,65
+Binary Search (Recursive),AVERAGE,130,13,0.0005,11
+Binary Search (Recursive),WORST,130,16,0.0003,-1
+Selection Sort,RANDOM,140,9730,0.0325,-2
+Selection Sort,ASCENDING,140,9730,0.0161,-2
+Selection Sort,DESCENDING,140,9730,0.0207,-2
+Bubble Sort,RANDOM,140,9730,0.0568,-2
+Bubble Sort,ASCENDING,140,9730,0.0134,-2
+Bubble Sort,DESCENDING,140,9730,0.0136,-2
+Optimized Bubble Sort,RANDOM,140,9559,0.0571,-2
+Optimized Bubble Sort,ASCENDING,140,139,0.0003,-2
+Optimized Bubble Sort,DESCENDING,140,9730,0.0134,-2
+Insertion Sort,RANDOM,140,4930,0.0108,-2
+Insertion Sort,ASCENDING,140,139,0.0006,-2
+Insertion Sort,DESCENDING,140,9730,0.0136,-2
+Merge Sort,RANDOM,140,835,0.0229,-2
+Merge Sort,ASCENDING,140,480,0.0077,-2
+Merge Sort,DESCENDING,140,524,0.0076,-2
+Quick Sort,RANDOM,140,940,0.0177,-2
+Quick Sort,ASCENDING,140,9730,0.0208,-2
+Quick Sort,DESCENDING,140,9730,0.0160,-2
+Heap Sort,RANDOM,140,1577,0.0186,-2
+Heap Sort,ASCENDING,140,1645,0.0162,-2
+Heap Sort,DESCENDING,140,1456,0.0138,-2
+Sequential Search (Iterative),BEST,140,1,0.0008,0
+Sequential Search (Iterative),AVERAGE,140,71,0.0003,70
+Sequential Search (Iterative),WORST,140,140,0.0002,-1
+Sequential Search (Recursive),BEST,140,1,0.0008,0
+Sequential Search (Recursive),AVERAGE,140,71,0.0011,70
+Sequential Search (Recursive),WORST,140,140,0.0010,-1
+Binary Search (Iterative),BEST,140,1,0.0007,70
+Binary Search (Iterative),AVERAGE,140,11,0.0004,60
+Binary Search (Iterative),WORST,140,16,0.0003,-1
+Binary Search (Recursive),BEST,140,1,0.0005,70
+Binary Search (Recursive),AVERAGE,140,11,0.0005,60
+Binary Search (Recursive),WORST,140,16,0.0003,-1
+Selection Sort,RANDOM,150,11175,0.0338,-2
+Selection Sort,ASCENDING,150,11175,0.0171,-2
+Selection Sort,DESCENDING,150,11175,0.0228,-2
+Bubble Sort,RANDOM,150,11175,0.0778,-2
+Bubble Sort,ASCENDING,150,11175,0.0173,-2
+Bubble Sort,DESCENDING,150,11175,0.0175,-2
+Optimized Bubble Sort,RANDOM,150,11097,0.0783,-2
+Optimized Bubble Sort,ASCENDING,150,149,0.0004,-2
+Optimized Bubble Sort,DESCENDING,150,11175,0.0242,-2
+Insertion Sort,RANDOM,150,5334,0.0136,-2
+Insertion Sort,ASCENDING,150,149,0.0008,-2
+Insertion Sort,DESCENDING,150,11175,0.0203,-2
+Merge Sort,RANDOM,150,902,0.0285,-2
+Merge Sort,ASCENDING,150,515,0.0107,-2
+Merge Sort,DESCENDING,150,579,0.0103,-2
+Quick Sort,RANDOM,150,1047,0.0184,-2
+Quick Sort,ASCENDING,150,11175,0.0346,-2
+Quick Sort,DESCENDING,150,11175,0.0271,-2
+Heap Sort,RANDOM,150,1719,0.0216,-2
+Heap Sort,ASCENDING,150,1802,0.0206,-2
+Heap Sort,DESCENDING,150,1596,0.0182,-2
+Sequential Search (Iterative),BEST,150,1,0.0007,0
+Sequential Search (Iterative),AVERAGE,150,76,0.0004,75
+Sequential Search (Iterative),WORST,150,150,0.0005,-1
+Sequential Search (Recursive),BEST,150,1,0.0009,0
+Sequential Search (Recursive),AVERAGE,150,76,0.0016,75
+Sequential Search (Recursive),WORST,150,150,0.0021,-1
+Binary Search (Iterative),BEST,150,1,0.0007,75
+Binary Search (Iterative),AVERAGE,150,15,0.0004,5
+Binary Search (Iterative),WORST,150,16,0.0004,-1
+Binary Search (Recursive),BEST,150,1,0.0006,75
+Binary Search (Recursive),AVERAGE,150,15,0.0004,5
+Binary Search (Recursive),WORST,150,16,0.0004,-1
+Selection Sort,RANDOM,160,12720,0.0447,-2
+Selection Sort,ASCENDING,160,12720,0.0256,-2
+Selection Sort,DESCENDING,160,12720,0.0362,-2
+Bubble Sort,RANDOM,160,12720,0.0814,-2
+Bubble Sort,ASCENDING,160,12720,0.0253,-2
+Bubble Sort,DESCENDING,160,12720,0.0262,-2
+Optimized Bubble Sort,RANDOM,160,12549,0.0798,-2
+Optimized Bubble Sort,ASCENDING,160,159,0.0007,-2
+Optimized Bubble Sort,DESCENDING,160,12720,0.0247,-2
+Insertion Sort,RANDOM,160,6290,0.0180,-2
+Insertion Sort,ASCENDING,160,159,0.0009,-2
+Insertion Sort,DESCENDING,160,12720,0.0308,-2
+Merge Sort,RANDOM,160,981,0.0324,-2
+Merge Sort,ASCENDING,160,560,0.0122,-2
+Merge Sort,DESCENDING,160,624,0.0117,-2
+Quick Sort,RANDOM,160,1254,0.0236,-2
+Quick Sort,ASCENDING,160,12720,0.0388,-2
+Quick Sort,DESCENDING,160,12720,0.0310,-2
+Heap Sort,RANDOM,160,1860,0.0263,-2
+Heap Sort,ASCENDING,160,1956,0.0208,-2
+Heap Sort,DESCENDING,160,1736,0.0179,-2
+Sequential Search (Iterative),BEST,160,1,0.0016,0
+Sequential Search (Iterative),AVERAGE,160,81,0.0003,80
+Sequential Search (Iterative),WORST,160,160,0.0002,-1
+Sequential Search (Recursive),BEST,160,1,0.0017,0
+Sequential Search (Recursive),AVERAGE,160,81,0.0013,80
+Sequential Search (Recursive),WORST,160,160,0.0011,-1
+Binary Search (Iterative),BEST,160,1,0.0015,80
+Binary Search (Iterative),AVERAGE,160,11,0.0004,43
+Binary Search (Iterative),WORST,160,16,0.0003,-1
+Binary Search (Recursive),BEST,160,1,0.0013,80
+Binary Search (Recursive),AVERAGE,160,11,0.0004,43
+Binary Search (Recursive),WORST,160,16,0.0003,-1
+Selection Sort,RANDOM,170,14365,0.0419,-2
+Selection Sort,ASCENDING,170,14365,0.0214,-2
+Selection Sort,DESCENDING,170,14365,0.0290,-2
+Bubble Sort,RANDOM,170,14365,0.0974,-2
+Bubble Sort,ASCENDING,170,14365,0.0317,-2
+Bubble Sort,DESCENDING,170,14365,0.0238,-2
+Optimized Bubble Sort,RANDOM,170,14337,0.0737,-2
+Optimized Bubble Sort,ASCENDING,170,169,0.0003,-2
+Optimized Bubble Sort,DESCENDING,170,14365,0.0181,-2
+Insertion Sort,RANDOM,170,7616,0.0131,-2
+Insertion Sort,ASCENDING,170,169,0.0007,-2
+Insertion Sort,DESCENDING,170,14365,0.0182,-2
+Merge Sort,RANDOM,170,1049,0.0261,-2
+Merge Sort,ASCENDING,170,595,0.0089,-2
+Merge Sort,DESCENDING,170,679,0.0086,-2
+Quick Sort,RANDOM,170,1328,0.0214,-2
+Quick Sort,ASCENDING,170,14365,0.0283,-2
+Quick Sort,DESCENDING,170,14365,0.0263,-2
+Heap Sort,RANDOM,170,2021,0.0232,-2
+Heap Sort,ASCENDING,170,2113,0.0204,-2
+Heap Sort,DESCENDING,170,1858,0.0166,-2
+Sequential Search (Iterative),BEST,170,1,0.0005,0
+Sequential Search (Iterative),AVERAGE,170,86,0.0004,85
+Sequential Search (Iterative),WORST,170,170,0.0003,-1
+Sequential Search (Recursive),BEST,170,1,0.0008,0
+Sequential Search (Recursive),AVERAGE,170,86,0.0015,85
+Sequential Search (Recursive),WORST,170,170,0.0013,-1
+Binary Search (Iterative),BEST,170,1,0.0006,85
+Binary Search (Iterative),AVERAGE,170,15,0.0006,71
+Binary Search (Iterative),WORST,170,16,0.0003,-1
+Binary Search (Recursive),BEST,170,1,0.0006,85
+Binary Search (Recursive),AVERAGE,170,15,0.0006,71
+Binary Search (Recursive),WORST,170,16,0.0002,-1
+Selection Sort,RANDOM,180,16110,0.0452,-2
+Selection Sort,ASCENDING,180,16110,0.0240,-2
+Selection Sort,DESCENDING,180,16110,0.0291,-2
+Bubble Sort,RANDOM,180,16110,0.0836,-2
+Bubble Sort,ASCENDING,180,16110,0.0184,-2
+Bubble Sort,DESCENDING,180,16110,0.0203,-2
+Optimized Bubble Sort,RANDOM,180,16032,0.0877,-2
+Optimized Bubble Sort,ASCENDING,180,179,0.0003,-2
+Optimized Bubble Sort,DESCENDING,180,16110,0.0203,-2
+Insertion Sort,RANDOM,180,8120,0.0142,-2
+Insertion Sort,ASCENDING,180,179,0.0007,-2
+Insertion Sort,DESCENDING,180,16110,0.0197,-2
+Merge Sort,RANDOM,180,1122,0.0289,-2
+Merge Sort,ASCENDING,180,640,0.0088,-2
+Merge Sort,DESCENDING,180,724,0.0086,-2
+Quick Sort,RANDOM,180,1392,0.0219,-2
+Quick Sort,ASCENDING,180,16110,0.0315,-2
+Quick Sort,DESCENDING,180,16110,0.0246,-2
+Heap Sort,RANDOM,180,2179,0.0248,-2
+Heap Sort,ASCENDING,180,2268,0.0215,-2
+Heap Sort,DESCENDING,180,2002,0.0178,-2
+Sequential Search (Iterative),BEST,180,1,0.0006,0
+Sequential Search (Iterative),AVERAGE,180,91,0.0002,90
+Sequential Search (Iterative),WORST,180,180,0.0003,-1
+Sequential Search (Recursive),BEST,180,1,0.0007,0
+Sequential Search (Recursive),AVERAGE,180,91,0.0014,90
+Sequential Search (Recursive),WORST,180,180,0.0014,-1
+Binary Search (Iterative),BEST,180,1,0.0006,90
+Binary Search (Iterative),AVERAGE,180,11,0.0003,178
+Binary Search (Iterative),WORST,180,16,0.0004,-1
+Binary Search (Recursive),BEST,180,1,0.0008,90
+Binary Search (Recursive),AVERAGE,180,11,0.0004,178
+Binary Search (Recursive),WORST,180,16,0.0003,-1
+Selection Sort,RANDOM,190,17955,0.0508,-2
+Selection Sort,ASCENDING,190,17955,0.0263,-2
+Selection Sort,DESCENDING,190,17955,0.0329,-2
+Bubble Sort,RANDOM,190,17955,0.0832,-2
+Bubble Sort,ASCENDING,190,17955,0.0202,-2
+Bubble Sort,DESCENDING,190,17955,0.0223,-2
+Optimized Bubble Sort,RANDOM,190,17900,0.0875,-2
+Optimized Bubble Sort,ASCENDING,190,189,0.0004,-2
+Optimized Bubble Sort,DESCENDING,190,17955,0.0221,-2
+Insertion Sort,RANDOM,190,9591,0.0178,-2
+Insertion Sort,ASCENDING,190,189,0.0007,-2
+Insertion Sort,DESCENDING,190,17955,0.0243,-2
+Merge Sort,RANDOM,190,1206,0.0294,-2
+Merge Sort,ASCENDING,190,691,0.0103,-2
+Merge Sort,DESCENDING,190,763,0.0095,-2
+Quick Sort,RANDOM,190,1347,0.0238,-2
+Quick Sort,ASCENDING,190,17955,0.0341,-2
+Quick Sort,DESCENDING,190,17955,0.0276,-2
+Heap Sort,RANDOM,190,2304,0.0249,-2
+Heap Sort,ASCENDING,190,2423,0.0224,-2
+Heap Sort,DESCENDING,190,2148,0.0197,-2
+Sequential Search (Iterative),BEST,190,1,0.0006,0
+Sequential Search (Iterative),AVERAGE,190,96,0.0002,95
+Sequential Search (Iterative),WORST,190,190,0.0004,-1
+Sequential Search (Recursive),BEST,190,1,0.0007,0
+Sequential Search (Recursive),AVERAGE,190,96,0.0014,95
+Sequential Search (Recursive),WORST,190,190,0.0015,-1
+Binary Search (Iterative),BEST,190,1,0.0006,95
+Binary Search (Iterative),AVERAGE,190,13,0.0004,52
+Binary Search (Iterative),WORST,190,16,0.0003,-1
+Binary Search (Recursive),BEST,190,1,0.0006,95
+Binary Search (Recursive),AVERAGE,190,13,0.0005,52
+Binary Search (Recursive),WORST,190,16,0.0003,-1
+Selection Sort,RANDOM,200,19900,0.0627,-2
+Selection Sort,ASCENDING,200,19900,0.0354,-2
+Selection Sort,DESCENDING,200,19900,0.0470,-2
+Bubble Sort,RANDOM,200,19900,0.1093,-2
+Bubble Sort,ASCENDING,200,19900,0.0356,-2
+Bubble Sort,DESCENDING,200,19900,0.0399,-2
+Optimized Bubble Sort,RANDOM,200,19894,0.1031,-2
+Optimized Bubble Sort,ASCENDING,200,199,0.0007,-2
+Optimized Bubble Sort,DESCENDING,200,19900,0.0398,-2
+Insertion Sort,RANDOM,200,10770,0.0187,-2
+Insertion Sort,ASCENDING,200,199,0.0011,-2
+Insertion Sort,DESCENDING,200,19900,0.0308,-2
+Merge Sort,RANDOM,200,1274,0.0557,-2
+Merge Sort,ASCENDING,200,732,0.0142,-2
+Merge Sort,DESCENDING,200,812,0.0132,-2
+Quick Sort,RANDOM,200,1637,0.0288,-2
+Quick Sort,ASCENDING,200,19900,0.0568,-2
+Quick Sort,DESCENDING,200,19900,0.0456,-2
+Heap Sort,RANDOM,200,2436,0.0321,-2
+Heap Sort,ASCENDING,200,2587,0.0272,-2
+Heap Sort,DESCENDING,200,2275,0.0251,-2
+Sequential Search (Iterative),BEST,200,1,0.0011,0
+Sequential Search (Iterative),AVERAGE,200,101,0.0004,100
+Sequential Search (Iterative),WORST,200,200,0.0004,-1
+Sequential Search (Recursive),BEST,200,1,0.0011,0
+Sequential Search (Recursive),AVERAGE,200,101,0.0018,100
+Sequential Search (Recursive),WORST,200,200,0.0031,-1
+Binary Search (Iterative),BEST,200,1,0.0008,100
+Binary Search (Iterative),AVERAGE,200,15,0.0005,98
+Binary Search (Iterative),WORST,200,16,0.0004,-1
+Binary Search (Recursive),BEST,200,1,0.0009,100
+Binary Search (Recursive),AVERAGE,200,15,0.0005,98
+Binary Search (Recursive),WORST,200,16,0.0003,-1
+Selection Sort,RANDOM,210,21945,0.0539,-2
+Selection Sort,ASCENDING,210,21945,0.0293,-2
+Selection Sort,DESCENDING,210,21945,0.0388,-2
+Bubble Sort,RANDOM,210,21945,0.1070,-2
+Bubble Sort,ASCENDING,210,21945,0.0311,-2
+Bubble Sort,DESCENDING,210,21945,0.0498,-2
+Optimized Bubble Sort,RANDOM,210,21755,0.1169,-2
+Optimized Bubble Sort,ASCENDING,210,209,0.0004,-2
+Optimized Bubble Sort,DESCENDING,210,21945,0.0257,-2
+Insertion Sort,RANDOM,210,11300,0.0168,-2
+Insertion Sort,ASCENDING,210,209,0.0007,-2
+Insertion Sort,DESCENDING,210,21945,0.0254,-2
+Merge Sort,RANDOM,210,1354,0.0343,-2
+Merge Sort,ASCENDING,210,775,0.0113,-2
+Merge Sort,DESCENDING,210,859,0.0105,-2
+Quick Sort,RANDOM,210,1890,0.0268,-2
+Quick Sort,ASCENDING,210,21945,0.0421,-2
+Quick Sort,DESCENDING,210,21945,0.0318,-2
+Heap Sort,RANDOM,210,2619,0.0485,-2
+Heap Sort,ASCENDING,210,2741,0.0246,-2
+Heap Sort,DESCENDING,210,2430,0.0207,-2
+Sequential Search (Iterative),BEST,210,1,0.0006,0
+Sequential Search (Iterative),AVERAGE,210,106,0.0002,105
+Sequential Search (Iterative),WORST,210,210,0.0003,-1
+Sequential Search (Recursive),BEST,210,1,0.0006,0
+Sequential Search (Recursive),AVERAGE,210,106,0.0017,105
+Sequential Search (Recursive),WORST,210,210,0.0016,-1
+Binary Search (Iterative),BEST,210,1,0.0006,105
+Binary Search (Iterative),AVERAGE,210,15,0.0004,133
+Binary Search (Iterative),WORST,210,16,0.0003,-1
+Binary Search (Recursive),BEST,210,1,0.0008,105
+Binary Search (Recursive),AVERAGE,210,15,0.0005,133
+Binary Search (Recursive),WORST,210,16,0.0003,-1
+Selection Sort,RANDOM,220,24090,0.0534,-2
+Selection Sort,ASCENDING,220,24090,0.0310,-2
+Selection Sort,DESCENDING,220,24090,0.0409,-2
+Bubble Sort,RANDOM,220,24090,0.1199,-2
+Bubble Sort,ASCENDING,220,24090,0.0265,-2
+Bubble Sort,DESCENDING,220,24090,0.0293,-2
+Optimized Bubble Sort,RANDOM,220,24080,0.1197,-2
+Optimized Bubble Sort,ASCENDING,220,219,0.0004,-2
+Optimized Bubble Sort,DESCENDING,220,24090,0.0287,-2
+Insertion Sort,RANDOM,220,12102,0.0178,-2
+Insertion Sort,ASCENDING,220,219,0.0008,-2
+Insertion Sort,DESCENDING,220,24090,0.0264,-2
+Merge Sort,RANDOM,220,1459,0.0346,-2
+Merge Sort,ASCENDING,220,824,0.0111,-2
+Merge Sort,DESCENDING,220,900,0.0107,-2
+Quick Sort,RANDOM,220,1806,0.0262,-2
+Quick Sort,ASCENDING,220,24090,0.0458,-2
+Quick Sort,DESCENDING,220,24090,0.0362,-2
+Heap Sort,RANDOM,220,2763,0.0287,-2
+Heap Sort,ASCENDING,220,2895,0.0244,-2
+Heap Sort,DESCENDING,220,2587,0.0214,-2
+Sequential Search (Iterative),BEST,220,1,0.0006,0
+Sequential Search (Iterative),AVERAGE,220,111,0.0003,110
+Sequential Search (Iterative),WORST,220,220,0.0003,-1
+Sequential Search (Recursive),BEST,220,1,0.0007,0
+Sequential Search (Recursive),AVERAGE,220,111,0.0017,110
+Sequential Search (Recursive),WORST,220,220,0.0019,-1
+Binary Search (Iterative),BEST,220,1,0.0007,110
+Binary Search (Iterative),AVERAGE,220,15,0.0004,132
+Binary Search (Iterative),WORST,220,16,0.0003,-1
+Binary Search (Recursive),BEST,220,1,0.0008,110
+Binary Search (Recursive),AVERAGE,220,15,0.0006,132
+Binary Search (Recursive),WORST,220,16,0.0002,-1
+Selection Sort,RANDOM,230,26335,0.0653,-2
+Selection Sort,ASCENDING,230,26335,0.0351,-2
+Selection Sort,DESCENDING,230,26335,0.0671,-2
+Bubble Sort,RANDOM,230,26335,0.1404,-2
+Bubble Sort,ASCENDING,230,26335,0.0487,-2
+Bubble Sort,DESCENDING,230,26335,0.0501,-2
+Optimized Bubble Sort,RANDOM,230,25740,0.1450,-2
+Optimized Bubble Sort,ASCENDING,230,229,0.0005,-2
+Optimized Bubble Sort,DESCENDING,230,26335,0.0533,-2
+Insertion Sort,RANDOM,230,13599,0.0262,-2
+Insertion Sort,ASCENDING,230,229,0.0010,-2
+Insertion Sort,DESCENDING,230,26335,0.0399,-2
+Merge Sort,RANDOM,230,1520,0.0425,-2
+Merge Sort,ASCENDING,230,873,0.0161,-2
+Merge Sort,DESCENDING,230,941,0.0362,-2
+Quick Sort,RANDOM,230,1719,0.0307,-2
+Quick Sort,ASCENDING,230,26335,0.0753,-2
+Quick Sort,DESCENDING,230,26335,0.0630,-2
+Heap Sort,RANDOM,230,2919,0.0332,-2
+Heap Sort,ASCENDING,230,3048,0.0277,-2
+Heap Sort,DESCENDING,230,2735,0.0239,-2
+Sequential Search (Iterative),BEST,230,1,0.0005,0
+Sequential Search (Iterative),AVERAGE,230,116,0.0003,115
+Sequential Search (Iterative),WORST,230,230,0.0004,-1
+Sequential Search (Recursive),BEST,230,1,0.0007,0
+Sequential Search (Recursive),AVERAGE,230,116,0.0018,115
+Sequential Search (Recursive),WORST,230,230,0.0022,-1
+Binary Search (Iterative),BEST,230,1,0.0005,115
+Binary Search (Iterative),AVERAGE,230,15,0.0005,60
+Binary Search (Iterative),WORST,230,16,0.0003,-1
+Binary Search (Recursive),BEST,230,1,0.0008,115
+Binary Search (Recursive),AVERAGE,230,15,0.0004,60
+Binary Search (Recursive),WORST,230,16,0.0003,-1
+Selection Sort,RANDOM,240,28680,0.0745,-2
+Selection Sort,ASCENDING,240,28680,0.0449,-2
+Selection Sort,DESCENDING,240,28680,0.0687,-2
+Bubble Sort,RANDOM,240,28680,0.1852,-2
+Bubble Sort,ASCENDING,240,28680,0.0303,-2
+Bubble Sort,DESCENDING,240,28680,0.0334,-2
+Optimized Bubble Sort,RANDOM,240,28589,0.1281,-2
+Optimized Bubble Sort,ASCENDING,240,239,0.0004,-2
+Optimized Bubble Sort,DESCENDING,240,28680,0.0326,-2
+Insertion Sort,RANDOM,240,14050,0.0208,-2
+Insertion Sort,ASCENDING,240,239,0.0009,-2
+Insertion Sort,DESCENDING,240,28680,0.0469,-2
+Merge Sort,RANDOM,240,1602,0.0374,-2
+Merge Sort,ASCENDING,240,928,0.0116,-2
+Merge Sort,DESCENDING,240,976,0.0117,-2
+Quick Sort,RANDOM,240,2087,0.0316,-2
+Quick Sort,ASCENDING,240,28680,0.0533,-2
+Quick Sort,DESCENDING,240,28680,0.0409,-2
+Heap Sort,RANDOM,240,3060,0.0343,-2
+Heap Sort,ASCENDING,240,3207,0.0286,-2
+Heap Sort,DESCENDING,240,2871,0.0250,-2
+Sequential Search (Iterative),BEST,240,1,0.0013,0
+Sequential Search (Iterative),AVERAGE,240,121,0.0003,120
+Sequential Search (Iterative),WORST,240,240,0.0003,-1
+Sequential Search (Recursive),BEST,240,1,0.0009,0
+Sequential Search (Recursive),AVERAGE,240,121,0.0018,120
+Sequential Search (Recursive),WORST,240,240,0.0024,-1
+Binary Search (Iterative),BEST,240,1,0.0015,120
+Binary Search (Iterative),AVERAGE,240,13,0.0005,152
+Binary Search (Iterative),WORST,240,16,0.0003,-1
+Binary Search (Recursive),BEST,240,1,0.0011,120
+Binary Search (Recursive),AVERAGE,240,13,0.0005,152
+Binary Search (Recursive),WORST,240,16,0.0003,-1
+Selection Sort,RANDOM,250,31125,0.0732,-2
+Selection Sort,ASCENDING,250,31125,0.0428,-2
+Selection Sort,DESCENDING,250,31125,0.0528,-2
+Bubble Sort,RANDOM,250,31125,0.1318,-2
+Bubble Sort,ASCENDING,250,31125,0.0377,-2
+Bubble Sort,DESCENDING,250,31125,0.0358,-2
+Optimized Bubble Sort,RANDOM,250,31125,0.1357,-2
+Optimized Bubble Sort,ASCENDING,250,249,0.0005,-2
+Optimized Bubble Sort,DESCENDING,250,31125,0.0366,-2
+Insertion Sort,RANDOM,250,17206,0.0253,-2
+Insertion Sort,ASCENDING,250,249,0.0008,-2
+Insertion Sort,DESCENDING,250,31125,0.0382,-2
+Merge Sort,RANDOM,250,1689,0.0396,-2
+Merge Sort,ASCENDING,250,983,0.0127,-2
+Merge Sort,DESCENDING,250,1011,0.0132,-2
+Quick Sort,RANDOM,250,2201,0.0314,-2
+Quick Sort,ASCENDING,250,31125,0.0576,-2
+Quick Sort,DESCENDING,250,31125,0.0436,-2
+Heap Sort,RANDOM,250,3227,0.0349,-2
+Heap Sort,ASCENDING,250,3363,0.0293,-2
+Heap Sort,DESCENDING,250,3007,0.0261,-2
+Sequential Search (Iterative),BEST,250,1,0.0008,0
+Sequential Search (Iterative),AVERAGE,250,126,0.0003,125
+Sequential Search (Iterative),WORST,250,250,0.0004,-1
+Sequential Search (Recursive),BEST,250,1,0.0007,0
+Sequential Search (Recursive),AVERAGE,250,126,0.0016,125
+Sequential Search (Recursive),WORST,250,250,0.0021,-1
+Binary Search (Iterative),BEST,250,1,0.0007,125
+Binary Search (Iterative),AVERAGE,250,15,0.0004,24
+Binary Search (Iterative),WORST,250,16,0.0002,-1
+Binary Search (Recursive),BEST,250,1,0.0006,125
+Binary Search (Recursive),AVERAGE,250,15,0.0006,24
+Binary Search (Recursive),WORST,250,16,0.0002,-1
+Selection Sort,RANDOM,260,33670,0.0972,-2
+Selection Sort,ASCENDING,260,33670,0.0458,-2
+Selection Sort,DESCENDING,260,33670,0.0560,-2
+Bubble Sort,RANDOM,260,33670,0.1756,-2
+Bubble Sort,ASCENDING,260,33670,0.0623,-2
+Bubble Sort,DESCENDING,260,33670,0.0385,-2
+Optimized Bubble Sort,RANDOM,260,33480,0.1374,-2
+Optimized Bubble Sort,ASCENDING,260,259,0.0004,-2
+Optimized Bubble Sort,DESCENDING,260,33670,0.0375,-2
+Insertion Sort,RANDOM,260,17223,0.0229,-2
+Insertion Sort,ASCENDING,260,259,0.0008,-2
+Insertion Sort,DESCENDING,260,33670,0.0365,-2
+Merge Sort,RANDOM,260,1765,0.0488,-2
+Merge Sort,ASCENDING,260,1032,0.0170,-2
+Merge Sort,DESCENDING,260,1056,0.0159,-2
+Quick Sort,RANDOM,260,2116,0.0321,-2
+Quick Sort,ASCENDING,260,33670,0.0759,-2
+Quick Sort,DESCENDING,260,33670,0.0883,-2
+Heap Sort,RANDOM,260,3368,0.0394,-2
+Heap Sort,ASCENDING,260,3529,0.0356,-2
+Heap Sort,DESCENDING,260,3163,0.0363,-2
+Sequential Search (Iterative),BEST,260,1,0.0007,0
+Sequential Search (Iterative),AVERAGE,260,131,0.0004,130
+Sequential Search (Iterative),WORST,260,260,0.0006,-1
+Sequential Search (Recursive),BEST,260,1,0.0010,0
+Sequential Search (Recursive),AVERAGE,260,131,0.0027,130
+Sequential Search (Recursive),WORST,260,260,0.0037,-1
+Binary Search (Iterative),BEST,260,1,0.0007,130
+Binary Search (Iterative),AVERAGE,260,15,0.0006,79
+Binary Search (Iterative),WORST,260,18,0.0004,-1
+Binary Search (Recursive),BEST,260,1,0.0006,130
+Binary Search (Recursive),AVERAGE,260,15,0.0006,79
+Binary Search (Recursive),WORST,260,18,0.0002,-1
+Selection Sort,RANDOM,270,36315,0.0880,-2
+Selection Sort,ASCENDING,270,36315,0.0608,-2
+Selection Sort,DESCENDING,270,36315,0.0589,-2
+Bubble Sort,RANDOM,270,36315,0.1542,-2
+Bubble Sort,ASCENDING,270,36315,0.0370,-2
+Bubble Sort,DESCENDING,270,36315,0.0410,-2
+Optimized Bubble Sort,RANDOM,270,35909,0.1679,-2
+Optimized Bubble Sort,ASCENDING,270,269,0.0004,-2
+Optimized Bubble Sort,DESCENDING,270,36315,0.0406,-2
+Insertion Sort,RANDOM,270,18881,0.0250,-2
+Insertion Sort,ASCENDING,270,269,0.0010,-2
+Insertion Sort,DESCENDING,270,36315,0.0478,-2
+Merge Sort,RANDOM,270,1848,0.0435,-2
+Merge Sort,ASCENDING,270,1063,0.0144,-2
+Merge Sort,DESCENDING,270,1125,0.0142,-2
+Quick Sort,RANDOM,270,2384,0.0314,-2
+Quick Sort,ASCENDING,270,36315,0.0656,-2
+Quick Sort,DESCENDING,270,36315,0.0502,-2
+Heap Sort,RANDOM,270,3528,0.0384,-2
+Heap Sort,ASCENDING,270,3703,0.0322,-2
+Heap Sort,DESCENDING,270,3311,0.0273,-2
+Sequential Search (Iterative),BEST,270,1,0.0010,0
+Sequential Search (Iterative),AVERAGE,270,136,0.0002,135
+Sequential Search (Iterative),WORST,270,270,0.0003,-1
+Sequential Search (Recursive),BEST,270,1,0.0010,0
+Sequential Search (Recursive),AVERAGE,270,136,0.0017,135
+Sequential Search (Recursive),WORST,270,270,0.0022,-1
+Binary Search (Iterative),BEST,270,1,0.0010,135
+Binary Search (Iterative),AVERAGE,270,17,0.0005,85
+Binary Search (Iterative),WORST,270,18,0.0003,-1
+Binary Search (Recursive),BEST,270,1,0.0008,135
+Binary Search (Recursive),AVERAGE,270,17,0.0005,85
+Binary Search (Recursive),WORST,270,18,0.0003,-1
+Selection Sort,RANDOM,280,39060,0.1078,-2
+Selection Sort,ASCENDING,280,39060,0.0769,-2
+Selection Sort,DESCENDING,280,39060,0.1088,-2
+Bubble Sort,RANDOM,280,39060,0.2022,-2
+Bubble Sort,ASCENDING,280,39060,0.0402,-2
+Bubble Sort,DESCENDING,280,39060,0.0440,-2
+Optimized Bubble Sort,RANDOM,280,38940,0.1928,-2
+Optimized Bubble Sort,ASCENDING,280,279,0.0004,-2
+Optimized Bubble Sort,DESCENDING,280,39060,0.0432,-2
+Insertion Sort,RANDOM,280,20103,0.0254,-2
+Insertion Sort,ASCENDING,280,279,0.0009,-2
+Insertion Sort,DESCENDING,280,39060,0.0400,-2
+Merge Sort,RANDOM,280,1925,0.0446,-2
+Merge Sort,ASCENDING,280,1100,0.0147,-2
+Merge Sort,DESCENDING,280,1188,0.0144,-2
+Quick Sort,RANDOM,280,2115,0.0322,-2
+Quick Sort,ASCENDING,280,39060,0.0707,-2
+Quick Sort,DESCENDING,280,39060,0.0797,-2
+Heap Sort,RANDOM,280,3707,0.0399,-2
+Heap Sort,ASCENDING,280,3873,0.0473,-2
+Heap Sort,DESCENDING,280,3452,0.0289,-2
+Sequential Search (Iterative),BEST,280,1,0.0010,0
+Sequential Search (Iterative),AVERAGE,280,141,0.0002,140
+Sequential Search (Iterative),WORST,280,280,0.0003,-1
+Sequential Search (Recursive),BEST,280,1,0.0008,0
+Sequential Search (Recursive),AVERAGE,280,141,0.0018,140
+Sequential Search (Recursive),WORST,280,280,0.0021,-1
+Binary Search (Iterative),BEST,280,1,0.0006,140
+Binary Search (Iterative),AVERAGE,280,15,0.0005,104
+Binary Search (Iterative),WORST,280,18,0.0003,-1
+Binary Search (Recursive),BEST,280,1,0.0009,140
+Binary Search (Recursive),AVERAGE,280,15,0.0004,104
+Binary Search (Recursive),WORST,280,18,0.0003,-1
+Selection Sort,RANDOM,290,41905,0.1076,-2
+Selection Sort,ASCENDING,290,41905,0.0738,-2
+Selection Sort,DESCENDING,290,41905,0.1164,-2
+Bubble Sort,RANDOM,290,41905,0.2302,-2
+Bubble Sort,ASCENDING,290,41905,0.0737,-2
+Bubble Sort,DESCENDING,290,41905,0.0770,-2
+Optimized Bubble Sort,RANDOM,290,41869,0.2187,-2
+Optimized Bubble Sort,ASCENDING,290,289,0.0004,-2
+Optimized Bubble Sort,DESCENDING,290,41905,0.0462,-2
+Insertion Sort,RANDOM,290,22168,0.0281,-2
+Insertion Sort,ASCENDING,290,289,0.0010,-2
+Insertion Sort,DESCENDING,290,41905,0.0433,-2
+Merge Sort,RANDOM,290,2033,0.0457,-2
+Merge Sort,ASCENDING,290,1141,0.0144,-2
+Merge Sort,DESCENDING,290,1247,0.0138,-2
+Quick Sort,RANDOM,290,2565,0.0350,-2
+Quick Sort,ASCENDING,290,41905,0.1473,-2
+Quick Sort,DESCENDING,290,41905,0.0585,-2
+Heap Sort,RANDOM,290,3869,0.0426,-2
+Heap Sort,ASCENDING,290,4059,0.0389,-2
+Heap Sort,DESCENDING,290,3605,0.0313,-2
+Sequential Search (Iterative),BEST,290,1,0.0012,0
+Sequential Search (Iterative),AVERAGE,290,146,0.0002,145
+Sequential Search (Iterative),WORST,290,290,0.0005,-1
+Sequential Search (Recursive),BEST,290,1,0.0008,0
+Sequential Search (Recursive),AVERAGE,290,146,0.0016,145
+Sequential Search (Recursive),WORST,290,290,0.0021,-1
+Binary Search (Iterative),BEST,290,1,0.0021,145
+Binary Search (Iterative),AVERAGE,290,13,0.0004,158
+Binary Search (Iterative),WORST,290,18,0.0002,-1
+Binary Search (Recursive),BEST,290,1,0.0009,145
+Binary Search (Recursive),AVERAGE,290,13,0.0005,158
+Binary Search (Recursive),WORST,290,18,0.0003,-1
+Selection Sort,RANDOM,300,44850,0.1231,-2
+Selection Sort,ASCENDING,300,44850,0.0901,-2
+Selection Sort,DESCENDING,300,44850,0.1172,-2
+Bubble Sort,RANDOM,300,44850,0.2134,-2
+Bubble Sort,ASCENDING,300,44850,0.0897,-2
+Bubble Sort,DESCENDING,300,44850,0.0778,-2
+Optimized Bubble Sort,RANDOM,300,44415,0.2396,-2
+Optimized Bubble Sort,ASCENDING,300,299,0.0019,-2
+Optimized Bubble Sort,DESCENDING,300,44850,0.0810,-2
+Insertion Sort,RANDOM,300,22332,0.0292,-2
+Insertion Sort,ASCENDING,300,299,0.0009,-2
+Insertion Sort,DESCENDING,300,44850,0.0462,-2
+Merge Sort,RANDOM,300,2078,0.0484,-2
+Merge Sort,ASCENDING,300,1180,0.0204,-2
+Merge Sort,DESCENDING,300,1308,0.0221,-2
+Quick Sort,RANDOM,300,2591,0.0392,-2
+Quick Sort,ASCENDING,300,44850,0.1313,-2
+Quick Sort,DESCENDING,300,44850,0.0953,-2
+Heap Sort,RANDOM,300,4019,0.0500,-2
+Heap Sort,ASCENDING,300,4232,0.0641,-2
+Heap Sort,DESCENDING,300,3759,0.0388,-2
+Sequential Search (Iterative),BEST,300,1,0.0013,0
+Sequential Search (Iterative),AVERAGE,300,151,0.0004,150
+Sequential Search (Iterative),WORST,300,300,0.0010,-1
+Sequential Search (Recursive),BEST,300,1,0.0008,0
+Sequential Search (Recursive),AVERAGE,300,151,0.0018,150
+Sequential Search (Recursive),WORST,300,300,0.0021,-1
+Binary Search (Iterative),BEST,300,1,0.0009,150
+Binary Search (Iterative),AVERAGE,300,15,0.0004,145
+Binary Search (Iterative),WORST,300,18,0.0004,-1
+Binary Search (Recursive),BEST,300,1,0.0008,150
+Binary Search (Recursive),AVERAGE,300,15,0.0174,145
+Binary Search (Recursive),WORST,300,18,0.0003,-1
+Selection Sort,RANDOM,310,47895,0.1266,-2
+Selection Sort,ASCENDING,310,47895,0.0867,-2
+Selection Sort,DESCENDING,310,47895,0.1115,-2
+Bubble Sort,RANDOM,310,47895,0.2423,-2
+Bubble Sort,ASCENDING,310,47895,0.1001,-2
+Bubble Sort,DESCENDING,310,47895,0.0811,-2
+Optimized Bubble Sort,RANDOM,310,47889,0.2684,-2
+Optimized Bubble Sort,ASCENDING,310,309,0.0007,-2
+Optimized Bubble Sort,DESCENDING,310,47895,0.0802,-2
+Insertion Sort,RANDOM,310,24850,0.0397,-2
+Insertion Sort,ASCENDING,310,309,0.0014,-2
+Insertion Sort,DESCENDING,310,47895,0.0687,-2
+Merge Sort,RANDOM,310,2191,0.0563,-2
+Merge Sort,ASCENDING,310,1225,0.0216,-2
+Merge Sort,DESCENDING,310,1363,0.0218,-2
+Quick Sort,RANDOM,310,2801,0.0412,-2
+Quick Sort,ASCENDING,310,47895,0.1361,-2
+Quick Sort,DESCENDING,310,47895,0.1068,-2
+Heap Sort,RANDOM,310,4176,0.0500,-2
+Heap Sort,ASCENDING,310,4406,0.0599,-2
+Heap Sort,DESCENDING,310,3933,0.0376,-2
+Sequential Search (Iterative),BEST,310,1,0.0011,0
+Sequential Search (Iterative),AVERAGE,310,156,0.0003,155
+Sequential Search (Iterative),WORST,310,310,0.0005,-1
+Sequential Search (Recursive),BEST,310,1,0.0011,0
+Sequential Search (Recursive),AVERAGE,310,156,0.0024,155
+Sequential Search (Recursive),WORST,310,310,0.0034,-1
+Binary Search (Iterative),BEST,310,1,0.0015,155
+Binary Search (Iterative),AVERAGE,310,15,0.0006,250
+Binary Search (Iterative),WORST,310,18,0.0003,-1
+Binary Search (Recursive),BEST,310,1,0.0008,155
+Binary Search (Recursive),AVERAGE,310,15,0.0006,250
+Binary Search (Recursive),WORST,310,18,0.0005,-1
+Selection Sort,RANDOM,320,51040,0.1320,-2
+Selection Sort,ASCENDING,320,51040,0.0959,-2
+Selection Sort,DESCENDING,320,51040,0.0783,-2
+Bubble Sort,RANDOM,320,51040,0.2359,-2
+Bubble Sort,ASCENDING,320,51040,0.0938,-2
+Bubble Sort,DESCENDING,320,51040,0.0928,-2
+Optimized Bubble Sort,RANDOM,320,51039,0.2667,-2
+Optimized Bubble Sort,ASCENDING,320,319,0.0008,-2
+Optimized Bubble Sort,DESCENDING,320,51040,0.0718,-2
+Insertion Sort,RANDOM,320,24498,0.0318,-2
+Insertion Sort,ASCENDING,320,319,0.0010,-2
+Insertion Sort,DESCENDING,320,51040,0.0511,-2
+Merge Sort,RANDOM,320,2276,0.0473,-2
+Merge Sort,ASCENDING,320,1280,0.0147,-2
+Merge Sort,DESCENDING,320,1408,0.0145,-2
+Quick Sort,RANDOM,320,2758,0.0479,-2
+Quick Sort,ASCENDING,320,51040,0.1397,-2
+Quick Sort,DESCENDING,320,51040,0.1032,-2
+Heap Sort,RANDOM,320,4361,0.0447,-2
+Heap Sort,ASCENDING,320,4578,0.0364,-2
+Heap Sort,DESCENDING,320,4092,0.0328,-2
+Sequential Search (Iterative),BEST,320,1,0.0009,0
+Sequential Search (Iterative),AVERAGE,320,161,0.0003,160
+Sequential Search (Iterative),WORST,320,320,0.0004,-1
+Sequential Search (Recursive),BEST,320,1,0.0008,0
+Sequential Search (Recursive),AVERAGE,320,161,0.0017,160
+Sequential Search (Recursive),WORST,320,320,0.0020,-1
+Binary Search (Iterative),BEST,320,1,0.0007,160
+Binary Search (Iterative),AVERAGE,320,15,0.0005,224
+Binary Search (Iterative),WORST,320,18,0.0003,-1
+Binary Search (Recursive),BEST,320,1,0.0007,160
+Binary Search (Recursive),AVERAGE,320,15,0.0005,224
+Binary Search (Recursive),WORST,320,18,0.0003,-1
+Selection Sort,RANDOM,330,54285,0.1028,-2
+Selection Sort,ASCENDING,330,54285,0.0932,-2
+Selection Sort,DESCENDING,330,54285,0.1251,-2
+Bubble Sort,RANDOM,330,54285,0.2397,-2
+Bubble Sort,ASCENDING,330,54285,0.0536,-2
+Bubble Sort,DESCENDING,330,54285,0.0585,-2
+Optimized Bubble Sort,RANDOM,330,54240,0.2412,-2
+Optimized Bubble Sort,ASCENDING,330,329,0.0005,-2
+Optimized Bubble Sort,DESCENDING,330,54285,0.0571,-2
+Insertion Sort,RANDOM,330,27370,0.0328,-2
+Insertion Sort,ASCENDING,330,329,0.0010,-2
+Insertion Sort,DESCENDING,330,54285,0.0529,-2
+Merge Sort,RANDOM,330,2380,0.0517,-2
+Merge Sort,ASCENDING,330,1315,0.0164,-2
+Merge Sort,DESCENDING,330,1473,0.0163,-2
+Quick Sort,RANDOM,330,3189,0.0394,-2
+Quick Sort,ASCENDING,330,54285,0.0948,-2
+Quick Sort,DESCENDING,330,54285,0.0725,-2
+Heap Sort,RANDOM,330,4525,0.0469,-2
+Heap Sort,ASCENDING,330,4754,0.0386,-2
+Heap Sort,DESCENDING,330,4237,0.0338,-2
+Sequential Search (Iterative),BEST,330,1,0.0011,0
+Sequential Search (Iterative),AVERAGE,330,166,0.0003,165
+Sequential Search (Iterative),WORST,330,330,0.0004,-1
+Sequential Search (Recursive),BEST,330,1,0.0011,0
+Sequential Search (Recursive),AVERAGE,330,166,0.0018,165
+Sequential Search (Recursive),WORST,330,330,0.0022,-1
+Binary Search (Iterative),BEST,330,1,0.0010,165
+Binary Search (Iterative),AVERAGE,330,15,0.0005,230
+Binary Search (Iterative),WORST,330,18,0.0003,-1
+Binary Search (Recursive),BEST,330,1,0.0008,165
+Binary Search (Recursive),AVERAGE,330,15,0.0006,230
+Binary Search (Recursive),WORST,330,18,0.0002,-1
+Selection Sort,RANDOM,340,57630,0.1440,-2
+Selection Sort,ASCENDING,340,57630,0.0932,-2
+Selection Sort,DESCENDING,340,57630,0.1330,-2
+Bubble Sort,RANDOM,340,57630,0.3325,-2
+Bubble Sort,ASCENDING,340,57630,0.1110,-2
+Bubble Sort,DESCENDING,340,57630,0.1133,-2
+Optimized Bubble Sort,RANDOM,340,57000,0.2847,-2
+Optimized Bubble Sort,ASCENDING,340,339,0.0010,-2
+Optimized Bubble Sort,DESCENDING,340,57630,0.1051,-2
+Insertion Sort,RANDOM,340,27581,0.0500,-2
+Insertion Sort,ASCENDING,340,339,0.0017,-2
+Insertion Sort,DESCENDING,340,57630,0.0913,-2
+Merge Sort,RANDOM,340,2445,0.0598,-2
+Merge Sort,ASCENDING,340,1360,0.0241,-2
+Merge Sort,DESCENDING,340,1528,0.0237,-2
+Quick Sort,RANDOM,340,2995,0.0471,-2
+Quick Sort,ASCENDING,340,57630,0.1018,-2
+Quick Sort,DESCENDING,340,57630,0.0777,-2
+Heap Sort,RANDOM,340,4660,0.0476,-2
+Heap Sort,ASCENDING,340,4939,0.0465,-2
+Heap Sort,DESCENDING,340,4379,0.0444,-2
+Sequential Search (Iterative),BEST,340,1,0.0023,0
+Sequential Search (Iterative),AVERAGE,340,171,0.0008,170
+Sequential Search (Iterative),WORST,340,340,0.0007,-1
+Sequential Search (Recursive),BEST,340,1,0.0011,0
+Sequential Search (Recursive),AVERAGE,340,171,0.0025,170
+Sequential Search (Recursive),WORST,340,340,0.0034,-1
+Binary Search (Iterative),BEST,340,1,0.0012,170
+Binary Search (Iterative),AVERAGE,340,15,0.0006,242
+Binary Search (Iterative),WORST,340,18,0.0004,-1
+Binary Search (Recursive),BEST,340,1,0.0013,170
+Binary Search (Recursive),AVERAGE,340,15,0.0006,242
+Binary Search (Recursive),WORST,340,18,0.0004,-1
+Selection Sort,RANDOM,350,61075,0.1504,-2
+Selection Sort,ASCENDING,350,61075,0.1046,-2
+Selection Sort,DESCENDING,350,61075,0.1373,-2
+Bubble Sort,RANDOM,350,61075,0.2974,-2
+Bubble Sort,ASCENDING,350,61075,0.1020,-2
+Bubble Sort,DESCENDING,350,61075,0.1047,-2
+Optimized Bubble Sort,RANDOM,350,60372,0.2902,-2
+Optimized Bubble Sort,ASCENDING,350,349,0.0005,-2
+Optimized Bubble Sort,DESCENDING,350,61075,0.0636,-2
+Insertion Sort,RANDOM,350,31561,0.0375,-2
+Insertion Sort,ASCENDING,350,349,0.0011,-2
+Insertion Sort,DESCENDING,350,61075,0.0596,-2
+Merge Sort,RANDOM,350,2512,0.0534,-2
+Merge Sort,ASCENDING,350,1411,0.0163,-2
+Merge Sort,DESCENDING,350,1577,0.0179,-2
+Quick Sort,RANDOM,350,2705,0.0423,-2
+Quick Sort,ASCENDING,350,61075,0.1069,-2
+Quick Sort,DESCENDING,350,61075,0.1041,-2
+Heap Sort,RANDOM,350,4825,0.0561,-2
+Heap Sort,ASCENDING,350,5112,0.0505,-2
+Heap Sort,DESCENDING,350,4559,0.0472,-2
+Sequential Search (Iterative),BEST,350,1,0.0013,0
+Sequential Search (Iterative),AVERAGE,350,176,0.0004,175
+Sequential Search (Iterative),WORST,350,350,0.0006,-1
+Sequential Search (Recursive),BEST,350,1,0.0010,0
+Sequential Search (Recursive),AVERAGE,350,176,0.0020,175
+Sequential Search (Recursive),WORST,350,350,0.0029,-1
+Binary Search (Iterative),BEST,350,1,0.0013,175
+Binary Search (Iterative),AVERAGE,350,13,0.0006,151
+Binary Search (Iterative),WORST,350,18,0.0004,-1
+Binary Search (Recursive),BEST,350,1,0.0009,175
+Binary Search (Recursive),AVERAGE,350,13,0.0006,151
+Binary Search (Recursive),WORST,350,18,0.0003,-1
+Selection Sort,RANDOM,360,64620,0.1769,-2
+Selection Sort,ASCENDING,360,64620,0.1100,-2
+Selection Sort,DESCENDING,360,64620,0.1615,-2
+Bubble Sort,RANDOM,360,64620,0.3358,-2
+Bubble Sort,ASCENDING,360,64620,0.0626,-2
+Bubble Sort,DESCENDING,360,64620,0.0681,-2
+Optimized Bubble Sort,RANDOM,360,64269,0.3517,-2
+Optimized Bubble Sort,ASCENDING,360,359,0.0009,-2
+Optimized Bubble Sort,DESCENDING,360,64620,0.0764,-2
+Insertion Sort,RANDOM,360,33213,0.0402,-2
+Insertion Sort,ASCENDING,360,359,0.0012,-2
+Insertion Sort,DESCENDING,360,64620,0.0619,-2
+Merge Sort,RANDOM,360,2621,0.0559,-2
+Merge Sort,ASCENDING,360,1460,0.0174,-2
+Merge Sort,DESCENDING,360,1628,0.0172,-2
+Quick Sort,RANDOM,360,3363,0.0438,-2
+Quick Sort,ASCENDING,360,64620,0.1550,-2
+Quick Sort,DESCENDING,360,64620,0.1034,-2
+Heap Sort,RANDOM,360,5022,0.0585,-2
+Heap Sort,ASCENDING,360,5280,0.0505,-2
+Heap Sort,DESCENDING,360,4711,0.0501,-2
+Sequential Search (Iterative),BEST,360,1,0.0016,0
+Sequential Search (Iterative),AVERAGE,360,181,0.0006,180
+Sequential Search (Iterative),WORST,360,360,0.0006,-1
+Sequential Search (Recursive),BEST,360,1,0.0019,0
+Sequential Search (Recursive),AVERAGE,360,181,0.0023,180
+Sequential Search (Recursive),WORST,360,360,0.0032,-1
+Binary Search (Iterative),BEST,360,1,0.0020,180
+Binary Search (Iterative),AVERAGE,360,15,0.0004,47
+Binary Search (Iterative),WORST,360,18,0.0004,-1
+Binary Search (Recursive),BEST,360,1,0.0012,180
+Binary Search (Recursive),AVERAGE,360,15,0.0004,47
+Binary Search (Recursive),WORST,360,18,0.0003,-1
+Selection Sort,RANDOM,370,68265,0.1719,-2
+Selection Sort,ASCENDING,370,68265,0.1454,-2
+Selection Sort,DESCENDING,370,68265,0.1464,-2
+Bubble Sort,RANDOM,370,68265,0.3179,-2
+Bubble Sort,ASCENDING,370,68265,0.1213,-2
+Bubble Sort,DESCENDING,370,68265,0.1157,-2
+Optimized Bubble Sort,RANDOM,370,68187,0.3493,-2
+Optimized Bubble Sort,ASCENDING,370,369,0.0005,-2
+Optimized Bubble Sort,DESCENDING,370,68265,0.0756,-2
+Insertion Sort,RANDOM,370,33948,0.0401,-2
+Insertion Sort,ASCENDING,370,369,0.0013,-2
+Insertion Sort,DESCENDING,370,68265,0.0657,-2
+Merge Sort,RANDOM,370,2700,0.0577,-2
+Merge Sort,ASCENDING,370,1513,0.0205,-2
+Merge Sort,DESCENDING,370,1675,0.0268,-2
+Quick Sort,RANDOM,370,3469,0.0501,-2
+Quick Sort,ASCENDING,370,68265,0.1868,-2
+Quick Sort,DESCENDING,370,68265,0.1555,-2
+Heap Sort,RANDOM,370,5177,0.0534,-2
+Heap Sort,ASCENDING,370,5464,0.0428,-2
+Heap Sort,DESCENDING,370,4864,0.0393,-2
+Sequential Search (Iterative),BEST,370,1,0.0012,0
+Sequential Search (Iterative),AVERAGE,370,186,0.0004,185
+Sequential Search (Iterative),WORST,370,370,0.0005,-1
+Sequential Search (Recursive),BEST,370,1,0.0013,0
+Sequential Search (Recursive),AVERAGE,370,186,0.0021,185
+Sequential Search (Recursive),WORST,370,370,0.0024,-1
+Binary Search (Iterative),BEST,370,1,0.0008,185
+Binary Search (Iterative),AVERAGE,370,17,0.0005,271
+Binary Search (Iterative),WORST,370,18,0.0003,-1
+Binary Search (Recursive),BEST,370,1,0.0010,185
+Binary Search (Recursive),AVERAGE,370,17,0.0005,271
+Binary Search (Recursive),WORST,370,18,0.0003,-1
+Selection Sort,RANDOM,380,72010,0.1807,-2
+Selection Sort,ASCENDING,380,72010,0.4363,-2
+Selection Sort,DESCENDING,380,72010,0.1462,-2
+Bubble Sort,RANDOM,380,72010,0.3799,-2
+Bubble Sort,ASCENDING,380,72010,0.1185,-2
+Bubble Sort,DESCENDING,380,72010,0.0932,-2
+Optimized Bubble Sort,RANDOM,380,70299,0.3823,-2
+Optimized Bubble Sort,ASCENDING,380,379,0.0006,-2
+Optimized Bubble Sort,DESCENDING,380,72010,0.0752,-2
+Insertion Sort,RANDOM,380,34691,0.0594,-2
+Insertion Sort,ASCENDING,380,379,0.0018,-2
+Insertion Sort,DESCENDING,380,72010,0.0971,-2
+Merge Sort,RANDOM,380,2783,0.0673,-2
+Merge Sort,ASCENDING,380,1572,0.0266,-2
+Merge Sort,DESCENDING,380,1716,0.0261,-2
+Quick Sort,RANDOM,380,3472,0.0513,-2
+Quick Sort,ASCENDING,380,72010,0.1856,-2
+Quick Sort,DESCENDING,380,72010,0.1508,-2
+Heap Sort,RANDOM,380,5383,0.0659,-2
+Heap Sort,ASCENDING,380,5639,0.0553,-2
+Heap Sort,DESCENDING,380,5030,0.0491,-2
+Sequential Search (Iterative),BEST,380,1,0.0014,0
+Sequential Search (Iterative),AVERAGE,380,191,0.0005,190
+Sequential Search (Iterative),WORST,380,380,0.0007,-1
+Sequential Search (Recursive),BEST,380,1,0.0016,0
+Sequential Search (Recursive),AVERAGE,380,191,0.0027,190
+Sequential Search (Recursive),WORST,380,380,0.0034,-1
+Binary Search (Iterative),BEST,380,1,0.0018,190
+Binary Search (Iterative),AVERAGE,380,17,0.0007,36
+Binary Search (Iterative),WORST,380,18,0.0004,-1
+Binary Search (Recursive),BEST,380,1,0.0008,190
+Binary Search (Recursive),AVERAGE,380,17,0.0006,36
+Binary Search (Recursive),WORST,380,18,0.0003,-1
+Selection Sort,RANDOM,390,75855,0.1962,-2
+Selection Sort,ASCENDING,390,75855,0.1358,-2
+Selection Sort,DESCENDING,390,75855,0.1820,-2
+Bubble Sort,RANDOM,390,75855,0.3038,-2
+Bubble Sort,ASCENDING,390,75855,0.0721,-2
+Bubble Sort,DESCENDING,390,75855,0.0789,-2
+Optimized Bubble Sort,RANDOM,390,75530,0.3168,-2
+Optimized Bubble Sort,ASCENDING,390,389,0.0005,-2
+Optimized Bubble Sort,DESCENDING,390,75855,0.0766,-2
+Insertion Sort,RANDOM,390,37970,0.0562,-2
+Insertion Sort,ASCENDING,390,389,0.0013,-2
+Insertion Sort,DESCENDING,390,75855,0.0718,-2
+Merge Sort,RANDOM,390,2897,0.0745,-2
+Merge Sort,ASCENDING,390,1619,0.0277,-2
+Merge Sort,DESCENDING,390,1769,0.0284,-2
+Quick Sort,RANDOM,390,3297,0.0527,-2
+Quick Sort,ASCENDING,390,75855,0.1851,-2
+Quick Sort,DESCENDING,390,75855,0.1764,-2
+Heap Sort,RANDOM,390,5556,0.0688,-2
+Heap Sort,ASCENDING,390,5812,0.0567,-2
+Heap Sort,DESCENDING,390,5186,0.0518,-2
+Sequential Search (Iterative),BEST,390,1,0.0014,0
+Sequential Search (Iterative),AVERAGE,390,196,0.0004,195
+Sequential Search (Iterative),WORST,390,390,0.0008,-1
+Sequential Search (Recursive),BEST,390,1,0.0009,0
+Sequential Search (Recursive),AVERAGE,390,196,0.0024,195
+Sequential Search (Recursive),WORST,390,390,0.0036,-1
+Binary Search (Iterative),BEST,390,1,0.0011,195
+Binary Search (Iterative),AVERAGE,390,5,0.0003,342
+Binary Search (Iterative),WORST,390,18,0.0004,-1
+Binary Search (Recursive),BEST,390,1,0.0009,195
+Binary Search (Recursive),AVERAGE,390,5,0.0004,342
+Binary Search (Recursive),WORST,390,18,0.0004,-1
+Selection Sort,RANDOM,400,79800,0.2068,-2
+Selection Sort,ASCENDING,400,79800,0.1828,-2
+Selection Sort,DESCENDING,400,79800,0.1781,-2
+Bubble Sort,RANDOM,400,79800,0.3915,-2
+Bubble Sort,ASCENDING,400,79800,0.0786,-2
+Bubble Sort,DESCENDING,400,79800,0.1193,-2
+Optimized Bubble Sort,RANDOM,400,79779,0.4187,-2
+Optimized Bubble Sort,ASCENDING,400,399,0.0013,-2
+Optimized Bubble Sort,DESCENDING,400,79800,0.1306,-2
+Insertion Sort,RANDOM,400,39462,0.0669,-2
+Insertion Sort,ASCENDING,400,399,0.0020,-2
+Insertion Sort,DESCENDING,400,79800,0.1110,-2
+Merge Sort,RANDOM,400,2946,0.0671,-2
+Merge Sort,ASCENDING,400,1664,0.0289,-2
+Merge Sort,DESCENDING,400,1824,0.0219,-2
+Quick Sort,RANDOM,400,3458,0.0544,-2
+Quick Sort,ASCENDING,400,79800,0.1941,-2
+Quick Sort,DESCENDING,400,79800,0.1605,-2
+Heap Sort,RANDOM,400,5718,0.0682,-2
+Heap Sort,ASCENDING,400,5984,0.0490,-2
+Heap Sort,DESCENDING,400,5352,0.0436,-2
+Sequential Search (Iterative),BEST,400,1,0.0016,0
+Sequential Search (Iterative),AVERAGE,400,201,0.0005,200
+Sequential Search (Iterative),WORST,400,400,0.0004,-1
+Sequential Search (Recursive),BEST,400,1,0.0011,0
+Sequential Search (Recursive),AVERAGE,400,201,0.0020,200
+Sequential Search (Recursive),WORST,400,400,0.0024,-1
+Binary Search (Iterative),BEST,400,1,0.0010,200
+Binary Search (Iterative),AVERAGE,400,15,0.0005,384
+Binary Search (Iterative),WORST,400,18,0.0004,-1
+Binary Search (Recursive),BEST,400,1,0.0009,200
+Binary Search (Recursive),AVERAGE,400,15,0.0006,384
+Binary Search (Recursive),WORST,400,18,0.0003,-1
+Selection Sort,RANDOM,410,83845,0.1595,-2
+Selection Sort,ASCENDING,410,83845,0.0955,-2
+Selection Sort,DESCENDING,410,83845,0.1201,-2
+Bubble Sort,RANDOM,410,83845,0.3703,-2
+Bubble Sort,ASCENDING,410,83845,0.1521,-2
+Bubble Sort,DESCENDING,410,83845,0.1356,-2
+Optimized Bubble Sort,RANDOM,410,83692,0.4586,-2
+Optimized Bubble Sort,ASCENDING,410,409,0.0008,-2
+Optimized Bubble Sort,DESCENDING,410,83845,0.0847,-2
+Insertion Sort,RANDOM,410,43605,0.0481,-2
+Insertion Sort,ASCENDING,410,409,0.0013,-2
+Insertion Sort,DESCENDING,410,83845,0.0778,-2
+Merge Sort,RANDOM,410,3052,0.0649,-2
+Merge Sort,ASCENDING,410,1709,0.0195,-2
+Merge Sort,DESCENDING,410,1879,0.0210,-2
+Quick Sort,RANDOM,410,3662,0.0487,-2
+Quick Sort,ASCENDING,410,83845,0.1448,-2
+Quick Sort,DESCENDING,410,83845,0.1676,-2
+Heap Sort,RANDOM,410,5897,0.0613,-2
+Heap Sort,ASCENDING,410,6169,0.0479,-2
+Heap Sort,DESCENDING,410,5518,0.0445,-2
+Sequential Search (Iterative),BEST,410,1,0.0015,0
+Sequential Search (Iterative),AVERAGE,410,206,0.0004,205
+Sequential Search (Iterative),WORST,410,410,0.0006,-1
+Sequential Search (Recursive),BEST,410,1,0.0012,0
+Sequential Search (Recursive),AVERAGE,410,206,0.0020,205
+Sequential Search (Recursive),WORST,410,410,0.0024,-1
+Binary Search (Iterative),BEST,410,1,0.0009,205
+Binary Search (Iterative),AVERAGE,410,9,0.0004,296
+Binary Search (Iterative),WORST,410,18,0.0003,-1
+Binary Search (Recursive),BEST,410,1,0.0007,205
+Binary Search (Recursive),AVERAGE,410,9,0.0004,296
+Binary Search (Recursive),WORST,410,18,0.0003,-1
+Selection Sort,RANDOM,420,87990,0.2126,-2
+Selection Sort,ASCENDING,420,87990,0.1605,-2
+Selection Sort,DESCENDING,420,87990,0.1621,-2
+Bubble Sort,RANDOM,420,87990,0.3869,-2
+Bubble Sort,ASCENDING,420,87990,0.1006,-2
+Bubble Sort,DESCENDING,420,87990,0.1456,-2
+Optimized Bubble Sort,RANDOM,420,87324,0.3964,-2
+Optimized Bubble Sort,ASCENDING,420,419,0.0006,-2
+Optimized Bubble Sort,DESCENDING,420,87990,0.0879,-2
+Insertion Sort,RANDOM,420,45322,0.0489,-2
+Insertion Sort,ASCENDING,420,419,0.0013,-2
+Insertion Sort,DESCENDING,420,87990,0.1097,-2
+Merge Sort,RANDOM,420,3144,0.0764,-2
+Merge Sort,ASCENDING,420,1760,0.0292,-2
+Merge Sort,DESCENDING,420,1928,0.0306,-2
+Quick Sort,RANDOM,420,3789,0.0570,-2
+Quick Sort,ASCENDING,420,87990,0.1705,-2
+Quick Sort,DESCENDING,420,87990,0.1153,-2
+Heap Sort,RANDOM,420,6032,0.0619,-2
+Heap Sort,ASCENDING,420,6344,0.0499,-2
+Heap Sort,DESCENDING,420,5695,0.0478,-2
+Sequential Search (Iterative),BEST,420,1,0.0011,0
+Sequential Search (Iterative),AVERAGE,420,211,0.0004,210
+Sequential Search (Iterative),WORST,420,420,0.0005,-1
+Sequential Search (Recursive),BEST,420,1,0.0009,0
+Sequential Search (Recursive),AVERAGE,420,211,0.0020,210
+Sequential Search (Recursive),WORST,420,420,0.0024,-1
+Binary Search (Iterative),BEST,420,1,0.0008,210
+Binary Search (Iterative),AVERAGE,420,7,0.0003,184
+Binary Search (Iterative),WORST,420,18,0.0003,-1
+Binary Search (Recursive),BEST,420,1,0.0006,210
+Binary Search (Recursive),AVERAGE,420,7,0.0004,184
+Binary Search (Recursive),WORST,420,18,0.0003,-1
+Selection Sort,RANDOM,430,92235,0.1825,-2
+Selection Sort,ASCENDING,430,92235,0.1650,-2
+Selection Sort,DESCENDING,430,92235,0.2110,-2
+Bubble Sort,RANDOM,430,92235,0.4248,-2
+Bubble Sort,ASCENDING,430,92235,0.1513,-2
+Bubble Sort,DESCENDING,430,92235,0.1548,-2
+Optimized Bubble Sort,RANDOM,430,91935,0.4326,-2
+Optimized Bubble Sort,ASCENDING,430,429,0.0009,-2
+Optimized Bubble Sort,DESCENDING,430,92235,0.1540,-2
+Insertion Sort,RANDOM,430,45429,0.0807,-2
+Insertion Sort,ASCENDING,430,429,0.0018,-2
+Insertion Sort,DESCENDING,430,92235,0.1355,-2
+Merge Sort,RANDOM,430,3233,0.0798,-2
+Merge Sort,ASCENDING,430,1811,0.0343,-2
+Merge Sort,DESCENDING,430,1977,0.0323,-2
+Quick Sort,RANDOM,430,3890,0.0587,-2
+Quick Sort,ASCENDING,430,92235,0.2430,-2
+Quick Sort,DESCENDING,430,92235,0.2007,-2
+Heap Sort,RANDOM,430,6243,0.0644,-2
+Heap Sort,ASCENDING,430,6518,0.0510,-2
+Heap Sort,DESCENDING,430,5880,0.0475,-2
+Sequential Search (Iterative),BEST,430,1,0.0013,0
+Sequential Search (Iterative),AVERAGE,430,216,0.0003,215
+Sequential Search (Iterative),WORST,430,430,0.0006,-1
+Sequential Search (Recursive),BEST,430,1,0.0012,0
+Sequential Search (Recursive),AVERAGE,430,216,0.0021,215
+Sequential Search (Recursive),WORST,430,430,0.0028,-1
+Binary Search (Iterative),BEST,430,1,0.0012,215
+Binary Search (Iterative),AVERAGE,430,17,0.0004,41
+Binary Search (Iterative),WORST,430,18,0.0003,-1
+Binary Search (Recursive),BEST,430,1,0.0007,215
+Binary Search (Recursive),AVERAGE,430,17,0.0005,41
+Binary Search (Recursive),WORST,430,18,0.0002,-1
+Selection Sort,RANDOM,440,96580,0.1824,-2
+Selection Sort,ASCENDING,440,96580,0.2172,-2
+Selection Sort,DESCENDING,440,96580,0.2060,-2
+Bubble Sort,RANDOM,440,96580,0.4749,-2
+Bubble Sort,ASCENDING,440,96580,0.0999,-2
+Bubble Sort,DESCENDING,440,96580,0.1199,-2
+Optimized Bubble Sort,RANDOM,440,95877,0.4143,-2
+Optimized Bubble Sort,ASCENDING,440,439,0.0008,-2
+Optimized Bubble Sort,DESCENDING,440,96580,0.1137,-2
+Insertion Sort,RANDOM,440,47721,0.0741,-2
+Insertion Sort,ASCENDING,440,439,0.0018,-2
+Insertion Sort,DESCENDING,440,96580,0.1939,-2
+Merge Sort,RANDOM,440,3329,0.0808,-2
+Merge Sort,ASCENDING,440,1868,0.0329,-2
+Merge Sort,DESCENDING,440,2020,0.0561,-2
+Quick Sort,RANDOM,440,4390,0.0584,-2
+Quick Sort,ASCENDING,440,96580,0.2294,-2
+Quick Sort,DESCENDING,440,96580,0.2330,-2
+Heap Sort,RANDOM,440,6350,0.0665,-2
+Heap Sort,ASCENDING,440,6692,0.0514,-2
+Heap Sort,DESCENDING,440,6002,0.0500,-2
+Sequential Search (Iterative),BEST,440,1,0.0013,0
+Sequential Search (Iterative),AVERAGE,440,221,0.0004,220
+Sequential Search (Iterative),WORST,440,440,0.0008,-1
+Sequential Search (Recursive),BEST,440,1,0.0013,0
+Sequential Search (Recursive),AVERAGE,440,221,0.0023,220
+Sequential Search (Recursive),WORST,440,440,0.0027,-1
+Binary Search (Iterative),BEST,440,1,0.0014,220
+Binary Search (Iterative),AVERAGE,440,13,0.0004,197
+Binary Search (Iterative),WORST,440,18,0.0003,-1
+Binary Search (Recursive),BEST,440,1,0.0007,220
+Binary Search (Recursive),AVERAGE,440,13,0.0005,197
+Binary Search (Recursive),WORST,440,18,0.0002,-1
+Selection Sort,RANDOM,450,101025,0.2011,-2
+Selection Sort,ASCENDING,450,101025,0.1569,-2
+Selection Sort,DESCENDING,450,101025,0.2738,-2
+Bubble Sort,RANDOM,450,101025,0.4472,-2
+Bubble Sort,ASCENDING,450,101025,0.1733,-2
+Bubble Sort,DESCENDING,450,101025,0.1574,-2
+Optimized Bubble Sort,RANDOM,450,100725,0.5432,-2
+Optimized Bubble Sort,ASCENDING,450,449,0.0013,-2
+Optimized Bubble Sort,DESCENDING,450,101025,0.1101,-2
+Insertion Sort,RANDOM,450,51819,0.0647,-2
+Insertion Sort,ASCENDING,450,449,0.0014,-2
+Insertion Sort,DESCENDING,450,101025,0.1078,-2
+Merge Sort,RANDOM,450,3423,0.0710,-2
+Merge Sort,ASCENDING,450,1927,0.0229,-2
+Merge Sort,DESCENDING,450,2061,0.0227,-2
+Quick Sort,RANDOM,450,3965,0.0547,-2
+Quick Sort,ASCENDING,450,101025,0.2535,-2
+Quick Sort,DESCENDING,450,101025,0.1816,-2
+Heap Sort,RANDOM,450,6559,0.0837,-2
+Heap Sort,ASCENDING,450,6874,0.0636,-2
+Heap Sort,DESCENDING,450,6170,0.0510,-2
+Sequential Search (Iterative),BEST,450,1,0.0014,0
+Sequential Search (Iterative),AVERAGE,450,226,0.0004,225
+Sequential Search (Iterative),WORST,450,450,0.0005,-1
+Sequential Search (Recursive),BEST,450,1,0.0013,0
+Sequential Search (Recursive),AVERAGE,450,226,0.0023,225
+Sequential Search (Recursive),WORST,450,450,0.0028,-1
+Binary Search (Iterative),BEST,450,1,0.0015,225
+Binary Search (Iterative),AVERAGE,450,13,0.0004,194
+Binary Search (Iterative),WORST,450,18,0.0003,-1
+Binary Search (Recursive),BEST,450,1,0.0009,225
+Binary Search (Recursive),AVERAGE,450,13,0.0005,194
+Binary Search (Recursive),WORST,450,18,0.0003,-1
+Selection Sort,RANDOM,460,105570,0.2551,-2
+Selection Sort,ASCENDING,460,105570,0.1918,-2
+Selection Sort,DESCENDING,460,105570,0.2616,-2
+Bubble Sort,RANDOM,460,105570,0.4723,-2
+Bubble Sort,ASCENDING,460,105570,0.1611,-2
+Bubble Sort,DESCENDING,460,105570,0.1707,-2
+Optimized Bubble Sort,RANDOM,460,105074,0.4746,-2
+Optimized Bubble Sort,ASCENDING,460,459,0.0010,-2
+Optimized Bubble Sort,DESCENDING,460,105570,0.1895,-2
+Insertion Sort,RANDOM,460,53985,0.0976,-2
+Insertion Sort,ASCENDING,460,459,0.0018,-2
+Insertion Sort,DESCENDING,460,105570,0.1434,-2
+Merge Sort,RANDOM,460,3491,0.0713,-2
+Merge Sort,ASCENDING,460,1976,0.0224,-2
+Merge Sort,DESCENDING,460,2112,0.0228,-2
+Quick Sort,RANDOM,460,4865,0.0576,-2
+Quick Sort,ASCENDING,460,105570,0.2395,-2
+Quick Sort,DESCENDING,460,105570,0.2354,-2
+Heap Sort,RANDOM,460,6744,0.0757,-2
+Heap Sort,ASCENDING,460,7045,0.0632,-2
+Heap Sort,DESCENDING,460,6351,0.0543,-2
+Sequential Search (Iterative),BEST,460,1,0.0016,0
+Sequential Search (Iterative),AVERAGE,460,231,0.0003,230
+Sequential Search (Iterative),WORST,460,460,0.0006,-1
+Sequential Search (Recursive),BEST,460,1,0.0011,0
+Sequential Search (Recursive),AVERAGE,460,231,0.0031,230
+Sequential Search (Recursive),WORST,460,460,0.0046,-1
+Binary Search (Iterative),BEST,460,1,0.0007,230
+Binary Search (Iterative),AVERAGE,460,17,0.0005,174
+Binary Search (Iterative),WORST,460,18,0.0003,-1
+Binary Search (Recursive),BEST,460,1,0.0009,230
+Binary Search (Recursive),AVERAGE,460,17,0.0005,174
+Binary Search (Recursive),WORST,460,18,0.0003,-1
+Selection Sort,RANDOM,470,110215,0.2474,-2
+Selection Sort,ASCENDING,470,110215,0.1953,-2
+Selection Sort,DESCENDING,470,110215,0.2259,-2
+Bubble Sort,RANDOM,470,110215,0.4469,-2
+Bubble Sort,ASCENDING,470,110215,0.2137,-2
+Bubble Sort,DESCENDING,470,110215,0.2024,-2
+Optimized Bubble Sort,RANDOM,470,109549,0.5178,-2
+Optimized Bubble Sort,ASCENDING,470,469,0.0012,-2
+Optimized Bubble Sort,DESCENDING,470,110215,0.2064,-2
+Insertion Sort,RANDOM,470,53965,0.1105,-2
+Insertion Sort,ASCENDING,470,469,0.0020,-2
+Insertion Sort,DESCENDING,470,110215,0.1993,-2
+Merge Sort,RANDOM,470,3567,0.0936,-2
+Merge Sort,ASCENDING,470,2031,0.0410,-2
+Merge Sort,DESCENDING,470,2157,0.0419,-2
+Quick Sort,RANDOM,470,4320,0.0680,-2
+Quick Sort,ASCENDING,470,110215,0.3346,-2
+Quick Sort,DESCENDING,470,110215,0.1722,-2
+Heap Sort,RANDOM,470,6906,0.0712,-2
+Heap Sort,ASCENDING,470,7222,0.0629,-2
+Heap Sort,DESCENDING,470,6525,0.0886,-2
+Sequential Search (Iterative),BEST,470,1,0.0013,0
+Sequential Search (Iterative),AVERAGE,470,236,0.0006,235
+Sequential Search (Iterative),WORST,470,470,0.0007,-1
+Sequential Search (Recursive),BEST,470,1,0.0012,0
+Sequential Search (Recursive),AVERAGE,470,236,0.0028,235
+Sequential Search (Recursive),WORST,470,470,0.0043,-1
+Binary Search (Iterative),BEST,470,1,0.0010,235
+Binary Search (Iterative),AVERAGE,470,17,0.0007,406
+Binary Search (Iterative),WORST,470,18,0.0003,-1
+Binary Search (Recursive),BEST,470,1,0.0009,235
+Binary Search (Recursive),AVERAGE,470,17,0.0008,406
+Binary Search (Recursive),WORST,470,18,0.0004,-1
+Selection Sort,RANDOM,480,114960,0.2334,-2
+Selection Sort,ASCENDING,480,114960,0.1531,-2
+Selection Sort,DESCENDING,480,114960,0.1857,-2
+Bubble Sort,RANDOM,480,114960,0.4471,-2
+Bubble Sort,ASCENDING,480,114960,0.1046,-2
+Bubble Sort,DESCENDING,480,114960,0.1167,-2
+Optimized Bubble Sort,RANDOM,480,114635,0.4774,-2
+Optimized Bubble Sort,ASCENDING,480,479,0.0004,-2
+Optimized Bubble Sort,DESCENDING,480,114960,0.1895,-2
+Insertion Sort,RANDOM,480,56485,0.0673,-2
+Insertion Sort,ASCENDING,480,479,0.0014,-2
+Insertion Sort,DESCENDING,480,114960,0.1286,-2
+Merge Sort,RANDOM,480,3661,0.0919,-2
+Merge Sort,ASCENDING,480,2096,0.0339,-2
+Merge Sort,DESCENDING,480,2192,0.0343,-2
+Quick Sort,RANDOM,480,4521,0.0691,-2
+Quick Sort,ASCENDING,480,114960,0.2199,-2
+Quick Sort,DESCENDING,480,114960,0.1473,-2
+Heap Sort,RANDOM,480,7111,0.0716,-2
+Heap Sort,ASCENDING,480,7400,0.0581,-2
+Heap Sort,DESCENDING,480,6659,0.0552,-2
+Sequential Search (Iterative),BEST,480,1,0.0010,0
+Sequential Search (Iterative),AVERAGE,480,241,0.0006,240
+Sequential Search (Iterative),WORST,480,480,0.0005,-1
+Sequential Search (Recursive),BEST,480,1,0.0012,0
+Sequential Search (Recursive),AVERAGE,480,241,0.0029,240
+Sequential Search (Recursive),WORST,480,480,0.0047,-1
+Binary Search (Iterative),BEST,480,1,0.0010,240
+Binary Search (Iterative),AVERAGE,480,17,0.0009,127
+Binary Search (Iterative),WORST,480,18,0.0003,-1
+Binary Search (Recursive),BEST,480,1,0.0008,240
+Binary Search (Recursive),AVERAGE,480,17,0.0006,127
+Binary Search (Recursive),WORST,480,18,0.0004,-1
+Selection Sort,RANDOM,490,119805,0.2734,-2
+Selection Sort,ASCENDING,490,119805,0.2069,-2
+Selection Sort,DESCENDING,490,119805,0.2585,-2
+Bubble Sort,RANDOM,490,119805,0.4424,-2
+Bubble Sort,ASCENDING,490,119805,0.1996,-2
+Bubble Sort,DESCENDING,490,119805,0.2165,-2
+Optimized Bubble Sort,RANDOM,490,119427,0.5532,-2
+Optimized Bubble Sort,ASCENDING,490,489,0.0009,-2
+Optimized Bubble Sort,DESCENDING,490,119805,0.1183,-2
+Insertion Sort,RANDOM,490,57527,0.0990,-2
+Insertion Sort,ASCENDING,490,489,0.0020,-2
+Insertion Sort,DESCENDING,490,119805,0.1156,-2
+Merge Sort,RANDOM,490,3775,0.0763,-2
+Merge Sort,ASCENDING,490,2151,0.0236,-2
+Merge Sort,DESCENDING,490,2237,0.0231,-2
+Quick Sort,RANDOM,490,4418,0.0624,-2
+Quick Sort,ASCENDING,490,119805,0.2338,-2
+Quick Sort,DESCENDING,490,119805,0.1546,-2
+Heap Sort,RANDOM,490,7267,0.0741,-2
+Heap Sort,ASCENDING,490,7577,0.0583,-2
+Heap Sort,DESCENDING,490,6827,0.0541,-2
+Sequential Search (Iterative),BEST,490,1,0.0010,0
+Sequential Search (Iterative),AVERAGE,490,246,0.0002,245
+Sequential Search (Iterative),WORST,490,490,0.0004,-1
+Sequential Search (Recursive),BEST,490,1,0.0012,0
+Sequential Search (Recursive),AVERAGE,490,246,0.0022,245
+Sequential Search (Recursive),WORST,490,490,0.0030,-1
+Binary Search (Iterative),BEST,490,1,0.0010,245
+Binary Search (Iterative),AVERAGE,490,15,0.0004,25
+Binary Search (Iterative),WORST,490,18,0.0002,-1
+Binary Search (Recursive),BEST,490,1,0.0011,245
+Binary Search (Recursive),AVERAGE,490,15,0.0006,25
+Binary Search (Recursive),WORST,490,18,0.0002,-1
+Selection Sort,RANDOM,500,124750,0.2339,-2
+Selection Sort,ASCENDING,500,124750,0.1649,-2
+Selection Sort,DESCENDING,500,124750,0.1802,-2
+Bubble Sort,RANDOM,500,124750,0.3949,-2
+Bubble Sort,ASCENDING,500,124750,0.1287,-2
+Bubble Sort,DESCENDING,500,124750,0.1249,-2
+Optimized Bubble Sort,RANDOM,500,124047,0.4751,-2
+Optimized Bubble Sort,ASCENDING,500,499,0.0011,-2
+Optimized Bubble Sort,DESCENDING,500,124750,0.1509,-2
+Insertion Sort,RANDOM,500,61749,0.0654,-2
+Insertion Sort,ASCENDING,500,499,0.0015,-2
+Insertion Sort,DESCENDING,500,124750,0.1121,-2
+Merge Sort,RANDOM,500,3869,0.0762,-2
+Merge Sort,ASCENDING,500,2216,0.0238,-2
+Merge Sort,DESCENDING,500,2272,0.0225,-2
+Quick Sort,RANDOM,500,4743,0.0633,-2
+Quick Sort,ASCENDING,500,124750,0.2311,-2
+Quick Sort,DESCENDING,500,124750,0.1782,-2
+Heap Sort,RANDOM,500,7411,0.0740,-2
+Heap Sort,ASCENDING,500,7756,0.0606,-2
+Heap Sort,DESCENDING,500,7010,0.0565,-2
+Sequential Search (Iterative),BEST,500,1,0.0015,0
+Sequential Search (Iterative),AVERAGE,500,251,0.0004,250
+Sequential Search (Iterative),WORST,500,500,0.0006,-1
+Sequential Search (Recursive),BEST,500,1,0.0007,0
+Sequential Search (Recursive),AVERAGE,500,251,0.0024,250
+Sequential Search (Recursive),WORST,500,500,0.0033,-1
+Binary Search (Iterative),BEST,500,1,0.0013,250
+Binary Search (Iterative),AVERAGE,500,17,0.0004,130
+Binary Search (Iterative),WORST,500,18,0.0003,-1
+Binary Search (Recursive),BEST,500,1,0.0009,250
+Binary Search (Recursive),AVERAGE,500,17,0.0005,130
+Binary Search (Recursive),WORST,500,18,0.0002,-1
+Selection Sort,RANDOM,510,129795,0.2884,-2
+Selection Sort,ASCENDING,510,129795,0.1430,-2
+Selection Sort,DESCENDING,510,129795,0.1949,-2
+Bubble Sort,RANDOM,510,129795,0.4352,-2
+Bubble Sort,ASCENDING,510,129795,0.1996,-2
+Bubble Sort,DESCENDING,510,129795,0.2243,-2
+Optimized Bubble Sort,RANDOM,510,129585,0.6496,-2
+Optimized Bubble Sort,ASCENDING,510,509,0.0014,-2
+Optimized Bubble Sort,DESCENDING,510,129795,0.2079,-2
+Insertion Sort,RANDOM,510,65576,0.0995,-2
+Insertion Sort,ASCENDING,510,509,0.0023,-2
+Insertion Sort,DESCENDING,510,129795,0.1790,-2
+Merge Sort,RANDOM,510,3946,0.0878,-2
+Merge Sort,ASCENDING,510,2287,0.0349,-2
+Merge Sort,DESCENDING,510,2301,0.0376,-2
+Quick Sort,RANDOM,510,5402,0.0887,-2
+Quick Sort,ASCENDING,510,129795,0.3782,-2
+Quick Sort,DESCENDING,510,129795,0.2707,-2
+Heap Sort,RANDOM,510,7555,0.0923,-2
+Heap Sort,ASCENDING,510,7929,0.0768,-2
+Heap Sort,DESCENDING,510,7206,0.0718,-2
+Sequential Search (Iterative),BEST,510,1,0.0013,0
+Sequential Search (Iterative),AVERAGE,510,256,0.0007,255
+Sequential Search (Iterative),WORST,510,510,0.0009,-1
+Sequential Search (Recursive),BEST,510,1,0.0019,0
+Sequential Search (Recursive),AVERAGE,510,256,0.0028,255
+Sequential Search (Recursive),WORST,510,510,0.0043,-1
+Binary Search (Iterative),BEST,510,1,0.0021,255
+Binary Search (Iterative),AVERAGE,510,15,0.0006,441
+Binary Search (Iterative),WORST,510,18,0.0004,-1
+Binary Search (Recursive),BEST,510,1,0.0014,255
+Binary Search (Recursive),AVERAGE,510,15,0.0007,441
+Binary Search (Recursive),WORST,510,18,0.0004,-1
+Selection Sort,RANDOM,520,134940,0.3274,-2
+Selection Sort,ASCENDING,520,134940,0.2531,-2
+Selection Sort,DESCENDING,520,134940,0.3194,-2
+Bubble Sort,RANDOM,520,134940,0.6106,-2
+Bubble Sort,ASCENDING,520,134940,0.1723,-2
+Bubble Sort,DESCENDING,520,134940,0.1452,-2
+Optimized Bubble Sort,RANDOM,520,134475,0.5149,-2
+Optimized Bubble Sort,ASCENDING,520,519,0.0006,-2
+Optimized Bubble Sort,DESCENDING,520,134940,0.1304,-2
+Insertion Sort,RANDOM,520,64323,0.0669,-2
+Insertion Sort,ASCENDING,520,519,0.0017,-2
+Insertion Sort,DESCENDING,520,134940,0.1202,-2
+Merge Sort,RANDOM,520,4040,0.0831,-2
+Merge Sort,ASCENDING,520,2324,0.0268,-2
+Merge Sort,DESCENDING,520,2372,0.0262,-2
+Quick Sort,RANDOM,520,4921,0.0635,-2
+Quick Sort,ASCENDING,520,134940,0.4066,-2
+Quick Sort,DESCENDING,520,134940,0.3070,-2
+Heap Sort,RANDOM,520,7794,0.0786,-2
+Heap Sort,ASCENDING,520,8118,0.0628,-2
+Heap Sort,DESCENDING,520,7321,0.0599,-2
+Sequential Search (Iterative),BEST,520,1,0.0012,0
+Sequential Search (Iterative),AVERAGE,520,261,0.0004,260
+Sequential Search (Iterative),WORST,520,520,0.0008,-1
+Sequential Search (Recursive),BEST,520,1,0.0014,0
+Sequential Search (Recursive),AVERAGE,520,261,0.0023,260
+Sequential Search (Recursive),WORST,520,520,0.0029,-1
+Binary Search (Iterative),BEST,520,1,0.0017,260
+Binary Search (Iterative),AVERAGE,520,17,0.0005,121
+Binary Search (Iterative),WORST,520,20,0.0004,-1
+Binary Search (Recursive),BEST,520,1,0.0012,260
+Binary Search (Recursive),AVERAGE,520,17,0.0005,121
+Binary Search (Recursive),WORST,520,20,0.0002,-1
+Selection Sort,RANDOM,530,140185,0.4199,-2
+Selection Sort,ASCENDING,530,140185,0.2705,-2
+Selection Sort,DESCENDING,530,140185,0.2856,-2
+Bubble Sort,RANDOM,530,140185,0.6115,-2
+Bubble Sort,ASCENDING,530,140185,0.2509,-2
+Bubble Sort,DESCENDING,530,140185,0.4720,-2
+Optimized Bubble Sort,RANDOM,530,139807,0.7320,-2
+Optimized Bubble Sort,ASCENDING,530,529,0.0007,-2
+Optimized Bubble Sort,DESCENDING,530,140185,0.1737,-2
+Insertion Sort,RANDOM,530,69978,0.0511,-2
+Insertion Sort,ASCENDING,530,529,0.0011,-2
+Insertion Sort,DESCENDING,530,140185,0.2681,-2
+Merge Sort,RANDOM,530,4110,0.0771,-2
+Merge Sort,ASCENDING,530,2357,0.0622,-2
+Merge Sort,DESCENDING,530,2449,0.1757,-2
+Quick Sort,RANDOM,530,5029,0.0480,-2
+Quick Sort,ASCENDING,530,140185,0.1656,-2
+Quick Sort,DESCENDING,530,140185,0.1271,-2
+Heap Sort,RANDOM,530,7986,0.0573,-2
+Heap Sort,ASCENDING,530,8316,0.0455,-2
+Heap Sort,DESCENDING,530,7515,0.0416,-2
+Sequential Search (Iterative),BEST,530,1,0.0013,0
+Sequential Search (Iterative),AVERAGE,530,266,0.0005,265
+Sequential Search (Iterative),WORST,530,530,0.0006,-1
+Sequential Search (Recursive),BEST,530,1,0.0015,0
+Sequential Search (Recursive),AVERAGE,530,266,0.0019,265
+Sequential Search (Recursive),WORST,530,530,0.0022,-1
+Binary Search (Iterative),BEST,530,1,0.0019,265
+Binary Search (Iterative),AVERAGE,530,13,0.0003,345
+Binary Search (Iterative),WORST,530,20,0.0002,-1
+Binary Search (Recursive),BEST,530,1,0.0011,265
+Binary Search (Recursive),AVERAGE,530,13,0.0004,345
+Binary Search (Recursive),WORST,530,20,0.0002,-1
+Selection Sort,RANDOM,540,145530,0.2334,-2
+Selection Sort,ASCENDING,540,145530,0.1965,-2
+Selection Sort,DESCENDING,540,145530,0.1674,-2
+Bubble Sort,RANDOM,540,145530,0.3185,-2
+Bubble Sort,ASCENDING,540,145530,0.1409,-2
+Bubble Sort,DESCENDING,540,145530,0.1216,-2
+Optimized Bubble Sort,RANDOM,540,144449,0.3511,-2
+Optimized Bubble Sort,ASCENDING,540,539,0.0005,-2
+Optimized Bubble Sort,DESCENDING,540,145530,0.0989,-2
+Insertion Sort,RANDOM,540,74051,0.0530,-2
+Insertion Sort,ASCENDING,540,539,0.0013,-2
+Insertion Sort,DESCENDING,540,145530,0.0904,-2
+Merge Sort,RANDOM,540,4231,0.0621,-2
+Merge Sort,ASCENDING,540,2396,0.0302,-2
+Merge Sort,DESCENDING,540,2520,0.0267,-2
+Quick Sort,RANDOM,540,4975,0.0489,-2
+Quick Sort,ASCENDING,540,145530,0.1991,-2
+Quick Sort,DESCENDING,540,145530,0.1390,-2
+Heap Sort,RANDOM,540,8124,0.0715,-2
+Heap Sort,ASCENDING,540,8520,0.0600,-2
+Heap Sort,DESCENDING,540,7694,0.0558,-2
+Sequential Search (Iterative),BEST,540,1,0.0013,0
+Sequential Search (Iterative),AVERAGE,540,271,0.0004,270
+Sequential Search (Iterative),WORST,540,540,0.0004,-1
+Sequential Search (Recursive),BEST,540,1,0.0015,0
+Sequential Search (Recursive),AVERAGE,540,271,0.0023,270
+Sequential Search (Recursive),WORST,540,540,0.0033,-1
+Binary Search (Iterative),BEST,540,1,0.0020,270
+Binary Search (Iterative),AVERAGE,540,17,0.0004,160
+Binary Search (Iterative),WORST,540,20,0.0002,-1
+Binary Search (Recursive),BEST,540,1,0.0011,270
+Binary Search (Recursive),AVERAGE,540,17,0.0004,160
+Binary Search (Recursive),WORST,540,20,0.0002,-1
+Selection Sort,RANDOM,550,150975,0.3295,-2
+Selection Sort,ASCENDING,550,150975,0.2939,-2
+Selection Sort,DESCENDING,550,150975,0.2478,-2
+Bubble Sort,RANDOM,550,150975,0.6465,-2
+Bubble Sort,ASCENDING,550,150975,0.5131,-2
+Bubble Sort,DESCENDING,550,150975,0.8333,-2
+Optimized Bubble Sort,RANDOM,550,150699,0.7832,-2
+Optimized Bubble Sort,ASCENDING,550,549,0.0018,-2
+Optimized Bubble Sort,DESCENDING,550,150975,0.1705,-2
+Insertion Sort,RANDOM,550,75652,0.0753,-2
+Insertion Sort,ASCENDING,550,549,0.0018,-2
+Insertion Sort,DESCENDING,550,150975,0.1363,-2
+Merge Sort,RANDOM,550,4306,0.0759,-2
+Merge Sort,ASCENDING,550,2435,0.0284,-2
+Merge Sort,DESCENDING,550,2591,0.0297,-2
+Quick Sort,RANDOM,550,5938,0.0582,-2
+Quick Sort,ASCENDING,550,150975,0.2864,-2
+Quick Sort,DESCENDING,550,150975,0.2224,-2
+Heap Sort,RANDOM,550,8319,0.0687,-2
+Heap Sort,ASCENDING,550,8717,0.0689,-2
+Heap Sort,DESCENDING,550,7872,0.0526,-2
+Sequential Search (Iterative),BEST,550,1,0.0012,0
+Sequential Search (Iterative),AVERAGE,550,276,0.0004,275
+Sequential Search (Iterative),WORST,550,550,0.0007,-1
+Sequential Search (Recursive),BEST,550,1,0.0017,0
+Sequential Search (Recursive),AVERAGE,550,276,0.0020,275
+Sequential Search (Recursive),WORST,550,550,0.0033,-1
+Binary Search (Iterative),BEST,550,1,0.0024,275
+Binary Search (Iterative),AVERAGE,550,17,0.0004,305
+Binary Search (Iterative),WORST,550,20,0.0002,-1
+Binary Search (Recursive),BEST,550,1,0.0012,275
+Binary Search (Recursive),AVERAGE,550,17,0.0004,305
+Binary Search (Recursive),WORST,550,20,0.0003,-1
+Selection Sort,RANDOM,560,156520,0.3263,-2
+Selection Sort,ASCENDING,560,156520,0.6468,-2
+Selection Sort,DESCENDING,560,156520,0.3475,-2
+Bubble Sort,RANDOM,560,156520,0.4551,-2
+Bubble Sort,ASCENDING,560,156520,0.2055,-2
+Bubble Sort,DESCENDING,560,156520,0.1873,-2
+Optimized Bubble Sort,RANDOM,560,156310,0.4483,-2
+Optimized Bubble Sort,ASCENDING,560,559,0.0006,-2
+Optimized Bubble Sort,DESCENDING,560,156520,0.2180,-2
+Insertion Sort,RANDOM,560,83152,0.1216,-2
+Insertion Sort,ASCENDING,560,559,0.0020,-2
+Insertion Sort,DESCENDING,560,156520,0.2002,-2
+Merge Sort,RANDOM,560,4440,0.1131,-2
+Merge Sort,ASCENDING,560,2480,0.0280,-2
+Merge Sort,DESCENDING,560,2656,0.0282,-2
+Quick Sort,RANDOM,560,5452,0.0547,-2
+Quick Sort,ASCENDING,560,156520,0.2784,-2
+Quick Sort,DESCENDING,560,156520,0.2098,-2
+Heap Sort,RANDOM,560,8496,0.0707,-2
+Heap Sort,ASCENDING,560,8910,0.0586,-2
+Heap Sort,DESCENDING,560,8050,0.0545,-2
+Sequential Search (Iterative),BEST,560,1,0.0019,0
+Sequential Search (Iterative),AVERAGE,560,281,0.0004,280
+Sequential Search (Iterative),WORST,560,560,0.0008,-1
+Sequential Search (Recursive),BEST,560,1,0.0017,0
+Sequential Search (Recursive),AVERAGE,560,281,0.0020,280
+Sequential Search (Recursive),WORST,560,560,0.0034,-1
+Binary Search (Iterative),BEST,560,1,0.0016,280
+Binary Search (Iterative),AVERAGE,560,17,0.0004,125
+Binary Search (Iterative),WORST,560,20,0.0003,-1
+Binary Search (Recursive),BEST,560,1,0.0012,280
+Binary Search (Recursive),AVERAGE,560,17,0.0004,125
+Binary Search (Recursive),WORST,560,20,0.0002,-1
+Selection Sort,RANDOM,570,162165,0.2617,-2
+Selection Sort,ASCENDING,570,162165,0.1974,-2
+Selection Sort,DESCENDING,570,162165,0.2474,-2
+Bubble Sort,RANDOM,570,162165,0.4860,-2
+Bubble Sort,ASCENDING,570,162165,0.2030,-2
+Bubble Sort,DESCENDING,570,162165,0.2105,-2
+Optimized Bubble Sort,RANDOM,570,161130,0.5226,-2
+Optimized Bubble Sort,ASCENDING,570,569,0.0008,-2
+Optimized Bubble Sort,DESCENDING,570,162165,0.1888,-2
+Insertion Sort,RANDOM,570,81229,0.0957,-2
+Insertion Sort,ASCENDING,570,569,0.0016,-2
+Insertion Sort,DESCENDING,570,162165,0.1688,-2
+Merge Sort,RANDOM,570,4523,0.0798,-2
+Merge Sort,ASCENDING,570,2525,0.0322,-2
+Merge Sort,DESCENDING,570,2721,0.0324,-2
+Quick Sort,RANDOM,570,5265,0.0589,-2
+Quick Sort,ASCENDING,570,162165,0.3204,-2
+Quick Sort,DESCENDING,570,162165,0.2385,-2
+Heap Sort,RANDOM,570,8680,0.0717,-2
+Heap Sort,ASCENDING,570,9104,0.2247,-2
+Heap Sort,DESCENDING,570,8228,0.0597,-2
+Sequential Search (Iterative),BEST,570,1,0.0013,0
+Sequential Search (Iterative),AVERAGE,570,286,0.0003,285
+Sequential Search (Iterative),WORST,570,570,0.0005,-1
+Sequential Search (Recursive),BEST,570,1,0.0017,0
+Sequential Search (Recursive),AVERAGE,570,286,0.0027,285
+Sequential Search (Recursive),WORST,570,570,0.0040,-1
+Binary Search (Iterative),BEST,570,1,0.0023,285
+Binary Search (Iterative),AVERAGE,570,17,0.0005,383
+Binary Search (Iterative),WORST,570,20,0.0003,-1
+Binary Search (Recursive),BEST,570,1,0.0011,285
+Binary Search (Recursive),AVERAGE,570,17,0.0005,383
+Binary Search (Recursive),WORST,570,20,0.0003,-1
+Selection Sort,RANDOM,580,167910,0.2925,-2
+Selection Sort,ASCENDING,580,167910,0.2226,-2
+Selection Sort,DESCENDING,580,167910,0.2732,-2
+Bubble Sort,RANDOM,580,167910,0.6034,-2
+Bubble Sort,ASCENDING,580,167910,0.2414,-2
+Bubble Sort,DESCENDING,580,167910,0.2160,-2
+Optimized Bubble Sort,RANDOM,580,167900,0.5886,-2
+Optimized Bubble Sort,ASCENDING,580,579,0.0013,-2
+Optimized Bubble Sort,DESCENDING,580,167910,0.2041,-2
+Insertion Sort,RANDOM,580,84113,0.1373,-2
+Insertion Sort,ASCENDING,580,579,0.0017,-2
+Insertion Sort,DESCENDING,580,167910,0.3797,-2
+Merge Sort,RANDOM,580,4608,0.0774,-2
+Merge Sort,ASCENDING,580,2572,0.0209,-2
+Merge Sort,DESCENDING,580,2784,0.0201,-2
+Quick Sort,RANDOM,580,6033,0.0511,-2
+Quick Sort,ASCENDING,580,167910,0.1970,-2
+Quick Sort,DESCENDING,580,167910,0.1479,-2
+Heap Sort,RANDOM,580,8892,0.0626,-2
+Heap Sort,ASCENDING,580,9304,0.0511,-2
+Heap Sort,DESCENDING,580,8378,0.0486,-2
+Sequential Search (Iterative),BEST,580,1,0.0013,0
+Sequential Search (Iterative),AVERAGE,580,291,0.0004,290
+Sequential Search (Iterative),WORST,580,580,0.0006,-1
+Sequential Search (Recursive),BEST,580,1,0.0012,0
+Sequential Search (Recursive),AVERAGE,580,291,0.0022,290
+Sequential Search (Recursive),WORST,580,580,0.0026,-1
+Binary Search (Iterative),BEST,580,1,0.0024,290
+Binary Search (Iterative),AVERAGE,580,17,0.0004,175
+Binary Search (Iterative),WORST,580,20,0.0002,-1
+Binary Search (Recursive),BEST,580,1,0.0011,290
+Binary Search (Recursive),AVERAGE,580,17,0.0005,175
+Binary Search (Recursive),WORST,580,20,0.0002,-1
+Selection Sort,RANDOM,590,173755,0.2994,-2
+Selection Sort,ASCENDING,590,173755,0.1906,-2
+Selection Sort,DESCENDING,590,173755,0.1658,-2
+Bubble Sort,RANDOM,590,173755,0.4278,-2
+Bubble Sort,ASCENDING,590,173755,0.1072,-2
+Bubble Sort,DESCENDING,590,173755,0.1195,-2
+Optimized Bubble Sort,RANDOM,590,173700,0.4715,-2
+Optimized Bubble Sort,ASCENDING,590,589,0.0005,-2
+Optimized Bubble Sort,DESCENDING,590,173755,0.1245,-2
+Insertion Sort,RANDOM,590,85574,0.0604,-2
+Insertion Sort,ASCENDING,590,589,0.0013,-2
+Insertion Sort,DESCENDING,590,173755,0.1072,-2
+Merge Sort,RANDOM,590,4708,0.0671,-2
+Merge Sort,ASCENDING,590,2613,0.0207,-2
+Merge Sort,DESCENDING,590,2853,0.0283,-2
+Quick Sort,RANDOM,590,5784,0.0668,-2
+Quick Sort,ASCENDING,590,173755,0.3384,-2
+Quick Sort,DESCENDING,590,173755,0.2553,-2
+Heap Sort,RANDOM,590,9031,0.0794,-2
+Heap Sort,ASCENDING,590,9507,0.0676,-2
+Heap Sort,DESCENDING,590,8603,0.0602,-2
+Sequential Search (Iterative),BEST,590,1,0.0012,0
+Sequential Search (Iterative),AVERAGE,590,296,0.0004,295
+Sequential Search (Iterative),WORST,590,590,0.0007,-1
+Sequential Search (Recursive),BEST,590,1,0.0109,0
+Sequential Search (Recursive),AVERAGE,590,296,0.0025,295
+Sequential Search (Recursive),WORST,590,590,0.0040,-1
+Binary Search (Iterative),BEST,590,1,0.0030,295
+Binary Search (Iterative),AVERAGE,590,15,0.0004,441
+Binary Search (Iterative),WORST,590,20,0.0003,-1
+Binary Search (Recursive),BEST,590,1,0.0013,295
+Binary Search (Recursive),AVERAGE,590,15,0.0005,441
+Binary Search (Recursive),WORST,590,20,0.0002,-1
+Selection Sort,RANDOM,600,179700,0.3899,-2
+Selection Sort,ASCENDING,600,179700,0.1931,-2
+Selection Sort,DESCENDING,600,179700,0.2679,-2
+Bubble Sort,RANDOM,600,179700,0.5431,-2
+Bubble Sort,ASCENDING,600,179700,0.2333,-2
+Bubble Sort,DESCENDING,600,179700,0.2237,-2
+Optimized Bubble Sort,RANDOM,600,179469,0.5670,-2
+Optimized Bubble Sort,ASCENDING,600,599,0.0071,-2
+Optimized Bubble Sort,DESCENDING,600,179700,0.2056,-2
+Insertion Sort,RANDOM,600,91061,0.1203,-2
+Insertion Sort,ASCENDING,600,599,0.0016,-2
+Insertion Sort,DESCENDING,600,179700,0.1386,-2
+Merge Sort,RANDOM,600,4779,0.0673,-2
+Merge Sort,ASCENDING,600,2660,0.0213,-2
+Merge Sort,DESCENDING,600,2916,0.0210,-2
+Quick Sort,RANDOM,600,5965,0.0528,-2
+Quick Sort,ASCENDING,600,179700,0.2136,-2
+Quick Sort,DESCENDING,600,179700,0.1569,-2
+Heap Sort,RANDOM,600,9258,0.0710,-2
+Heap Sort,ASCENDING,600,9693,0.0542,-2
+Heap Sort,DESCENDING,600,8718,0.0503,-2
+Sequential Search (Iterative),BEST,600,1,0.0008,0
+Sequential Search (Iterative),AVERAGE,600,301,0.0003,300
+Sequential Search (Iterative),WORST,600,600,0.0004,-1
+Sequential Search (Recursive),BEST,600,1,0.0010,0
+Sequential Search (Recursive),AVERAGE,600,301,0.0023,300
+Sequential Search (Recursive),WORST,600,600,0.0025,-1
+Binary Search (Iterative),BEST,600,1,0.0011,300
+Binary Search (Iterative),AVERAGE,600,15,0.0003,233
+Binary Search (Iterative),WORST,600,20,0.0002,-1
+Binary Search (Recursive),BEST,600,1,0.0007,300
+Binary Search (Recursive),AVERAGE,600,15,0.0004,233
+Binary Search (Recursive),WORST,600,20,0.0002,-1
+Selection Sort,RANDOM,610,185745,0.2906,-2
+Selection Sort,ASCENDING,610,185745,0.2312,-2
+Selection Sort,DESCENDING,610,185745,0.2858,-2
+Bubble Sort,RANDOM,610,185745,0.4423,-2
+Bubble Sort,ASCENDING,610,185745,0.2043,-2
+Bubble Sort,DESCENDING,610,185745,0.2066,-2
+Optimized Bubble Sort,RANDOM,610,185555,0.4534,-2
+Optimized Bubble Sort,ASCENDING,610,609,0.0007,-2
+Optimized Bubble Sort,DESCENDING,610,185745,0.2100,-2
+Insertion Sort,RANDOM,610,95101,0.1062,-2
+Insertion Sort,ASCENDING,610,609,0.0016,-2
+Insertion Sort,DESCENDING,610,185745,0.1968,-2
+Merge Sort,RANDOM,610,4884,0.0840,-2
+Merge Sort,ASCENDING,610,2711,0.0315,-2
+Merge Sort,DESCENDING,610,2975,0.0311,-2
+Quick Sort,RANDOM,610,6091,0.0590,-2
+Quick Sort,ASCENDING,610,185745,0.3308,-2
+Quick Sort,DESCENDING,610,185745,0.2626,-2
+Heap Sort,RANDOM,610,9369,0.0756,-2
+Heap Sort,ASCENDING,610,9893,0.0658,-2
+Heap Sort,DESCENDING,610,8912,0.0611,-2
+Sequential Search (Iterative),BEST,610,1,0.0009,0
+Sequential Search (Iterative),AVERAGE,610,306,0.0003,305
+Sequential Search (Iterative),WORST,610,610,0.0005,-1
+Sequential Search (Recursive),BEST,610,1,0.0009,0
+Sequential Search (Recursive),AVERAGE,610,306,0.0024,305
+Sequential Search (Recursive),WORST,610,610,0.0039,-1
+Binary Search (Iterative),BEST,610,1,0.0011,305
+Binary Search (Iterative),AVERAGE,610,19,0.0003,592
+Binary Search (Iterative),WORST,610,20,0.0003,-1
+Binary Search (Recursive),BEST,610,1,0.0009,305
+Binary Search (Recursive),AVERAGE,610,19,0.0004,592
+Binary Search (Recursive),WORST,610,20,0.0003,-1
+Selection Sort,RANDOM,620,191890,0.3205,-2
+Selection Sort,ASCENDING,620,191890,0.2814,-2
+Selection Sort,DESCENDING,620,191890,0.3379,-2
+Bubble Sort,RANDOM,620,191890,0.4529,-2
+Bubble Sort,ASCENDING,620,191890,0.1174,-2
+Bubble Sort,DESCENDING,620,191890,0.1312,-2
+Optimized Bubble Sort,RANDOM,620,191425,0.5993,-2
+Optimized Bubble Sort,ASCENDING,620,619,0.0004,-2
+Optimized Bubble Sort,DESCENDING,620,191890,0.1296,-2
+Insertion Sort,RANDOM,620,91869,0.0730,-2
+Insertion Sort,ASCENDING,620,619,0.0013,-2
+Insertion Sort,DESCENDING,620,191890,0.1372,-2
+Merge Sort,RANDOM,620,4992,0.0702,-2
+Merge Sort,ASCENDING,620,2760,0.0220,-2
+Merge Sort,DESCENDING,620,3036,0.0220,-2
+Quick Sort,RANDOM,620,5743,0.0534,-2
+Quick Sort,ASCENDING,620,191890,0.2233,-2
+Quick Sort,DESCENDING,620,191890,0.1657,-2
+Heap Sort,RANDOM,620,9625,0.0668,-2
+Heap Sort,ASCENDING,620,10104,0.0565,-2
+Heap Sort,DESCENDING,620,9083,0.0543,-2
+Sequential Search (Iterative),BEST,620,1,0.0009,0
+Sequential Search (Iterative),AVERAGE,620,311,0.0002,310
+Sequential Search (Iterative),WORST,620,620,0.0005,-1
+Sequential Search (Recursive),BEST,620,1,0.0010,0
+Sequential Search (Recursive),AVERAGE,620,311,0.0019,310
+Sequential Search (Recursive),WORST,620,620,0.0027,-1
+Binary Search (Iterative),BEST,620,1,0.0015,310
+Binary Search (Iterative),AVERAGE,620,19,0.0004,54
+Binary Search (Iterative),WORST,620,20,0.0003,-1
+Binary Search (Recursive),BEST,620,1,0.0008,310
+Binary Search (Recursive),AVERAGE,620,19,0.0004,54
+Binary Search (Recursive),WORST,620,20,0.0003,-1
+Selection Sort,RANDOM,630,198135,0.2851,-2
+Selection Sort,ASCENDING,630,198135,0.2252,-2
+Selection Sort,DESCENDING,630,198135,0.2922,-2
+Bubble Sort,RANDOM,630,198135,0.5943,-2
+Bubble Sort,ASCENDING,630,198135,0.2377,-2
+Bubble Sort,DESCENDING,630,198135,0.2748,-2
+Optimized Bubble Sort,RANDOM,630,197835,0.5059,-2
+Optimized Bubble Sort,ASCENDING,630,629,0.0008,-2
+Optimized Bubble Sort,DESCENDING,630,198135,0.2159,-2
+Insertion Sort,RANDOM,630,101982,0.0998,-2
+Insertion Sort,ASCENDING,630,629,0.0019,-2
+Insertion Sort,DESCENDING,630,198135,0.1949,-2
+Merge Sort,RANDOM,630,5063,0.0694,-2
+Merge Sort,ASCENDING,630,2815,0.0246,-2
+Merge Sort,DESCENDING,630,3091,0.0244,-2
+Quick Sort,RANDOM,630,6292,0.0579,-2
+Quick Sort,ASCENDING,630,198135,0.2426,-2
+Quick Sort,DESCENDING,630,198135,0.1746,-2
+Heap Sort,RANDOM,630,9802,0.0685,-2
+Heap Sort,ASCENDING,630,10296,0.0590,-2
+Heap Sort,DESCENDING,630,9265,0.0543,-2
+Sequential Search (Iterative),BEST,630,1,0.0015,0
+Sequential Search (Iterative),AVERAGE,630,316,0.0004,315
+Sequential Search (Iterative),WORST,630,630,0.0007,-1
+Sequential Search (Recursive),BEST,630,1,0.0013,0
+Sequential Search (Recursive),AVERAGE,630,316,0.0023,315
+Sequential Search (Recursive),WORST,630,630,0.0030,-1
+Binary Search (Iterative),BEST,630,1,0.0015,315
+Binary Search (Iterative),AVERAGE,630,15,0.0003,136
+Binary Search (Iterative),WORST,630,20,0.0002,-1
+Binary Search (Recursive),BEST,630,1,0.0009,315
+Binary Search (Recursive),AVERAGE,630,15,0.0004,136
+Binary Search (Recursive),WORST,630,20,0.0002,-1
+Selection Sort,RANDOM,640,204480,0.2291,-2
+Selection Sort,ASCENDING,640,204480,0.1703,-2
+Selection Sort,DESCENDING,640,204480,0.2160,-2
+Bubble Sort,RANDOM,640,204480,0.4401,-2
+Bubble Sort,ASCENDING,640,204480,0.1259,-2
+Bubble Sort,DESCENDING,640,204480,0.1402,-2
+Optimized Bubble Sort,RANDOM,640,204309,0.4303,-2
+Optimized Bubble Sort,ASCENDING,640,639,0.0007,-2
+Optimized Bubble Sort,DESCENDING,640,204480,0.1363,-2
+Insertion Sort,RANDOM,640,106002,0.0719,-2
+Insertion Sort,ASCENDING,640,639,0.0015,-2
+Insertion Sort,DESCENDING,640,204480,0.1481,-2
+Merge Sort,RANDOM,640,5190,0.0694,-2
+Merge Sort,ASCENDING,640,2880,0.0242,-2
+Merge Sort,DESCENDING,640,3136,0.0238,-2
+Quick Sort,RANDOM,640,6481,0.0560,-2
+Quick Sort,ASCENDING,640,204480,0.2372,-2
+Quick Sort,DESCENDING,640,204480,0.1960,-2
+Heap Sort,RANDOM,640,9974,0.0696,-2
+Heap Sort,ASCENDING,640,10488,0.0579,-2
+Heap Sort,DESCENDING,640,9432,0.0537,-2
+Sequential Search (Iterative),BEST,640,1,0.0009,0
+Sequential Search (Iterative),AVERAGE,640,321,0.0004,320
+Sequential Search (Iterative),WORST,640,640,0.0007,-1
+Sequential Search (Recursive),BEST,640,1,0.0005,0
+Sequential Search (Recursive),AVERAGE,640,321,0.0020,320
+Sequential Search (Recursive),WORST,640,640,0.0030,-1
+Binary Search (Iterative),BEST,640,1,0.0008,320
+Binary Search (Iterative),AVERAGE,640,15,0.0004,543
+Binary Search (Iterative),WORST,640,20,0.0002,-1
+Binary Search (Recursive),BEST,640,1,0.0010,320
+Binary Search (Recursive),AVERAGE,640,15,0.0003,543
+Binary Search (Recursive),WORST,640,20,0.0002,-1
+Selection Sort,RANDOM,650,210925,0.2419,-2
+Selection Sort,ASCENDING,650,210925,0.1842,-2
+Selection Sort,DESCENDING,650,210925,0.2536,-2
+Bubble Sort,RANDOM,650,210925,0.4672,-2
+Bubble Sort,ASCENDING,650,210925,0.1282,-2
+Bubble Sort,DESCENDING,650,210925,0.1434,-2
+Optimized Bubble Sort,RANDOM,650,210547,0.5350,-2
+Optimized Bubble Sort,ASCENDING,650,649,0.0007,-2
+Optimized Bubble Sort,DESCENDING,650,210925,0.1394,-2
+Insertion Sort,RANDOM,650,105327,0.0703,-2
+Insertion Sort,ASCENDING,650,649,0.0015,-2
+Insertion Sort,DESCENDING,650,210925,0.1277,-2
+Merge Sort,RANDOM,650,5270,0.0719,-2
+Merge Sort,ASCENDING,650,2915,0.0248,-2
+Merge Sort,DESCENDING,650,3211,0.0238,-2
+Quick Sort,RANDOM,650,6437,0.0574,-2
+Quick Sort,ASCENDING,650,210925,0.2465,-2
+Quick Sort,DESCENDING,650,210925,0.1847,-2
+Heap Sort,RANDOM,650,10161,0.0767,-2
+Heap Sort,ASCENDING,650,10686,0.0620,-2
+Heap Sort,DESCENDING,650,9588,0.0550,-2
+Sequential Search (Iterative),BEST,650,1,0.0004,0
+Sequential Search (Iterative),AVERAGE,650,326,0.0006,325
+Sequential Search (Iterative),WORST,650,650,0.0008,-1
+Sequential Search (Recursive),BEST,650,1,0.0004,0
+Sequential Search (Recursive),AVERAGE,650,326,0.0023,325
+Sequential Search (Recursive),WORST,650,650,0.0094,-1
+Binary Search (Iterative),BEST,650,1,0.0005,325
+Binary Search (Iterative),AVERAGE,650,17,0.0003,353
+Binary Search (Iterative),WORST,650,20,0.0002,-1
+Binary Search (Recursive),BEST,650,1,0.0006,325
+Binary Search (Recursive),AVERAGE,650,17,0.0004,353
+Binary Search (Recursive),WORST,650,20,0.0002,-1
+Selection Sort,RANDOM,660,217470,0.3493,-2
+Selection Sort,ASCENDING,660,217470,0.2846,-2
+Selection Sort,DESCENDING,660,217470,0.3646,-2
+Bubble Sort,RANDOM,660,217470,0.6429,-2
+Bubble Sort,ASCENDING,660,217470,0.2873,-2
+Bubble Sort,DESCENDING,660,217470,0.2542,-2
+Optimized Bubble Sort,RANDOM,660,216342,0.5941,-2
+Optimized Bubble Sort,ASCENDING,660,659,0.0009,-2
+Optimized Bubble Sort,DESCENDING,660,217470,0.2445,-2
+Insertion Sort,RANDOM,660,108876,0.1273,-2
+Insertion Sort,ASCENDING,660,659,0.0020,-2
+Insertion Sort,DESCENDING,660,217470,0.2615,-2
+Merge Sort,RANDOM,660,5378,0.1087,-2
+Merge Sort,ASCENDING,660,2960,0.0404,-2
+Merge Sort,DESCENDING,660,3276,0.0456,-2
+Quick Sort,RANDOM,660,6210,0.0631,-2
+Quick Sort,ASCENDING,660,217470,0.3743,-2
+Quick Sort,DESCENDING,660,217470,0.2576,-2
+Heap Sort,RANDOM,660,10358,0.0906,-2
+Heap Sort,ASCENDING,660,10888,0.0769,-2
+Heap Sort,DESCENDING,660,9794,0.0695,-2
+Sequential Search (Iterative),BEST,660,1,0.0013,0
+Sequential Search (Iterative),AVERAGE,660,331,0.0004,330
+Sequential Search (Iterative),WORST,660,660,0.0006,-1
+Sequential Search (Recursive),BEST,660,1,0.0016,0
+Sequential Search (Recursive),AVERAGE,660,331,0.0028,330
+Sequential Search (Recursive),WORST,660,660,0.0046,-1
+Binary Search (Iterative),BEST,660,1,0.0017,330
+Binary Search (Iterative),AVERAGE,660,17,0.0004,469
+Binary Search (Iterative),WORST,660,20,0.0003,-1
+Binary Search (Recursive),BEST,660,1,0.0012,330
+Binary Search (Recursive),AVERAGE,660,17,0.0004,469
+Binary Search (Recursive),WORST,660,20,0.0003,-1
+Selection Sort,RANDOM,670,224115,0.2398,-2
+Selection Sort,ASCENDING,670,224115,0.1687,-2
+Selection Sort,DESCENDING,670,224115,0.2094,-2
+Bubble Sort,RANDOM,670,224115,0.4983,-2
+Bubble Sort,ASCENDING,670,224115,0.1352,-2
+Bubble Sort,DESCENDING,670,224115,0.1643,-2
+Optimized Bubble Sort,RANDOM,670,223374,0.6322,-2
+Optimized Bubble Sort,ASCENDING,670,669,0.0005,-2
+Optimized Bubble Sort,DESCENDING,670,224115,0.1604,-2
+Insertion Sort,RANDOM,670,112835,0.0772,-2
+Insertion Sort,ASCENDING,670,669,0.0016,-2
+Insertion Sort,DESCENDING,670,224115,0.1352,-2
+Merge Sort,RANDOM,670,5456,0.0772,-2
+Merge Sort,ASCENDING,670,3011,0.0257,-2
+Merge Sort,DESCENDING,670,3335,0.0254,-2
+Quick Sort,RANDOM,670,6767,0.0568,-2
+Quick Sort,ASCENDING,670,224115,0.2561,-2
+Quick Sort,DESCENDING,670,224115,0.1950,-2
+Heap Sort,RANDOM,670,10555,0.0739,-2
+Heap Sort,ASCENDING,670,11083,0.0587,-2
+Heap Sort,DESCENDING,670,9996,0.0551,-2
+Sequential Search (Iterative),BEST,670,1,0.0012,0
+Sequential Search (Iterative),AVERAGE,670,336,0.0005,335
+Sequential Search (Iterative),WORST,670,670,0.0007,-1
+Sequential Search (Recursive),BEST,670,1,0.0012,0
+Sequential Search (Recursive),AVERAGE,670,336,0.0022,335
+Sequential Search (Recursive),WORST,670,670,0.0032,-1
+Binary Search (Iterative),BEST,670,1,0.0015,335
+Binary Search (Iterative),AVERAGE,670,17,0.0003,187
+Binary Search (Iterative),WORST,670,20,0.0002,-1
+Binary Search (Recursive),BEST,670,1,0.0011,335
+Binary Search (Recursive),AVERAGE,670,17,0.0003,187
+Binary Search (Recursive),WORST,670,20,0.0002,-1
+Selection Sort,RANDOM,680,230860,0.3516,-2
+Selection Sort,ASCENDING,680,230860,0.2637,-2
+Selection Sort,DESCENDING,680,230860,0.4092,-2
+Bubble Sort,RANDOM,680,230860,0.6210,-2
+Bubble Sort,ASCENDING,680,230860,0.2712,-2
+Bubble Sort,DESCENDING,680,230860,0.3004,-2
+Optimized Bubble Sort,RANDOM,680,229635,0.5256,-2
+Optimized Bubble Sort,ASCENDING,680,679,0.0006,-2
+Optimized Bubble Sort,DESCENDING,680,230860,0.2521,-2
+Insertion Sort,RANDOM,680,119036,0.1422,-2
+Insertion Sort,ASCENDING,680,679,0.0017,-2
+Insertion Sort,DESCENDING,680,230860,0.2619,-2
+Merge Sort,RANDOM,680,5532,0.0960,-2
+Merge Sort,ASCENDING,680,3060,0.0391,-2
+Merge Sort,DESCENDING,680,3396,0.0409,-2
+Quick Sort,RANDOM,680,7008,0.0723,-2
+Quick Sort,ASCENDING,680,230860,0.3532,-2
+Quick Sort,DESCENDING,680,230860,0.3473,-2
+Heap Sort,RANDOM,680,10731,0.0887,-2
+Heap Sort,ASCENDING,680,11276,0.0770,-2
+Heap Sort,DESCENDING,680,10125,0.0936,-2
+Sequential Search (Iterative),BEST,680,1,0.0014,0
+Sequential Search (Iterative),AVERAGE,680,341,0.0004,340
+Sequential Search (Iterative),WORST,680,680,0.0005,-1
+Sequential Search (Recursive),BEST,680,1,0.0014,0
+Sequential Search (Recursive),AVERAGE,680,341,0.0030,340
+Sequential Search (Recursive),WORST,680,680,0.0037,-1
+Binary Search (Iterative),BEST,680,1,0.0015,340
+Binary Search (Iterative),AVERAGE,680,17,0.0005,552
+Binary Search (Iterative),WORST,680,20,0.0003,-1
+Binary Search (Recursive),BEST,680,1,0.0013,340
+Binary Search (Recursive),AVERAGE,680,17,0.0005,552
+Binary Search (Recursive),WORST,680,20,0.0015,-1
+Selection Sort,RANDOM,690,237705,0.3758,-2
+Selection Sort,ASCENDING,690,237705,0.2680,-2
+Selection Sort,DESCENDING,690,237705,0.3854,-2
+Bubble Sort,RANDOM,690,237705,0.6602,-2
+Bubble Sort,ASCENDING,690,237705,0.2675,-2
+Bubble Sort,DESCENDING,690,237705,0.2894,-2
+Optimized Bubble Sort,RANDOM,690,237327,0.6364,-2
+Optimized Bubble Sort,ASCENDING,690,689,0.0008,-2
+Optimized Bubble Sort,DESCENDING,690,237705,0.1657,-2
+Insertion Sort,RANDOM,690,119681,0.0809,-2
+Insertion Sort,ASCENDING,690,689,0.0015,-2
+Insertion Sort,DESCENDING,690,237705,0.1430,-2
+Merge Sort,RANDOM,690,5631,0.0791,-2
+Merge Sort,ASCENDING,690,3113,0.0669,-2
+Merge Sort,DESCENDING,690,3453,0.0272,-2
+Quick Sort,RANDOM,690,7428,0.1021,-2
+Quick Sort,ASCENDING,690,237705,0.3483,-2
+Quick Sort,DESCENDING,690,237705,0.2379,-2
+Heap Sort,RANDOM,690,10919,0.0860,-2
+Heap Sort,ASCENDING,690,11467,0.0773,-2
+Heap Sort,DESCENDING,690,10348,0.0772,-2
+Sequential Search (Iterative),BEST,690,1,0.0013,0
+Sequential Search (Iterative),AVERAGE,690,346,0.0003,345
+Sequential Search (Iterative),WORST,690,690,0.0004,-1
+Sequential Search (Recursive),BEST,690,1,0.0014,0
+Sequential Search (Recursive),AVERAGE,690,346,0.0024,345
+Sequential Search (Recursive),WORST,690,690,0.0037,-1
+Binary Search (Iterative),BEST,690,1,0.0016,345
+Binary Search (Iterative),AVERAGE,690,15,0.0003,236
+Binary Search (Iterative),WORST,690,20,0.0003,-1
+Binary Search (Recursive),BEST,690,1,0.0009,345
+Binary Search (Recursive),AVERAGE,690,15,0.0003,236
+Binary Search (Recursive),WORST,690,20,0.0002,-1
+Selection Sort,RANDOM,700,244650,0.4283,-2
+Selection Sort,ASCENDING,700,244650,0.3012,-2
+Selection Sort,DESCENDING,700,244650,0.3163,-2
+Bubble Sort,RANDOM,700,244650,0.5366,-2
+Bubble Sort,ASCENDING,700,244650,0.2003,-2
+Bubble Sort,DESCENDING,700,244650,0.2950,-2
+Optimized Bubble Sort,RANDOM,700,244629,0.6881,-2
+Optimized Bubble Sort,ASCENDING,700,699,0.0012,-2
+Optimized Bubble Sort,DESCENDING,700,244650,0.1931,-2
+Insertion Sort,RANDOM,700,124224,0.0922,-2
+Insertion Sort,ASCENDING,700,699,0.0014,-2
+Insertion Sort,DESCENDING,700,244650,0.1970,-2
+Merge Sort,RANDOM,700,5757,0.0905,-2
+Merge Sort,ASCENDING,700,3172,0.0364,-2
+Merge Sort,DESCENDING,700,3504,0.0341,-2
+Quick Sort,RANDOM,700,8773,0.0673,-2
+Quick Sort,ASCENDING,700,244650,0.3061,-2
+Quick Sort,DESCENDING,700,244650,0.2116,-2
+Heap Sort,RANDOM,700,11147,0.0925,-2
+Heap Sort,ASCENDING,700,11674,0.0780,-2
+Heap Sort,DESCENDING,700,10512,0.0708,-2
+Sequential Search (Iterative),BEST,700,1,0.0012,0
+Sequential Search (Iterative),AVERAGE,700,351,0.0005,350
+Sequential Search (Iterative),WORST,700,700,0.0006,-1
+Sequential Search (Recursive),BEST,700,1,0.0014,0
+Sequential Search (Recursive),AVERAGE,700,351,0.0033,350
+Sequential Search (Recursive),WORST,700,700,0.0042,-1
+Binary Search (Iterative),BEST,700,1,0.0019,350
+Binary Search (Iterative),AVERAGE,700,15,0.0004,123
+Binary Search (Iterative),WORST,700,20,0.0003,-1
+Binary Search (Recursive),BEST,700,1,0.0012,350
+Binary Search (Recursive),AVERAGE,700,15,0.0004,123
+Binary Search (Recursive),WORST,700,20,0.0003,-1
+Selection Sort,RANDOM,710,251695,0.3317,-2
+Selection Sort,ASCENDING,710,251695,0.3086,-2
+Selection Sort,DESCENDING,710,251695,0.3068,-2
+Bubble Sort,RANDOM,710,251695,0.6404,-2
+Bubble Sort,ASCENDING,710,251695,0.2239,-2
+Bubble Sort,DESCENDING,710,251695,0.1765,-2
+Optimized Bubble Sort,RANDOM,710,250992,0.6781,-2
+Optimized Bubble Sort,ASCENDING,710,709,0.0006,-2
+Optimized Bubble Sort,DESCENDING,710,251695,0.1663,-2
+Insertion Sort,RANDOM,710,125420,0.1193,-2
+Insertion Sort,ASCENDING,710,709,0.0016,-2
+Insertion Sort,DESCENDING,710,251695,0.2014,-2
+Merge Sort,RANDOM,710,5839,0.0950,-2
+Merge Sort,ASCENDING,710,3225,0.0451,-2
+Merge Sort,DESCENDING,710,3561,0.0408,-2
+Quick Sort,RANDOM,710,7596,0.0742,-2
+Quick Sort,ASCENDING,710,251695,0.5154,-2
+Quick Sort,DESCENDING,710,251695,0.4108,-2
+Heap Sort,RANDOM,710,11332,0.0977,-2
+Heap Sort,ASCENDING,710,11872,0.0808,-2
+Heap Sort,DESCENDING,710,10701,0.0778,-2
+Sequential Search (Iterative),BEST,710,1,0.0014,0
+Sequential Search (Iterative),AVERAGE,710,356,0.0003,355
+Sequential Search (Iterative),WORST,710,710,0.0007,-1
+Sequential Search (Recursive),BEST,710,1,0.0014,0
+Sequential Search (Recursive),AVERAGE,710,356,0.0033,355
+Sequential Search (Recursive),WORST,710,710,0.0053,-1
+Binary Search (Iterative),BEST,710,1,0.0018,355
+Binary Search (Iterative),AVERAGE,710,19,0.0004,695
+Binary Search (Iterative),WORST,710,20,0.0003,-1
+Binary Search (Recursive),BEST,710,1,0.0013,355
+Binary Search (Recursive),AVERAGE,710,19,0.0005,695
+Binary Search (Recursive),WORST,710,20,0.0004,-1
+Selection Sort,RANDOM,720,258840,0.2633,-2
+Selection Sort,ASCENDING,720,258840,0.2570,-2
+Selection Sort,DESCENDING,720,258840,0.2958,-2
+Bubble Sort,RANDOM,720,258840,0.6658,-2
+Bubble Sort,ASCENDING,720,258840,0.2920,-2
+Bubble Sort,DESCENDING,720,258840,0.2616,-2
+Optimized Bubble Sort,RANDOM,720,258837,0.6105,-2
+Optimized Bubble Sort,ASCENDING,720,719,0.0006,-2
+Optimized Bubble Sort,DESCENDING,720,258840,0.1774,-2
+Insertion Sort,RANDOM,720,135236,0.1122,-2
+Insertion Sort,ASCENDING,720,719,0.0016,-2
+Insertion Sort,DESCENDING,720,258840,0.1550,-2
+Merge Sort,RANDOM,720,5959,0.0811,-2
+Merge Sort,ASCENDING,720,3280,0.0270,-2
+Merge Sort,DESCENDING,720,3616,0.0360,-2
+Quick Sort,RANDOM,720,7218,0.0641,-2
+Quick Sort,ASCENDING,720,258840,0.2934,-2
+Quick Sort,DESCENDING,720,258840,0.2289,-2
+Heap Sort,RANDOM,720,11465,0.0798,-2
+Heap Sort,ASCENDING,720,12064,0.0670,-2
+Heap Sort,DESCENDING,720,10833,0.0627,-2
+Sequential Search (Iterative),BEST,720,1,0.0015,0
+Sequential Search (Iterative),AVERAGE,720,361,0.0005,360
+Sequential Search (Iterative),WORST,720,720,0.0007,-1
+Sequential Search (Recursive),BEST,720,1,0.0016,0
+Sequential Search (Recursive),AVERAGE,720,361,0.0024,360
+Sequential Search (Recursive),WORST,720,720,0.0035,-1
+Binary Search (Iterative),BEST,720,1,0.0011,360
+Binary Search (Iterative),AVERAGE,720,17,0.0004,483
+Binary Search (Iterative),WORST,720,20,0.0002,-1
+Binary Search (Recursive),BEST,720,1,0.0010,360
+Binary Search (Recursive),AVERAGE,720,17,0.0004,483
+Binary Search (Recursive),WORST,720,20,0.0003,-1
+Selection Sort,RANDOM,730,266085,0.2687,-2
+Selection Sort,ASCENDING,730,266085,0.1967,-2
+Selection Sort,DESCENDING,730,266085,0.2478,-2
+Bubble Sort,RANDOM,730,266085,0.5278,-2
+Bubble Sort,ASCENDING,730,266085,0.1588,-2
+Bubble Sort,DESCENDING,730,266085,0.1787,-2
+Optimized Bubble Sort,RANDOM,730,265949,0.7375,-2
+Optimized Bubble Sort,ASCENDING,730,729,0.0009,-2
+Optimized Bubble Sort,DESCENDING,730,266085,0.1848,-2
+Insertion Sort,RANDOM,730,129739,0.0997,-2
+Insertion Sort,ASCENDING,730,729,0.0016,-2
+Insertion Sort,DESCENDING,730,266085,0.1894,-2
+Merge Sort,RANDOM,730,6006,0.1039,-2
+Merge Sort,ASCENDING,730,3335,0.0287,-2
+Merge Sort,DESCENDING,730,3671,0.0283,-2
+Quick Sort,RANDOM,730,7123,0.0658,-2
+Quick Sort,ASCENDING,730,266085,0.3070,-2
+Quick Sort,DESCENDING,730,266085,0.2283,-2
+Heap Sort,RANDOM,730,11692,0.0806,-2
+Heap Sort,ASCENDING,730,12266,0.0666,-2
+Heap Sort,DESCENDING,730,11036,0.0682,-2
+Sequential Search (Iterative),BEST,730,1,0.0011,0
+Sequential Search (Iterative),AVERAGE,730,366,0.0005,365
+Sequential Search (Iterative),WORST,730,730,0.0006,-1
+Sequential Search (Recursive),BEST,730,1,0.0006,0
+Sequential Search (Recursive),AVERAGE,730,366,0.0027,365
+Sequential Search (Recursive),WORST,730,730,0.0036,-1
+Binary Search (Iterative),BEST,730,1,0.0006,365
+Binary Search (Iterative),AVERAGE,730,17,0.0003,181
+Binary Search (Iterative),WORST,730,20,0.0002,-1
+Binary Search (Recursive),BEST,730,1,0.0008,365
+Binary Search (Recursive),AVERAGE,730,17,0.0004,181
+Binary Search (Recursive),WORST,730,20,0.0002,-1
+Selection Sort,RANDOM,740,273430,0.3194,-2
+Selection Sort,ASCENDING,740,273430,0.2256,-2
+Selection Sort,DESCENDING,740,273430,0.2663,-2
+Bubble Sort,RANDOM,740,273430,0.5519,-2
+Bubble Sort,ASCENDING,740,273430,0.1963,-2
+Bubble Sort,DESCENDING,740,273430,0.1854,-2
+Optimized Bubble Sort,RANDOM,740,272835,0.7800,-2
+Optimized Bubble Sort,ASCENDING,740,739,0.0006,-2
+Optimized Bubble Sort,DESCENDING,740,273430,0.1908,-2
+Insertion Sort,RANDOM,740,136130,0.0937,-2
+Insertion Sort,ASCENDING,740,739,0.0017,-2
+Insertion Sort,DESCENDING,740,273430,0.1739,-2
+Merge Sort,RANDOM,740,6134,0.0900,-2
+Merge Sort,ASCENDING,740,3396,0.0282,-2
+Merge Sort,DESCENDING,740,3720,0.0292,-2
+Quick Sort,RANDOM,740,7044,0.0724,-2
+Quick Sort,ASCENDING,740,273430,0.3294,-2
+Quick Sort,DESCENDING,740,273430,0.2493,-2
+Heap Sort,RANDOM,740,11838,0.0935,-2
+Heap Sort,ASCENDING,740,12460,0.0774,-2
+Heap Sort,DESCENDING,740,11216,0.0765,-2
+Sequential Search (Iterative),BEST,740,1,0.0014,0
+Sequential Search (Iterative),AVERAGE,740,371,0.0004,370
+Sequential Search (Iterative),WORST,740,740,0.0006,-1
+Sequential Search (Recursive),BEST,740,1,0.0008,0
+Sequential Search (Recursive),AVERAGE,740,371,0.0031,370
+Sequential Search (Recursive),WORST,740,740,0.0051,-1
+Binary Search (Iterative),BEST,740,1,0.0006,370
+Binary Search (Iterative),AVERAGE,740,15,0.0004,535
+Binary Search (Iterative),WORST,740,20,0.0002,-1
+Binary Search (Recursive),BEST,740,1,0.0008,370
+Binary Search (Recursive),AVERAGE,740,15,0.0004,535
+Binary Search (Recursive),WORST,740,20,0.0003,-1
+Selection Sort,RANDOM,750,280875,0.3795,-2
+Selection Sort,ASCENDING,750,280875,0.2883,-2
+Selection Sort,DESCENDING,750,280875,0.2767,-2
+Bubble Sort,RANDOM,750,280875,0.6264,-2
+Bubble Sort,ASCENDING,750,280875,0.2431,-2
+Bubble Sort,DESCENDING,750,280875,0.1888,-2
+Optimized Bubble Sort,RANDOM,750,280172,0.5717,-2
+Optimized Bubble Sort,ASCENDING,750,749,0.0009,-2
+Optimized Bubble Sort,DESCENDING,750,280875,0.3138,-2
+Insertion Sort,RANDOM,750,140997,0.1724,-2
+Insertion Sort,ASCENDING,750,749,0.0018,-2
+Insertion Sort,DESCENDING,750,280875,0.1859,-2
+Merge Sort,RANDOM,750,6252,0.0830,-2
+Merge Sort,ASCENDING,750,3457,0.0289,-2
+Merge Sort,DESCENDING,750,3769,0.0295,-2
+Quick Sort,RANDOM,750,8069,0.0653,-2
+Quick Sort,ASCENDING,750,280875,0.3220,-2
+Quick Sort,DESCENDING,750,280875,0.4102,-2
+Heap Sort,RANDOM,750,12067,0.1033,-2
+Heap Sort,ASCENDING,750,12657,0.0904,-2
+Heap Sort,DESCENDING,750,11438,0.0842,-2
+Sequential Search (Iterative),BEST,750,1,0.0013,0
+Sequential Search (Iterative),AVERAGE,750,376,0.0004,375
+Sequential Search (Iterative),WORST,750,750,0.0007,-1
+Sequential Search (Recursive),BEST,750,1,0.0021,0
+Sequential Search (Recursive),AVERAGE,750,376,0.0036,375
+Sequential Search (Recursive),WORST,750,750,0.0055,-1
+Binary Search (Iterative),BEST,750,1,0.0017,375
+Binary Search (Iterative),AVERAGE,750,15,0.0004,666
+Binary Search (Iterative),WORST,750,20,0.0003,-1
+Binary Search (Recursive),BEST,750,1,0.0013,375
+Binary Search (Recursive),AVERAGE,750,15,0.0004,666
+Binary Search (Recursive),WORST,750,20,0.0002,-1
+Selection Sort,RANDOM,760,288420,0.3978,-2
+Selection Sort,ASCENDING,760,288420,0.3554,-2
+Selection Sort,DESCENDING,760,288420,0.4639,-2
+Bubble Sort,RANDOM,760,288420,0.6564,-2
+Bubble Sort,ASCENDING,760,288420,0.1863,-2
+Bubble Sort,DESCENDING,760,288420,0.1924,-2
+Optimized Bubble Sort,RANDOM,760,288095,0.8042,-2
+Optimized Bubble Sort,ASCENDING,760,759,0.0009,-2
+Optimized Bubble Sort,DESCENDING,760,288420,0.2191,-2
+Insertion Sort,RANDOM,760,146856,0.0959,-2
+Insertion Sort,ASCENDING,760,759,0.0017,-2
+Insertion Sort,DESCENDING,760,288420,0.2026,-2
+Merge Sort,RANDOM,760,6306,0.1022,-2
+Merge Sort,ASCENDING,760,3524,0.0404,-2
+Merge Sort,DESCENDING,760,3812,0.0396,-2
+Quick Sort,RANDOM,760,8498,0.0740,-2
+Quick Sort,ASCENDING,760,288420,0.5168,-2
+Quick Sort,DESCENDING,760,288420,0.3836,-2
+Heap Sort,RANDOM,760,12246,0.0848,-2
+Heap Sort,ASCENDING,760,12857,0.0705,-2
+Heap Sort,DESCENDING,760,11561,0.0660,-2
+Sequential Search (Iterative),BEST,760,1,0.0014,0
+Sequential Search (Iterative),AVERAGE,760,381,0.0006,380
+Sequential Search (Iterative),WORST,760,760,0.0008,-1
+Sequential Search (Recursive),BEST,760,1,0.0019,0
+Sequential Search (Recursive),AVERAGE,760,381,0.0027,380
+Sequential Search (Recursive),WORST,760,760,0.0039,-1
+Binary Search (Iterative),BEST,760,1,0.0017,380
+Binary Search (Iterative),AVERAGE,760,15,0.0003,152
+Binary Search (Iterative),WORST,760,20,0.0002,-1
+Binary Search (Recursive),BEST,760,1,0.0011,380
+Binary Search (Recursive),AVERAGE,760,15,0.0004,152
+Binary Search (Recursive),WORST,760,20,0.0002,-1
+Selection Sort,RANDOM,770,296065,0.3151,-2
+Selection Sort,ASCENDING,770,296065,0.2775,-2
+Selection Sort,DESCENDING,770,296065,0.2995,-2
+Bubble Sort,RANDOM,770,296065,0.6902,-2
+Bubble Sort,ASCENDING,770,296065,0.1744,-2
+Bubble Sort,DESCENDING,770,296065,0.3483,-2
+Optimized Bubble Sort,RANDOM,770,294354,0.8416,-2
+Optimized Bubble Sort,ASCENDING,770,769,0.0007,-2
+Optimized Bubble Sort,DESCENDING,770,296065,0.2043,-2
+Insertion Sort,RANDOM,770,146184,0.0997,-2
+Insertion Sort,ASCENDING,770,769,0.0017,-2
+Insertion Sort,DESCENDING,770,296065,0.2168,-2
+Merge Sort,RANDOM,770,6411,0.1045,-2
+Merge Sort,ASCENDING,770,3589,0.0419,-2
+Merge Sort,DESCENDING,770,3857,0.0310,-2
+Quick Sort,RANDOM,770,7952,0.0687,-2
+Quick Sort,ASCENDING,770,296065,0.3471,-2
+Quick Sort,DESCENDING,770,296065,0.3589,-2
+Heap Sort,RANDOM,770,12425,0.1175,-2
+Heap Sort,ASCENDING,770,13050,0.0816,-2
+Heap Sort,DESCENDING,770,11757,0.0789,-2
+Sequential Search (Iterative),BEST,770,1,0.0020,0
+Sequential Search (Iterative),AVERAGE,770,386,0.0009,385
+Sequential Search (Iterative),WORST,770,770,0.0005,-1
+Sequential Search (Recursive),BEST,770,1,0.0016,0
+Sequential Search (Recursive),AVERAGE,770,386,0.0035,385
+Sequential Search (Recursive),WORST,770,770,0.0052,-1
+Binary Search (Iterative),BEST,770,1,0.0014,385
+Binary Search (Iterative),AVERAGE,770,15,0.0005,443
+Binary Search (Iterative),WORST,770,20,0.0003,-1
+Binary Search (Recursive),BEST,770,1,0.0013,385
+Binary Search (Recursive),AVERAGE,770,15,0.0004,443
+Binary Search (Recursive),WORST,770,20,0.0002,-1
+Selection Sort,RANDOM,780,303810,0.4203,-2
+Selection Sort,ASCENDING,780,303810,0.2862,-2
+Selection Sort,DESCENDING,780,303810,0.3336,-2
+Bubble Sort,RANDOM,780,303810,0.7364,-2
+Bubble Sort,ASCENDING,780,303810,0.3238,-2
+Bubble Sort,DESCENDING,780,303810,0.2021,-2
+Optimized Bubble Sort,RANDOM,780,303674,0.9317,-2
+Optimized Bubble Sort,ASCENDING,780,779,0.0010,-2
+Optimized Bubble Sort,DESCENDING,780,303810,0.3685,-2
+Insertion Sort,RANDOM,780,157037,0.1886,-2
+Insertion Sort,ASCENDING,780,779,0.0022,-2
+Insertion Sort,DESCENDING,780,303810,0.2995,-2
+Merge Sort,RANDOM,780,6517,0.1120,-2
+Merge Sort,ASCENDING,780,3628,0.0440,-2
+Merge Sort,DESCENDING,780,3928,0.0489,-2
+Quick Sort,RANDOM,780,7762,0.0802,-2
+Quick Sort,ASCENDING,780,303810,0.5960,-2
+Quick Sort,DESCENDING,780,303810,0.4585,-2
+Heap Sort,RANDOM,780,12615,0.0966,-2
+Heap Sort,ASCENDING,780,13250,0.0733,-2
+Heap Sort,DESCENDING,780,11918,0.0753,-2
+Sequential Search (Iterative),BEST,780,1,0.0009,0
+Sequential Search (Iterative),AVERAGE,780,391,0.0003,390
+Sequential Search (Iterative),WORST,780,780,0.0005,-1
+Sequential Search (Recursive),BEST,780,1,0.0009,0
+Sequential Search (Recursive),AVERAGE,780,391,0.0026,390
+Sequential Search (Recursive),WORST,780,780,0.0039,-1
+Binary Search (Iterative),BEST,780,1,0.0011,390
+Binary Search (Iterative),AVERAGE,780,19,0.0003,724
+Binary Search (Iterative),WORST,780,20,0.0002,-1
+Binary Search (Recursive),BEST,780,1,0.0007,390
+Binary Search (Recursive),AVERAGE,780,19,0.0005,724
+Binary Search (Recursive),WORST,780,20,0.0002,-1
+Selection Sort,RANDOM,790,311655,0.3717,-2
+Selection Sort,ASCENDING,790,311655,0.2808,-2
+Selection Sort,DESCENDING,790,311655,0.3677,-2
+Bubble Sort,RANDOM,790,311655,0.6985,-2
+Bubble Sort,ASCENDING,790,311655,0.1835,-2
+Bubble Sort,DESCENDING,790,311655,0.2080,-2
+Optimized Bubble Sort,RANDOM,790,311484,0.9773,-2
+Optimized Bubble Sort,ASCENDING,790,789,0.0012,-2
+Optimized Bubble Sort,DESCENDING,790,311655,0.2168,-2
+Insertion Sort,RANDOM,790,159726,0.1561,-2
+Insertion Sort,ASCENDING,790,789,0.0024,-2
+Insertion Sort,DESCENDING,790,311655,0.2405,-2
+Merge Sort,RANDOM,790,6614,0.0965,-2
+Merge Sort,ASCENDING,790,3673,0.0355,-2
+Merge Sort,DESCENDING,790,3993,0.0322,-2
+Quick Sort,RANDOM,790,8381,0.0700,-2
+Quick Sort,ASCENDING,790,311655,0.4117,-2
+Quick Sort,DESCENDING,790,311655,0.2865,-2
+Heap Sort,RANDOM,790,12837,0.0878,-2
+Heap Sort,ASCENDING,790,13454,0.0739,-2
+Heap Sort,DESCENDING,790,12140,0.0685,-2
+Sequential Search (Iterative),BEST,790,1,0.0013,0
+Sequential Search (Iterative),AVERAGE,790,396,0.0008,395
+Sequential Search (Iterative),WORST,790,790,0.0008,-1
+Sequential Search (Recursive),BEST,790,1,0.0014,0
+Sequential Search (Recursive),AVERAGE,790,396,0.0031,395
+Sequential Search (Recursive),WORST,790,790,0.0043,-1
+Binary Search (Iterative),BEST,790,1,0.0019,395
+Binary Search (Iterative),AVERAGE,790,15,0.0004,572
+Binary Search (Iterative),WORST,790,20,0.0003,-1
+Binary Search (Recursive),BEST,790,1,0.0012,395
+Binary Search (Recursive),AVERAGE,790,15,0.0004,572
+Binary Search (Recursive),WORST,790,20,0.0002,-1
+Selection Sort,RANDOM,800,319600,0.4915,-2
+Selection Sort,ASCENDING,800,319600,0.2904,-2
+Selection Sort,DESCENDING,800,319600,0.3202,-2
+Bubble Sort,RANDOM,800,319600,0.8344,-2
+Bubble Sort,ASCENDING,800,319600,0.3517,-2
+Bubble Sort,DESCENDING,800,319600,0.2155,-2
+Optimized Bubble Sort,RANDOM,800,318565,0.7498,-2
+Optimized Bubble Sort,ASCENDING,800,799,0.0010,-2
+Optimized Bubble Sort,DESCENDING,800,319600,0.3591,-2
+Insertion Sort,RANDOM,800,164732,0.1841,-2
+Insertion Sort,ASCENDING,800,799,0.0022,-2
+Insertion Sort,DESCENDING,800,319600,0.3496,-2
+Merge Sort,RANDOM,800,6696,0.1164,-2
+Merge Sort,ASCENDING,800,3728,0.0456,-2
+Merge Sort,DESCENDING,800,4048,0.0463,-2
+Quick Sort,RANDOM,800,8291,0.0798,-2
+Quick Sort,ASCENDING,800,319600,0.5391,-2
+Quick Sort,DESCENDING,800,319600,0.4725,-2
+Heap Sort,RANDOM,800,13006,0.1117,-2
+Heap Sort,ASCENDING,800,13639,0.0960,-2
+Heap Sort,DESCENDING,800,12293,0.0898,-2
+Sequential Search (Iterative),BEST,800,1,0.0009,0
+Sequential Search (Iterative),AVERAGE,800,401,0.0004,400
+Sequential Search (Iterative),WORST,800,800,0.0006,-1
+Sequential Search (Recursive),BEST,800,1,0.0010,0
+Sequential Search (Recursive),AVERAGE,800,401,0.0034,400
+Sequential Search (Recursive),WORST,800,800,0.0058,-1
+Binary Search (Iterative),BEST,800,1,0.0013,400
+Binary Search (Iterative),AVERAGE,800,15,0.0004,716
+Binary Search (Iterative),WORST,800,20,0.0002,-1
+Binary Search (Recursive),BEST,800,1,0.0009,400
+Binary Search (Recursive),AVERAGE,800,15,0.0005,716
+Binary Search (Recursive),WORST,800,20,0.0003,-1
+Selection Sort,RANDOM,810,327645,0.4521,-2
+Selection Sort,ASCENDING,810,327645,0.2698,-2
+Selection Sort,DESCENDING,810,327645,0.3151,-2
+Bubble Sort,RANDOM,810,327645,0.6020,-2
+Bubble Sort,ASCENDING,810,327645,0.2161,-2
+Bubble Sort,DESCENDING,810,327645,0.2592,-2
+Optimized Bubble Sort,RANDOM,810,325692,0.7390,-2
+Optimized Bubble Sort,ASCENDING,810,809,0.0007,-2
+Optimized Bubble Sort,DESCENDING,810,327645,0.2116,-2
+Insertion Sort,RANDOM,810,165077,0.1064,-2
+Insertion Sort,ASCENDING,810,809,0.0017,-2
+Insertion Sort,DESCENDING,810,327645,0.1928,-2
+Merge Sort,RANDOM,810,6795,0.0944,-2
+Merge Sort,ASCENDING,810,3773,0.0322,-2
+Merge Sort,DESCENDING,810,4113,0.0327,-2
+Quick Sort,RANDOM,810,7557,0.0730,-2
+Quick Sort,ASCENDING,810,327645,0.3883,-2
+Quick Sort,DESCENDING,810,327645,0.2774,-2
+Heap Sort,RANDOM,810,13168,0.0920,-2
+Heap Sort,ASCENDING,810,13832,0.0765,-2
+Heap Sort,DESCENDING,810,12486,0.0706,-2
+Sequential Search (Iterative),BEST,810,1,0.0018,0
+Sequential Search (Iterative),AVERAGE,810,406,0.0005,405
+Sequential Search (Iterative),WORST,810,810,0.0007,-1
+Sequential Search (Recursive),BEST,810,1,0.0016,0
+Sequential Search (Recursive),AVERAGE,810,406,0.0030,405
+Sequential Search (Recursive),WORST,810,810,0.0041,-1
+Binary Search (Iterative),BEST,810,1,0.0019,405
+Binary Search (Iterative),AVERAGE,810,17,0.0003,72
+Binary Search (Iterative),WORST,810,20,0.0002,-1
+Binary Search (Recursive),BEST,810,1,0.0010,405
+Binary Search (Recursive),AVERAGE,810,17,0.0004,72
+Binary Search (Recursive),WORST,810,20,0.0139,-1
+Selection Sort,RANDOM,820,335790,0.3411,-2
+Selection Sort,ASCENDING,820,335790,0.2682,-2
+Selection Sort,DESCENDING,820,335790,0.3174,-2
+Bubble Sort,RANDOM,820,335790,0.6316,-2
+Bubble Sort,ASCENDING,820,335790,0.1970,-2
+Bubble Sort,DESCENDING,820,335790,0.2237,-2
+Optimized Bubble Sort,RANDOM,820,335699,0.9400,-2
+Optimized Bubble Sort,ASCENDING,820,819,0.0006,-2
+Optimized Bubble Sort,DESCENDING,820,335790,0.2167,-2
+Insertion Sort,RANDOM,820,169736,0.1092,-2
+Insertion Sort,ASCENDING,820,819,0.0018,-2
+Insertion Sort,DESCENDING,820,335790,0.2579,-2
+Merge Sort,RANDOM,820,6922,0.0941,-2
+Merge Sort,ASCENDING,820,3828,0.0367,-2
+Merge Sort,DESCENDING,820,4168,0.0327,-2
+Quick Sort,RANDOM,820,8630,0.0760,-2
+Quick Sort,ASCENDING,820,335790,0.3983,-2
+Quick Sort,DESCENDING,820,335790,0.3456,-2
+Heap Sort,RANDOM,820,13354,0.0960,-2
+Heap Sort,ASCENDING,820,14033,0.0795,-2
+Heap Sort,DESCENDING,820,12658,0.0743,-2
+Sequential Search (Iterative),BEST,820,1,0.0009,0
+Sequential Search (Iterative),AVERAGE,820,411,0.0003,410
+Sequential Search (Iterative),WORST,820,820,0.0005,-1
+Sequential Search (Recursive),BEST,820,1,0.0012,0
+Sequential Search (Recursive),AVERAGE,820,411,0.0027,410
+Sequential Search (Recursive),WORST,820,820,0.0040,-1
+Binary Search (Iterative),BEST,820,1,0.0011,410
+Binary Search (Iterative),AVERAGE,820,19,0.0003,716
+Binary Search (Iterative),WORST,820,20,0.0003,-1
+Binary Search (Recursive),BEST,820,1,0.0008,410
+Binary Search (Recursive),AVERAGE,820,19,0.0004,716
+Binary Search (Recursive),WORST,820,20,0.0002,-1
+Selection Sort,RANDOM,830,344035,0.4798,-2
+Selection Sort,ASCENDING,830,344035,0.4142,-2
+Selection Sort,DESCENDING,830,344035,0.3950,-2
+Bubble Sort,RANDOM,830,344035,0.7023,-2
+Bubble Sort,ASCENDING,830,344035,0.2011,-2
+Bubble Sort,DESCENDING,830,344035,0.2282,-2
+Optimized Bubble Sort,RANDOM,830,343255,0.9262,-2
+Optimized Bubble Sort,ASCENDING,830,829,0.0006,-2
+Optimized Bubble Sort,DESCENDING,830,344035,0.2209,-2
+Insertion Sort,RANDOM,830,170988,0.1094,-2
+Insertion Sort,ASCENDING,830,829,0.0016,-2
+Insertion Sort,DESCENDING,830,344035,0.2023,-2
+Merge Sort,RANDOM,830,7016,0.0947,-2
+Merge Sort,ASCENDING,830,3889,0.0485,-2
+Merge Sort,DESCENDING,830,4217,0.0420,-2
+Quick Sort,RANDOM,830,8807,0.0779,-2
+Quick Sort,ASCENDING,830,344035,0.3949,-2
+Quick Sort,DESCENDING,830,344035,0.3638,-2
+Heap Sort,RANDOM,830,13600,0.0939,-2
+Heap Sort,ASCENDING,830,14231,0.0779,-2
+Heap Sort,DESCENDING,830,12915,0.0843,-2
+Sequential Search (Iterative),BEST,830,1,0.0008,0
+Sequential Search (Iterative),AVERAGE,830,416,0.0004,415
+Sequential Search (Iterative),WORST,830,830,0.0006,-1
+Sequential Search (Recursive),BEST,830,1,0.0010,0
+Sequential Search (Recursive),AVERAGE,830,416,0.0025,415
+Sequential Search (Recursive),WORST,830,830,0.0040,-1
+Binary Search (Iterative),BEST,830,1,0.0014,415
+Binary Search (Iterative),AVERAGE,830,19,0.0004,364
+Binary Search (Iterative),WORST,830,20,0.0002,-1
+Binary Search (Recursive),BEST,830,1,0.0007,415
+Binary Search (Recursive),AVERAGE,830,19,0.0003,364
+Binary Search (Recursive),WORST,830,20,0.0002,-1
+Selection Sort,RANDOM,840,352380,0.3851,-2
+Selection Sort,ASCENDING,840,352380,0.2850,-2
+Selection Sort,DESCENDING,840,352380,0.4706,-2
+Bubble Sort,RANDOM,840,352380,0.8721,-2
+Bubble Sort,ASCENDING,840,352380,0.3953,-2
+Bubble Sort,DESCENDING,840,352380,0.4261,-2
+Optimized Bubble Sort,RANDOM,840,352170,0.9528,-2
+Optimized Bubble Sort,ASCENDING,840,839,0.0009,-2
+Optimized Bubble Sort,DESCENDING,840,352380,0.4497,-2
+Insertion Sort,RANDOM,840,184543,0.1386,-2
+Insertion Sort,ASCENDING,840,839,0.0020,-2
+Insertion Sort,DESCENDING,840,352380,0.2080,-2
+Merge Sort,RANDOM,840,7125,0.0983,-2
+Merge Sort,ASCENDING,840,3940,0.0336,-2
+Merge Sort,DESCENDING,840,4276,0.0328,-2
+Quick Sort,RANDOM,840,9643,0.0772,-2
+Quick Sort,ASCENDING,840,352380,0.4760,-2
+Quick Sort,DESCENDING,840,352380,0.3500,-2
+Heap Sort,RANDOM,840,13789,0.0972,-2
+Heap Sort,ASCENDING,840,14422,0.0800,-2
+Heap Sort,DESCENDING,840,13017,0.0744,-2
+Sequential Search (Iterative),BEST,840,1,0.0012,0
+Sequential Search (Iterative),AVERAGE,840,421,0.0007,420
+Sequential Search (Iterative),WORST,840,840,0.0008,-1
+Sequential Search (Recursive),BEST,840,1,0.0019,0
+Sequential Search (Recursive),AVERAGE,840,421,0.0028,420
+Sequential Search (Recursive),WORST,840,840,0.0044,-1
+Binary Search (Iterative),BEST,840,1,0.0019,420
+Binary Search (Iterative),AVERAGE,840,19,0.0004,550
+Binary Search (Iterative),WORST,840,20,0.0003,-1
+Binary Search (Recursive),BEST,840,1,0.0011,420
+Binary Search (Recursive),AVERAGE,840,19,0.0004,550
+Binary Search (Recursive),WORST,840,20,0.0003,-1
+Selection Sort,RANDOM,850,360825,0.4096,-2
+Selection Sort,ASCENDING,850,360825,0.3425,-2
+Selection Sort,DESCENDING,850,360825,0.3518,-2
+Bubble Sort,RANDOM,850,360825,0.6742,-2
+Bubble Sort,ASCENDING,850,360825,0.2105,-2
+Bubble Sort,DESCENDING,850,360825,0.2383,-2
+Optimized Bubble Sort,RANDOM,850,360789,0.9496,-2
+Optimized Bubble Sort,ASCENDING,850,849,0.0007,-2
+Optimized Bubble Sort,DESCENDING,850,360825,0.2440,-2
+Insertion Sort,RANDOM,850,183626,0.1164,-2
+Insertion Sort,ASCENDING,850,849,0.0019,-2
+Insertion Sort,DESCENDING,850,360825,0.2119,-2
+Merge Sort,RANDOM,850,7211,0.0996,-2
+Merge Sort,ASCENDING,850,3993,0.0328,-2
+Merge Sort,DESCENDING,850,4333,0.0338,-2
+Quick Sort,RANDOM,850,8893,0.0753,-2
+Quick Sort,ASCENDING,850,360825,0.4115,-2
+Quick Sort,DESCENDING,850,360825,0.3645,-2
+Heap Sort,RANDOM,850,13961,0.1080,-2
+Heap Sort,ASCENDING,850,14624,0.0811,-2
+Heap Sort,DESCENDING,850,13255,0.0741,-2
+Sequential Search (Iterative),BEST,850,1,0.0013,0
+Sequential Search (Iterative),AVERAGE,850,426,0.0004,425
+Sequential Search (Iterative),WORST,850,850,0.0008,-1
+Sequential Search (Recursive),BEST,850,1,0.0012,0
+Sequential Search (Recursive),AVERAGE,850,426,0.0033,425
+Sequential Search (Recursive),WORST,850,850,0.0043,-1
+Binary Search (Iterative),BEST,850,1,0.0016,425
+Binary Search (Iterative),AVERAGE,850,17,0.0003,395
+Binary Search (Iterative),WORST,850,20,0.0003,-1
+Binary Search (Recursive),BEST,850,1,0.0011,425
+Binary Search (Recursive),AVERAGE,850,17,0.0004,395
+Binary Search (Recursive),WORST,850,20,0.0002,-1
+Selection Sort,RANDOM,860,369370,0.3956,-2
+Selection Sort,ASCENDING,860,369370,0.2988,-2
+Selection Sort,DESCENDING,860,369370,0.3506,-2
+Bubble Sort,RANDOM,860,369370,0.7875,-2
+Bubble Sort,ASCENDING,860,369370,0.3728,-2
+Bubble Sort,DESCENDING,860,369370,0.4091,-2
+Optimized Bubble Sort,RANDOM,860,369117,0.7965,-2
+Optimized Bubble Sort,ASCENDING,860,859,0.0005,-2
+Optimized Bubble Sort,DESCENDING,860,369370,0.2373,-2
+Insertion Sort,RANDOM,860,181317,0.1439,-2
+Insertion Sort,ASCENDING,860,859,0.0018,-2
+Insertion Sort,DESCENDING,860,369370,0.2558,-2
+Merge Sort,RANDOM,860,7300,0.0993,-2
+Merge Sort,ASCENDING,860,4052,0.0328,-2
+Merge Sort,DESCENDING,860,4384,0.0347,-2
+Quick Sort,RANDOM,860,8454,0.0762,-2
+Quick Sort,ASCENDING,860,369370,0.4410,-2
+Quick Sort,DESCENDING,860,369370,0.3679,-2
+Heap Sort,RANDOM,860,14202,0.0969,-2
+Heap Sort,ASCENDING,860,14824,0.0816,-2
+Heap Sort,DESCENDING,860,13399,0.0779,-2
+Sequential Search (Iterative),BEST,860,1,0.0012,0
+Sequential Search (Iterative),AVERAGE,860,431,0.0005,430
+Sequential Search (Iterative),WORST,860,860,0.0008,-1
+Sequential Search (Recursive),BEST,860,1,0.0013,0
+Sequential Search (Recursive),AVERAGE,860,431,0.0032,430
+Sequential Search (Recursive),WORST,860,860,0.0046,-1
+Binary Search (Iterative),BEST,860,1,0.0019,430
+Binary Search (Iterative),AVERAGE,860,13,0.0003,478
+Binary Search (Iterative),WORST,860,20,0.0002,-1
+Binary Search (Recursive),BEST,860,1,0.0011,430
+Binary Search (Recursive),AVERAGE,860,13,0.0004,478
+Binary Search (Recursive),WORST,860,20,0.0002,-1
+Selection Sort,RANDOM,870,378015,0.3806,-2
+Selection Sort,ASCENDING,870,378015,0.2938,-2
+Selection Sort,DESCENDING,870,378015,0.3475,-2
+Bubble Sort,RANDOM,870,378015,0.8136,-2
+Bubble Sort,ASCENDING,870,378015,0.2200,-2
+Bubble Sort,DESCENDING,870,378015,0.2568,-2
+Optimized Bubble Sort,RANDOM,870,375999,1.1937,-2
+Optimized Bubble Sort,ASCENDING,870,869,0.0013,-2
+Optimized Bubble Sort,DESCENDING,870,378015,0.3882,-2
+Insertion Sort,RANDOM,870,192262,0.1862,-2
+Insertion Sort,ASCENDING,870,869,0.0018,-2
+Insertion Sort,DESCENDING,870,378015,0.2301,-2
+Merge Sort,RANDOM,870,7424,0.1114,-2
+Merge Sort,ASCENDING,870,4111,0.0458,-2
+Merge Sort,DESCENDING,870,4435,0.0470,-2
+Quick Sort,RANDOM,870,9437,0.0902,-2
+Quick Sort,ASCENDING,870,378015,0.5658,-2
+Quick Sort,DESCENDING,870,378015,0.5418,-2
+Heap Sort,RANDOM,870,14365,0.1160,-2
+Heap Sort,ASCENDING,870,15027,0.1022,-2
+Heap Sort,DESCENDING,870,13600,0.0860,-2
+Sequential Search (Iterative),BEST,870,1,0.0017,0
+Sequential Search (Iterative),AVERAGE,870,436,0.0004,435
+Sequential Search (Iterative),WORST,870,870,0.0007,-1
+Sequential Search (Recursive),BEST,870,1,0.0018,0
+Sequential Search (Recursive),AVERAGE,870,436,0.0037,435
+Sequential Search (Recursive),WORST,870,870,0.0063,-1
+Binary Search (Iterative),BEST,870,1,0.0019,435
+Binary Search (Iterative),AVERAGE,870,13,0.0003,593
+Binary Search (Iterative),WORST,870,20,0.0003,-1
+Binary Search (Recursive),BEST,870,1,0.0071,435
+Binary Search (Recursive),AVERAGE,870,13,0.0004,593
+Binary Search (Recursive),WORST,870,20,0.0002,-1
+Selection Sort,RANDOM,880,386760,0.5312,-2
+Selection Sort,ASCENDING,880,386760,0.3954,-2
+Selection Sort,DESCENDING,880,386760,0.3801,-2
+Bubble Sort,RANDOM,880,386760,0.7491,-2
+Bubble Sort,ASCENDING,880,386760,0.2547,-2
+Bubble Sort,DESCENDING,880,386760,0.2648,-2
+Optimized Bubble Sort,RANDOM,880,383757,0.8407,-2
+Optimized Bubble Sort,ASCENDING,880,879,0.0006,-2
+Optimized Bubble Sort,DESCENDING,880,386760,0.3118,-2
+Insertion Sort,RANDOM,880,185927,0.1857,-2
+Insertion Sort,ASCENDING,880,879,0.0023,-2
+Insertion Sort,DESCENDING,880,386760,0.2988,-2
+Merge Sort,RANDOM,880,7513,0.1025,-2
+Merge Sort,ASCENDING,880,4176,0.0499,-2
+Merge Sort,DESCENDING,880,4480,0.0440,-2
+Quick Sort,RANDOM,880,8979,0.0806,-2
+Quick Sort,ASCENDING,880,386760,0.4221,-2
+Quick Sort,DESCENDING,880,386760,0.3437,-2
+Heap Sort,RANDOM,880,14504,0.0988,-2
+Heap Sort,ASCENDING,880,15220,0.0822,-2
+Heap Sort,DESCENDING,880,13762,0.0766,-2
+Sequential Search (Iterative),BEST,880,1,0.0010,0
+Sequential Search (Iterative),AVERAGE,880,441,0.0004,440
+Sequential Search (Iterative),WORST,880,880,0.0005,-1
+Sequential Search (Recursive),BEST,880,1,0.0016,0
+Sequential Search (Recursive),AVERAGE,880,441,0.0033,440
+Sequential Search (Recursive),WORST,880,880,0.0051,-1
+Binary Search (Iterative),BEST,880,1,0.0013,440
+Binary Search (Iterative),AVERAGE,880,19,0.0003,331
+Binary Search (Iterative),WORST,880,20,0.0002,-1
+Binary Search (Recursive),BEST,880,1,0.0007,440
+Binary Search (Recursive),AVERAGE,880,19,0.0004,331
+Binary Search (Recursive),WORST,880,20,0.0003,-1
+Selection Sort,RANDOM,890,395605,0.5420,-2
+Selection Sort,ASCENDING,890,395605,0.4033,-2
+Selection Sort,DESCENDING,890,395605,0.5798,-2
+Bubble Sort,RANDOM,890,395605,1.0151,-2
+Bubble Sort,ASCENDING,890,395605,0.4204,-2
+Bubble Sort,DESCENDING,890,395605,0.4668,-2
+Optimized Bubble Sort,RANDOM,890,395010,0.9323,-2
+Optimized Bubble Sort,ASCENDING,890,889,0.0015,-2
+Optimized Bubble Sort,DESCENDING,890,395605,0.4971,-2
+Insertion Sort,RANDOM,890,199557,0.2198,-2
+Insertion Sort,ASCENDING,890,889,0.0026,-2
+Insertion Sort,DESCENDING,890,395605,0.4218,-2
+Merge Sort,RANDOM,890,7625,0.1280,-2
+Merge Sort,ASCENDING,890,4241,0.0527,-2
+Merge Sort,DESCENDING,890,4525,0.0524,-2
+Quick Sort,RANDOM,890,10047,0.1097,-2
+Quick Sort,ASCENDING,890,395605,0.8111,-2
+Quick Sort,DESCENDING,890,395605,0.6060,-2
+Heap Sort,RANDOM,890,14731,0.1258,-2
+Heap Sort,ASCENDING,890,15406,0.1090,-2
+Heap Sort,DESCENDING,890,13992,0.1020,-2
+Sequential Search (Iterative),BEST,890,1,0.0009,0
+Sequential Search (Iterative),AVERAGE,890,446,0.0004,445
+Sequential Search (Iterative),WORST,890,890,0.0006,-1
+Sequential Search (Recursive),BEST,890,1,0.0014,0
+Sequential Search (Recursive),AVERAGE,890,446,0.0041,445
+Sequential Search (Recursive),WORST,890,890,0.0069,-1
+Binary Search (Iterative),BEST,890,1,0.0013,445
+Binary Search (Iterative),AVERAGE,890,17,0.0004,862
+Binary Search (Iterative),WORST,890,20,0.0002,-1
+Binary Search (Recursive),BEST,890,1,0.0008,445
+Binary Search (Recursive),AVERAGE,890,17,0.0004,862
+Binary Search (Recursive),WORST,890,20,0.0003,-1
+Selection Sort,RANDOM,900,404550,0.5859,-2
+Selection Sort,ASCENDING,900,404550,0.4747,-2
+Selection Sort,DESCENDING,900,404550,0.5933,-2
+Bubble Sort,RANDOM,900,404550,1.0049,-2
+Bubble Sort,ASCENDING,900,404550,0.4455,-2
+Bubble Sort,DESCENDING,900,404550,0.4216,-2
+Optimized Bubble Sort,RANDOM,900,403989,0.8928,-2
+Optimized Bubble Sort,ASCENDING,900,899,0.0013,-2
+Optimized Bubble Sort,DESCENDING,900,404550,0.4354,-2
+Insertion Sort,RANDOM,900,197264,0.1903,-2
+Insertion Sort,ASCENDING,900,899,0.0023,-2
+Insertion Sort,DESCENDING,900,404550,0.3488,-2
+Merge Sort,RANDOM,900,7680,0.1161,-2
+Merge Sort,ASCENDING,900,4304,0.0691,-2
+Merge Sort,DESCENDING,900,4572,0.0354,-2
+Quick Sort,RANDOM,900,9212,0.0795,-2
+Quick Sort,ASCENDING,900,404550,0.5665,-2
+Quick Sort,DESCENDING,900,404550,0.4212,-2
+Heap Sort,RANDOM,900,14915,0.1125,-2
+Heap Sort,ASCENDING,900,15609,0.0977,-2
+Heap Sort,DESCENDING,900,14182,0.0805,-2
+Sequential Search (Iterative),BEST,900,1,0.0012,0
+Sequential Search (Iterative),AVERAGE,900,451,0.0007,450
+Sequential Search (Iterative),WORST,900,900,0.0008,-1
+Sequential Search (Recursive),BEST,900,1,0.0013,0
+Sequential Search (Recursive),AVERAGE,900,451,0.0032,450
+Sequential Search (Recursive),WORST,900,900,0.0049,-1
+Binary Search (Iterative),BEST,900,1,0.0017,450
+Binary Search (Iterative),AVERAGE,900,17,0.0003,853
+Binary Search (Iterative),WORST,900,20,0.0002,-1
+Binary Search (Recursive),BEST,900,1,0.0010,450
+Binary Search (Recursive),AVERAGE,900,17,0.0004,853
+Binary Search (Recursive),WORST,900,20,0.0002,-1
+Selection Sort,RANDOM,910,413595,0.6013,-2
+Selection Sort,ASCENDING,910,413595,0.3724,-2
+Selection Sort,DESCENDING,910,413595,0.3943,-2
+Bubble Sort,RANDOM,910,413595,0.8526,-2
+Bubble Sort,ASCENDING,910,413595,0.2389,-2
+Bubble Sort,DESCENDING,910,413595,0.3211,-2
+Optimized Bubble Sort,RANDOM,910,413160,1.0582,-2
+Optimized Bubble Sort,ASCENDING,910,909,0.0006,-2
+Optimized Bubble Sort,DESCENDING,910,413595,0.2651,-2
+Insertion Sort,RANDOM,910,199901,0.1281,-2
+Insertion Sort,ASCENDING,910,909,0.0020,-2
+Insertion Sort,DESCENDING,910,413595,0.2416,-2
+Merge Sort,RANDOM,910,7822,0.1131,-2
+Merge Sort,ASCENDING,910,4355,0.0360,-2
+Merge Sort,DESCENDING,910,4631,0.0431,-2
+Quick Sort,RANDOM,910,9343,0.0964,-2
+Quick Sort,ASCENDING,910,413595,0.8113,-2
+Quick Sort,DESCENDING,910,413595,0.6189,-2
+Heap Sort,RANDOM,910,15118,0.1304,-2
+Heap Sort,ASCENDING,910,15812,0.1100,-2
+Heap Sort,DESCENDING,910,14378,0.1027,-2
+Sequential Search (Iterative),BEST,910,1,0.0016,0
+Sequential Search (Iterative),AVERAGE,910,456,0.0004,455
+Sequential Search (Iterative),WORST,910,910,0.0007,-1
+Sequential Search (Recursive),BEST,910,1,0.0017,0
+Sequential Search (Recursive),AVERAGE,910,456,0.0042,455
+Sequential Search (Recursive),WORST,910,910,0.0069,-1
+Binary Search (Iterative),BEST,910,1,0.0023,455
+Binary Search (Iterative),AVERAGE,910,19,0.0004,852
+Binary Search (Iterative),WORST,910,20,0.0002,-1
+Binary Search (Recursive),BEST,910,1,0.0012,455
+Binary Search (Recursive),AVERAGE,910,19,0.0005,852
+Binary Search (Recursive),WORST,910,20,0.0002,-1
+Selection Sort,RANDOM,920,422740,0.5257,-2
+Selection Sort,ASCENDING,920,422740,0.3175,-2
+Selection Sort,DESCENDING,920,422740,0.4109,-2
+Bubble Sort,RANDOM,920,422740,0.8221,-2
+Bubble Sort,ASCENDING,920,422740,0.2539,-2
+Bubble Sort,DESCENDING,920,422740,0.2864,-2
+Optimized Bubble Sort,RANDOM,920,422685,1.1393,-2
+Optimized Bubble Sort,ASCENDING,920,919,0.0007,-2
+Optimized Bubble Sort,DESCENDING,920,422740,0.2705,-2
+Insertion Sort,RANDOM,920,224178,0.1511,-2
+Insertion Sort,ASCENDING,920,919,0.0020,-2
+Insertion Sort,DESCENDING,920,422740,0.2470,-2
+Merge Sort,RANDOM,920,7926,0.1107,-2
+Merge Sort,ASCENDING,920,4412,0.0454,-2
+Merge Sort,DESCENDING,920,4684,0.0378,-2
+Quick Sort,RANDOM,920,9786,0.0833,-2
+Quick Sort,ASCENDING,920,422740,0.4804,-2
+Quick Sort,DESCENDING,920,422740,0.3663,-2
+Heap Sort,RANDOM,920,15325,0.1062,-2
+Heap Sort,ASCENDING,920,16001,0.0882,-2
+Heap Sort,DESCENDING,920,14517,0.0844,-2
+Sequential Search (Iterative),BEST,920,1,0.0012,0
+Sequential Search (Iterative),AVERAGE,920,461,0.0005,460
+Sequential Search (Iterative),WORST,920,920,0.0007,-1
+Sequential Search (Recursive),BEST,920,1,0.0021,0
+Sequential Search (Recursive),AVERAGE,920,461,0.0035,460
+Sequential Search (Recursive),WORST,920,920,0.0052,-1
+Binary Search (Iterative),BEST,920,1,0.0016,460
+Binary Search (Iterative),AVERAGE,920,19,0.0003,343
+Binary Search (Iterative),WORST,920,20,0.0003,-1
+Binary Search (Recursive),BEST,920,1,0.0013,460
+Binary Search (Recursive),AVERAGE,920,19,0.0004,343
+Binary Search (Recursive),WORST,920,20,0.0002,-1
+Selection Sort,RANDOM,930,431985,0.5919,-2
+Selection Sort,ASCENDING,930,431985,0.5408,-2
+Selection Sort,DESCENDING,930,431985,0.4093,-2
+Bubble Sort,RANDOM,930,431985,0.8456,-2
+Bubble Sort,ASCENDING,930,431985,0.4916,-2
+Bubble Sort,DESCENDING,930,431985,0.4985,-2
+Optimized Bubble Sort,RANDOM,930,430500,1.1124,-2
+Optimized Bubble Sort,ASCENDING,930,929,0.0011,-2
+Optimized Bubble Sort,DESCENDING,930,431985,0.4850,-2
+Insertion Sort,RANDOM,930,206953,0.2511,-2
+Insertion Sort,ASCENDING,930,929,0.0026,-2
+Insertion Sort,DESCENDING,930,431985,0.3929,-2
+Merge Sort,RANDOM,930,7998,0.1632,-2
+Merge Sort,ASCENDING,930,4473,0.0542,-2
+Merge Sort,DESCENDING,930,4733,0.0528,-2
+Quick Sort,RANDOM,930,9647,0.0998,-2
+Quick Sort,ASCENDING,930,431985,0.7495,-2
+Quick Sort,DESCENDING,930,431985,0.6719,-2
+Heap Sort,RANDOM,930,15542,0.1264,-2
+Heap Sort,ASCENDING,930,16199,0.1026,-2
+Heap Sort,DESCENDING,930,14746,0.1426,-2
+Sequential Search (Iterative),BEST,930,1,0.0009,0
+Sequential Search (Iterative),AVERAGE,930,466,0.0005,465
+Sequential Search (Iterative),WORST,930,930,0.0006,-1
+Sequential Search (Recursive),BEST,930,1,0.0012,0
+Sequential Search (Recursive),AVERAGE,930,466,0.0036,465
+Sequential Search (Recursive),WORST,930,930,0.0065,-1
+Binary Search (Iterative),BEST,930,1,0.0014,465
+Binary Search (Iterative),AVERAGE,930,15,0.0004,274
+Binary Search (Iterative),WORST,930,20,0.0002,-1
+Binary Search (Recursive),BEST,930,1,0.0008,465
+Binary Search (Recursive),AVERAGE,930,15,0.0004,274
+Binary Search (Recursive),WORST,930,20,0.0002,-1
+Selection Sort,RANDOM,940,441330,0.5465,-2
+Selection Sort,ASCENDING,940,441330,0.3850,-2
+Selection Sort,DESCENDING,940,441330,0.4684,-2
+Bubble Sort,RANDOM,940,441330,0.8691,-2
+Bubble Sort,ASCENDING,940,441330,0.4401,-2
+Bubble Sort,DESCENDING,940,441330,0.4098,-2
+Optimized Bubble Sort,RANDOM,940,440510,1.3722,-2
+Optimized Bubble Sort,ASCENDING,940,939,0.0008,-2
+Optimized Bubble Sort,DESCENDING,940,441330,0.4944,-2
+Insertion Sort,RANDOM,940,221324,0.2737,-2
+Insertion Sort,ASCENDING,940,939,0.0025,-2
+Insertion Sort,DESCENDING,940,441330,0.4929,-2
+Merge Sort,RANDOM,940,8116,0.1260,-2
+Merge Sort,ASCENDING,940,4532,0.0497,-2
+Merge Sort,DESCENDING,940,4784,0.0495,-2
+Quick Sort,RANDOM,940,10015,0.0923,-2
+Quick Sort,ASCENDING,940,441330,0.6845,-2
+Quick Sort,DESCENDING,940,441330,0.5562,-2
+Heap Sort,RANDOM,940,15708,0.1096,-2
+Heap Sort,ASCENDING,940,16399,0.0953,-2
+Heap Sort,DESCENDING,940,14905,0.1023,-2
+Sequential Search (Iterative),BEST,940,1,0.0011,0
+Sequential Search (Iterative),AVERAGE,940,471,0.0005,470
+Sequential Search (Iterative),WORST,940,940,0.0007,-1
+Sequential Search (Recursive),BEST,940,1,0.0013,0
+Sequential Search (Recursive),AVERAGE,940,471,0.0040,470
+Sequential Search (Recursive),WORST,940,940,0.0067,-1
+Binary Search (Iterative),BEST,940,1,0.0015,470
+Binary Search (Iterative),AVERAGE,940,19,0.0005,187
+Binary Search (Iterative),WORST,940,20,0.0003,-1
+Binary Search (Recursive),BEST,940,1,0.0008,470
+Binary Search (Recursive),AVERAGE,940,19,0.0005,187
+Binary Search (Recursive),WORST,940,20,0.0003,-1
+Selection Sort,RANDOM,950,450775,0.6268,-2
+Selection Sort,ASCENDING,950,450775,0.5144,-2
+Selection Sort,DESCENDING,950,450775,0.7070,-2
+Bubble Sort,RANDOM,950,450775,1.2051,-2
+Bubble Sort,ASCENDING,950,450775,0.5330,-2
+Bubble Sort,DESCENDING,950,450775,0.5258,-2
+Optimized Bubble Sort,RANDOM,950,448147,1.2289,-2
+Optimized Bubble Sort,ASCENDING,950,949,0.0013,-2
+Optimized Bubble Sort,DESCENDING,950,450775,0.5548,-2
+Insertion Sort,RANDOM,950,229622,0.2990,-2
+Insertion Sort,ASCENDING,950,949,0.0024,-2
+Insertion Sort,DESCENDING,950,450775,0.5879,-2
+Merge Sort,RANDOM,950,8181,0.1327,-2
+Merge Sort,ASCENDING,950,4597,0.0516,-2
+Merge Sort,DESCENDING,950,4829,0.0516,-2
+Quick Sort,RANDOM,950,9659,0.0990,-2
+Quick Sort,ASCENDING,950,450775,0.7855,-2
+Quick Sort,DESCENDING,950,450775,0.7154,-2
+Heap Sort,RANDOM,950,15855,0.1301,-2
+Heap Sort,ASCENDING,950,16599,0.1087,-2
+Heap Sort,DESCENDING,950,15097,0.1028,-2
+Sequential Search (Iterative),BEST,950,1,0.0009,0
+Sequential Search (Iterative),AVERAGE,950,476,0.0005,475
+Sequential Search (Iterative),WORST,950,950,0.0007,-1
+Sequential Search (Recursive),BEST,950,1,0.0010,0
+Sequential Search (Recursive),AVERAGE,950,476,0.0039,475
+Sequential Search (Recursive),WORST,950,950,0.0072,-1
+Binary Search (Iterative),BEST,950,1,0.0011,475
+Binary Search (Iterative),AVERAGE,950,19,0.0004,308
+Binary Search (Iterative),WORST,950,20,0.0003,-1
+Binary Search (Recursive),BEST,950,1,0.0007,475
+Binary Search (Recursive),AVERAGE,950,19,0.0007,308
+Binary Search (Recursive),WORST,950,20,0.0003,-1
+Selection Sort,RANDOM,960,460320,0.6598,-2
+Selection Sort,ASCENDING,960,460320,0.5314,-2
+Selection Sort,DESCENDING,960,460320,0.6613,-2
+Bubble Sort,RANDOM,960,460320,1.1580,-2
+Bubble Sort,ASCENDING,960,460320,0.5234,-2
+Bubble Sort,DESCENDING,960,460320,0.4975,-2
+Optimized Bubble Sort,RANDOM,960,459792,1.2627,-2
+Optimized Bubble Sort,ASCENDING,960,959,0.0013,-2
+Optimized Bubble Sort,DESCENDING,960,460320,0.5120,-2
+Insertion Sort,RANDOM,960,230605,0.2362,-2
+Insertion Sort,ASCENDING,960,959,0.0020,-2
+Insertion Sort,DESCENDING,960,460320,0.2841,-2
+Merge Sort,RANDOM,960,8331,0.1329,-2
+Merge Sort,ASCENDING,960,4672,0.0518,-2
+Merge Sort,DESCENDING,960,4864,0.0489,-2
+Quick Sort,RANDOM,960,10008,0.0957,-2
+Quick Sort,ASCENDING,960,460320,0.6329,-2
+Quick Sort,DESCENDING,960,460320,0.5354,-2
+Heap Sort,RANDOM,960,16099,0.1257,-2
+Heap Sort,ASCENDING,960,16796,0.0987,-2
+Heap Sort,DESCENDING,960,15204,0.0951,-2
+Sequential Search (Iterative),BEST,960,1,0.0015,0
+Sequential Search (Iterative),AVERAGE,960,481,0.0003,480
+Sequential Search (Iterative),WORST,960,960,0.0006,-1
+Sequential Search (Recursive),BEST,960,1,0.0022,0
+Sequential Search (Recursive),AVERAGE,960,481,0.0044,480
+Sequential Search (Recursive),WORST,960,960,0.0060,-1
+Binary Search (Iterative),BEST,960,1,0.0026,480
+Binary Search (Iterative),AVERAGE,960,15,0.0003,934
+Binary Search (Iterative),WORST,960,20,0.0003,-1
+Binary Search (Recursive),BEST,960,1,0.0011,480
+Binary Search (Recursive),AVERAGE,960,15,0.0003,934
+Binary Search (Recursive),WORST,960,20,0.0002,-1
+Selection Sort,RANDOM,970,469965,0.6200,-2
+Selection Sort,ASCENDING,970,469965,0.4041,-2
+Selection Sort,DESCENDING,970,469965,0.5081,-2
+Bubble Sort,RANDOM,970,469965,1.1093,-2
+Bubble Sort,ASCENDING,970,469965,0.3339,-2
+Bubble Sort,DESCENDING,970,469965,0.5551,-2
+Optimized Bubble Sort,RANDOM,970,469929,1.1648,-2
+Optimized Bubble Sort,ASCENDING,970,969,0.0009,-2
+Optimized Bubble Sort,DESCENDING,970,469965,0.3737,-2
+Insertion Sort,RANDOM,970,247486,0.1657,-2
+Insertion Sort,ASCENDING,970,969,0.0027,-2
+Insertion Sort,DESCENDING,970,469965,0.2732,-2
+Merge Sort,RANDOM,970,8412,0.1133,-2
+Merge Sort,ASCENDING,970,4727,0.0563,-2
+Merge Sort,DESCENDING,970,4919,0.0516,-2
+Quick Sort,RANDOM,970,11001,0.1013,-2
+Quick Sort,ASCENDING,970,469965,0.8041,-2
+Quick Sort,DESCENDING,970,469965,0.7016,-2
+Heap Sort,RANDOM,970,16245,0.1299,-2
+Heap Sort,ASCENDING,970,16993,0.1108,-2
+Heap Sort,DESCENDING,970,15473,0.1057,-2
+Sequential Search (Iterative),BEST,970,1,0.0018,0
+Sequential Search (Iterative),AVERAGE,970,486,0.0004,485
+Sequential Search (Iterative),WORST,970,970,0.0007,-1
+Sequential Search (Recursive),BEST,970,1,0.0022,0
+Sequential Search (Recursive),AVERAGE,970,486,0.0045,485
+Sequential Search (Recursive),WORST,970,970,0.0080,-1
+Binary Search (Iterative),BEST,970,1,0.0026,485
+Binary Search (Iterative),AVERAGE,970,13,0.0004,281
+Binary Search (Iterative),WORST,970,20,0.0003,-1
+Binary Search (Recursive),BEST,970,1,0.0017,485
+Binary Search (Recursive),AVERAGE,970,13,0.0004,281
+Binary Search (Recursive),WORST,970,20,0.0003,-1
+Selection Sort,RANDOM,980,479710,0.5390,-2
+Selection Sort,ASCENDING,980,479710,0.4821,-2
+Selection Sort,DESCENDING,980,479710,0.6052,-2
+Bubble Sort,RANDOM,980,479710,1.1307,-2
+Bubble Sort,ASCENDING,980,479710,0.5346,-2
+Bubble Sort,DESCENDING,980,479710,0.4609,-2
+Optimized Bubble Sort,RANDOM,980,479245,1.0542,-2
+Optimized Bubble Sort,ASCENDING,980,979,0.0014,-2
+Optimized Bubble Sort,DESCENDING,980,479710,0.3357,-2
+Insertion Sort,RANDOM,980,243179,0.1579,-2
+Insertion Sort,ASCENDING,980,979,0.0020,-2
+Insertion Sort,DESCENDING,980,479710,0.4984,-2
+Merge Sort,RANDOM,980,8517,0.1334,-2
+Merge Sort,ASCENDING,980,4792,0.0574,-2
+Merge Sort,DESCENDING,980,4964,0.0587,-2
+Quick Sort,RANDOM,980,10231,0.1122,-2
+Quick Sort,ASCENDING,980,479710,0.8654,-2
+Quick Sort,DESCENDING,980,479710,0.5422,-2
+Heap Sort,RANDOM,980,16466,0.1349,-2
+Heap Sort,ASCENDING,980,17192,0.1074,-2
+Heap Sort,DESCENDING,980,15634,0.1046,-2
+Sequential Search (Iterative),BEST,980,1,0.0013,0
+Sequential Search (Iterative),AVERAGE,980,491,0.0005,490
+Sequential Search (Iterative),WORST,980,980,0.0008,-1
+Sequential Search (Recursive),BEST,980,1,0.0019,0
+Sequential Search (Recursive),AVERAGE,980,491,0.0046,490
+Sequential Search (Recursive),WORST,980,980,0.0078,-1
+Binary Search (Iterative),BEST,980,1,0.0015,490
+Binary Search (Iterative),AVERAGE,980,17,0.0004,167
+Binary Search (Iterative),WORST,980,20,0.0002,-1
+Binary Search (Recursive),BEST,980,1,0.0012,490
+Binary Search (Recursive),AVERAGE,980,17,0.0005,167
+Binary Search (Recursive),WORST,980,20,0.0002,-1
+Selection Sort,RANDOM,990,489555,0.7299,-2
+Selection Sort,ASCENDING,990,489555,0.6948,-2
+Selection Sort,DESCENDING,990,489555,0.7271,-2
+Bubble Sort,RANDOM,990,489555,1.1103,-2
+Bubble Sort,ASCENDING,990,489555,0.3452,-2
+Bubble Sort,DESCENDING,990,489555,0.4861,-2
+Optimized Bubble Sort,RANDOM,990,489059,1.1912,-2
+Optimized Bubble Sort,ASCENDING,990,989,0.0013,-2
+Optimized Bubble Sort,DESCENDING,990,489555,0.3562,-2
+Insertion Sort,RANDOM,990,250602,0.1558,-2
+Insertion Sort,ASCENDING,990,989,0.0021,-2
+Insertion Sort,DESCENDING,990,489555,0.4923,-2
+Merge Sort,RANDOM,990,8580,0.1362,-2
+Merge Sort,ASCENDING,990,4863,0.0543,-2
+Merge Sort,DESCENDING,990,5003,0.0506,-2
+Quick Sort,RANDOM,990,11462,0.0982,-2
+Quick Sort,ASCENDING,990,489555,0.7641,-2
+Quick Sort,DESCENDING,990,489555,0.6315,-2
+Heap Sort,RANDOM,990,16673,0.1350,-2
+Heap Sort,ASCENDING,990,17387,0.1113,-2
+Heap Sort,DESCENDING,990,15865,0.1082,-2
+Sequential Search (Iterative),BEST,990,1,0.0013,0
+Sequential Search (Iterative),AVERAGE,990,496,0.0005,495
+Sequential Search (Iterative),WORST,990,990,0.0008,-1
+Sequential Search (Recursive),BEST,990,1,0.0014,0
+Sequential Search (Recursive),AVERAGE,990,496,0.0046,495
+Sequential Search (Recursive),WORST,990,990,0.0076,-1
+Binary Search (Iterative),BEST,990,1,0.0016,495
+Binary Search (Iterative),AVERAGE,990,19,0.0004,78
+Binary Search (Iterative),WORST,990,20,0.0003,-1
+Binary Search (Recursive),BEST,990,1,0.0010,495
+Binary Search (Recursive),AVERAGE,990,19,0.0005,78
+Binary Search (Recursive),WORST,990,20,0.0003,-1
+Selection Sort,RANDOM,1000,499500,0.6276,-2
+Selection Sort,ASCENDING,1000,499500,0.5245,-2
+Selection Sort,DESCENDING,1000,499500,0.6889,-2
+Bubble Sort,RANDOM,1000,499500,1.2667,-2
+Bubble Sort,ASCENDING,1000,499500,0.5160,-2
+Bubble Sort,DESCENDING,1000,499500,0.5094,-2
+Optimized Bubble Sort,RANDOM,1000,498554,1.3033,-2
+Optimized Bubble Sort,ASCENDING,1000,999,0.0006,-2
+Optimized Bubble Sort,DESCENDING,1000,499500,0.4168,-2
+Insertion Sort,RANDOM,1000,248473,0.2336,-2
+Insertion Sort,ASCENDING,1000,999,0.0028,-2
+Insertion Sort,DESCENDING,1000,499500,0.3426,-2
+Merge Sort,RANDOM,1000,8681,0.1190,-2
+Merge Sort,ASCENDING,1000,4932,0.0566,-2
+Merge Sort,DESCENDING,1000,5044,0.0413,-2
+Quick Sort,RANDOM,1000,11004,0.0910,-2
+Quick Sort,ASCENDING,1000,499500,0.8438,-2
+Quick Sort,DESCENDING,1000,499500,0.6298,-2
+Heap Sort,RANDOM,1000,16899,0.1287,-2
+Heap Sort,ASCENDING,1000,17583,0.1087,-2
+Heap Sort,DESCENDING,1000,15965,0.0899,-2
+Sequential Search (Iterative),BEST,1000,1,0.0013,0
+Sequential Search (Iterative),AVERAGE,1000,501,0.0005,500
+Sequential Search (Iterative),WORST,1000,1000,0.0008,-1
+Sequential Search (Recursive),BEST,1000,1,0.0021,0
+Sequential Search (Recursive),AVERAGE,1000,501,0.0034,500
+Sequential Search (Recursive),WORST,1000,1000,0.0056,-1
+Binary Search (Iterative),BEST,1000,1,0.0020,500
+Binary Search (Iterative),AVERAGE,1000,19,0.0004,926
+Binary Search (Iterative),WORST,1000,20,0.0002,-1
+Binary Search (Recursive),BEST,1000,1,0.0010,500
+Binary Search (Recursive),AVERAGE,1000,19,0.0004,926
+Binary Search (Recursive),WORST,1000,20,0.0002,-1

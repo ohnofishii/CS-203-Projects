@@ -37,6 +37,8 @@ import javafx.scene.chart.XYChart;
 // basic required java functions
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.util.ArrayList;
@@ -48,6 +50,16 @@ public class MainController {
     private final String USER_FILES_DIR = "data/user_files";
     private final String CSV_FILES_DIR = "data/CSV_files";
     private final String SORTED_FILES_DIR = "data/sorted_files";
+
+
+    //create a array for checkboxes, initialized in the initializer
+    private CheckBox[] tab2CheckBoxes;
+    private CheckBox[] tabSearchCheckBoxes;
+    private CheckBox[] tab3CheckBoxes;
+
+
+    //variable used for tab4-files tab for delete button 
+    private Path selectedFileDir = null;
 
     @FXML
     private ToggleGroup SortOrSearch;
@@ -171,6 +183,9 @@ public class MainController {
 
     @FXML
     private ListView<String> Tab4ListViewUserOutput;
+    
+    @FXML
+    private TextArea tab4TextArea;
 
     @FXML
     private ListView<String> Tab5ListViewCSVFiles;
@@ -245,6 +260,32 @@ public class MainController {
     @FXML
     private void tab3CsvClick() { copyFileName(Tab3ListViewCSVFiles, Tab3TextFieldFileNameCSV); }
 
+    // updating text area on tab 4 when a user clicks a file
+    @FXML
+    private void Tab4ListViewUserFilesClick() {copyFileContents(Tab4ListViewUserFiles, tab4TextArea,  USER_FILES_DIR); }
+    @FXML
+    private void Tab4ListViewCSVFilesClick() { copyFileContents(Tab4ListViewCSVFiles, tab4TextArea,  CSV_FILES_DIR); }
+    @FXML
+    private void Tab4ListViewUserOutputClick() { copyFileContents(Tab4ListViewUserOutput, tab4TextArea,  SORTED_FILES_DIR); }
+
+    //Desc: in file tab, deletes a selected file
+    @FXML
+    private void Tab4DeleteFileAction() 
+    {   
+        //delete file -- 
+        //set status label, method returns true/false
+        if ( FileManager.deleteFile(selectedFileDir) )
+            statusLabel.setText("File deleted: " + selectedFileDir);
+        else
+            statusLabel.setText("File not detected / nothing deleted");
+
+        //refresh lists
+        refreshFileLists();
+    }
+    
+
+
+    
     @FXML
     public void initialize() {
         // Set up Tab 1 Spinners (min, max, initialValue, step)
@@ -253,11 +294,11 @@ public class MainController {
         Tab1SpinnerNumOfNum.setValueFactory(
                 new SpinnerValueFactory.IntegerSpinnerValueFactory(2, 100_000_000, 1_000, 100));
 
-        /* 
+         
         // Set up Tab search Spinners
         TabSearchSpinnerTarget.setValueFactory(
                 new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 100_000_000, 1, 1));
-        */
+        
 
         // Set up Tab 3 Spinners
         Tab3SpinnerMin.setValueFactory(
@@ -271,8 +312,8 @@ public class MainController {
 
         // Listen for user clicking on buttons
         Tab1ButtonAction.setOnAction(event -> createFileButton());
-        Tab2ButtonAction.setOnAction(event -> createTestFile());
-        TabSearchButtonAction.setOnAction(event -> createFileButtonSearch());
+        Tab2ButtonAction.setOnAction(event -> testUserFile());
+        TabSearchButtonAction.setOnAction(event -> testFileButtonSearch());
         Tab3ButtonAction.setOnAction(event -> autoTestCreateFileButton());
         TabGraphsToggle.setOnAction(event -> TabGraphsToggleAction());
         ComboBoxAlgo.setOnAction(event -> plotGraph());
@@ -301,13 +342,161 @@ public class MainController {
         // Prevent lag when toggling between Time and Basic Operations
         TabGraphLineChart.setAnimated(false);
 
+        //create lists for checkboxes
+        tab2CheckBoxes = new CheckBox[]
+                {
+                    Tab2CheckBoxInsertion,
+                    Tab2CheckBoxSelection,
+                    Tab2CheckBoxBubble,
+                    Tab2CheckBoxOptimizedBubble,
+                    Tab2CheckBoxMerge,
+                    Tab2CheckBoxQuick,
+                    Tab2CheckBoxHeap,
+                };
+        tabSearchCheckBoxes = new CheckBox[]
+                { 
+                    TabSearchCheckBoxSequential,
+                    TabSearchCheckBoxSequentialRec,
+                    TabSearchCheckBoxBinary,
+                    TabSearchCheckBoxBinaryRec
+                };
+        tab3CheckBoxes = new CheckBox[]
+                {
+                    Tab3CheckBoxInsertion,
+                    Tab3CheckBoxSelection,
+                    Tab3CheckBoxBubble,
+                    Tab3CheckBoxOptimizedBubble,
+                    Tab3CheckBoxMerge,
+                    Tab3CheckBoxQuick,
+                    Tab3CheckBoxHeap,
+                };
+
         refreshFileLists(); // update the list view to show current files when booting up the GUI
         statusLabel.setText("Status: Ready"); // indicate that GUI is ready to be used
+    }
+
+    //tab search
+    //Run a search test on a sorted file
+    @FXML
+    void testFileButtonSearch() {
+        //get file name from user input
+        String fileName = TabSearchTextFieldFileName.getText().trim();
+        if (fileName.isEmpty()) {
+            statusLabel.setText("Status: Select or enter a file name.");
+            return;
+        }
+
+        //get selected searching algorithms
+        List<String> selectedSearch = new ArrayList<>();
+            for( CheckBox checkBox: tabSearchCheckBoxes )
+            {
+                if ( checkBox.isSelected() )
+                    selectedSearch.add(checkBox.getText());
+            }
+
+        if (selectedSearch.isEmpty()) {
+            statusLabel.setText("Status: Check at least one algorithm.");
+            return;
+        }
+
+        try {
+            int[] data = FileManager.loadArray(SORTED_FILES_DIR + "/" + fileName);
+            StringBuilder output = new StringBuilder();
+            output.append("Results for ").append(fileName).append(" (n = ").append(data.length).append(")\n");
+            output.append("------------------------------------------------------------\n");
+
+            for (String algo : selectedSearch) {
+                DataResults res = runner.runSearch(algo, data, TabSearchSpinnerTarget.getValue(), null);
+                output.append(String.format("%-22s | Comparisons: %-10d | Time: %.4f ms\n",
+                        res.getAlgorithmName(), res.getComparisons(), res.getmilliSec()));
+            }
+
+            TabSearchTextAreaFileViewer.setText(output.toString());
+            progressBar.setProgress(1.0);
+            statusLabel.setText("Status: Tests complete.");
+        } catch (IOException e) {
+            statusLabel.setText("Status: Could not load file - " + e.getMessage());
+            e.printStackTrace();
+        }
+
+        //TODO: add output to csvFile
+    }
+
+    // Tab 2: using a test file
+    @FXML
+    private void testUserFile() {
+        //TODO: aa
+        String[] sortName = {
+            "Selection Sort",
+            "Bubble Sort",
+            "Optimized Bubble Sort",
+            "Insertion Sort",
+            "Merge Sort",
+            "Quick Sort",
+            "Heap Sort"
+        };
+
+        String[] searchName = {
+            "Sequential Search (Iterative)",
+            "Sequential Search (Recursive)",
+            "Binary Search (Iterative)",
+            "Binary Search (Recursive)"
+        };
+        String fileName = Tab2TextFieldFileName.getText().trim();
+        if (fileName.isEmpty()) {
+            statusLabel.setText("Status: Select or enter a file name.");
+            return;
+        }
+
+        List<String> selectedSorts = new ArrayList<>();
+            for( CheckBox checkBox: tab2CheckBoxes )
+            {
+                if ( checkBox.isSelected() )
+                    selectedSorts.add(checkBox.getText());
+            }
+
+        if (selectedSorts.isEmpty()) {
+            statusLabel.setText("Status: Check at least one algorithm.");
+            return;
+        }
+
+        try {
+            int[] data = FileManager.loadArray(USER_FILES_DIR + "/" + fileName);
+            StringBuilder output = new StringBuilder();
+            output.append("Results for ").append(fileName).append(" (n = ").append(data.length).append(")\n");
+            output.append("------------------------------------------------------------\n");
+
+            for (String algo : selectedSorts) {
+                DataResults res = runner.runSort(algo, data, "USER_FILE", null);
+                output.append(String.format("%-22s | Comparisons: %-10d | Time: %.4f ms\n",
+                        res.getAlgorithmName(), res.getComparisons(), res.getmilliSec()));
+            }
+
+            Tab2TextAreaFileViewer.setText(output.toString());
+            progressBar.setProgress(1.0);
+            statusLabel.setText("Status: Tests complete.");
+        } catch (IOException e) {
+            statusLabel.setText("Status: Could not load file - " + e.getMessage());
+            e.printStackTrace();
+        }
+
+        
+        //TODO: add output to CSV FILE
     }
 
     // Tab 3: auto test
     @FXML
     private void autoTestCreateFileButton() {
+        //TODO: aa
+        String[] sortNames = {
+            "Selection Sort",
+            "Bubble Sort",
+            "Optimized Bubble Sort",
+            "Insertion Sort",
+            "Merge Sort",
+            "Quick Sort",
+            "Heap Sort"
+        };
         try {
             
             //get name of file from user
@@ -325,11 +514,11 @@ public class MainController {
             {
                 int numOfTests = Tab3SpinnerNumOfTests.getValue();
                 if (numOfTests == 1)
-                    {
+                {
                         sizes = new int[]{Tab3SpinnerMax.getValue()};
-                    }
+                }
                 else
-                    {
+                {
                         sizes = new int[numOfTests];
                         int min = Tab3SpinnerMin.getValue();
                         int max = Tab3SpinnerMax.getValue();
@@ -341,7 +530,10 @@ public class MainController {
                 }
             }
 
-            List<DataResults> results = runner.runAutoSuite(sizes, "data/inputs/", CSV_FILES_DIR + "/" + name + ".csv");
+            
+
+
+            List<DataResults> results = runner.runAutoSuite(sizes, "data/inputs/", CSV_FILES_DIR + "/" + name, sortNames, null );
 
             StringBuilder output = new StringBuilder();
             output.append("Automated Suite Complete! Saved to ").append(CSV_FILES_DIR + "/" + name).append("\n");
@@ -442,107 +634,7 @@ public class MainController {
         }
     }
 
-    @FXML
-    void createFileButtonSearch() {
-        //get file name from user input
-        String fileName = TabSearchTextFieldFileName.getText().trim();
-        if (fileName.isEmpty()) {
-            statusLabel.setText("Status: Select or enter a file name.");
-            return;
-        }
-
-        //get selected searching algorithms
-        List<String> selectedSorts = new ArrayList<>();
-        if (TabSearchCheckBoxSequential.isSelected())
-            selectedSorts.add("Sequential Search (Iterative)");
-        if (TabSearchCheckBoxSequentialRec.isSelected())
-            selectedSorts.add("Sequential Search (Recursive)");
-        if (TabSearchCheckBoxBinary.isSelected())
-            selectedSorts.add("Binary Search (Iterative)");
-        if (TabSearchCheckBoxBinaryRec.isSelected())
-            selectedSorts.add("Binary Search (Recursive)");
-
-        if (selectedSorts.isEmpty()) {
-            statusLabel.setText("Status: Check at least one algorithm.");
-            return;
-        }
-
-        try {
-            int[] data = FileManager.loadArray(SORTED_FILES_DIR + "/" + fileName);
-            StringBuilder output = new StringBuilder();
-            output.append("Results for ").append(fileName).append(" (n = ").append(data.length).append(")\n");
-            output.append("------------------------------------------------------------\n");
-
-            for (String algo : selectedSorts) {
-                DataResults res = runner.runSearch(algo, data, TabSearchSpinnerTarget.getValue(), null);
-                output.append(String.format("%-22s | Comparisons: %-10d | Time: %.4f ms\n",
-                        res.getAlgorithmName(), res.getComparisons(), res.getmilliSec()));
-            }
-
-            TabSearchTextAreaFileViewer.setText(output.toString());
-            progressBar.setProgress(1.0);
-            statusLabel.setText("Status: Tests complete.");
-        } catch (IOException e) {
-            statusLabel.setText("Status: Could not load file - " + e.getMessage());
-            e.printStackTrace();
-        }
-
-        //TODO: add output to csvFile
-    }
-
-    // Tab 2: using a test file
-    @FXML
-    private void createTestFile() {
-        String fileName = Tab2TextFieldFileName.getText().trim();
-        if (fileName.isEmpty()) {
-            statusLabel.setText("Status: Select or enter a file name.");
-            return;
-        }
-
-        List<String> selectedSorts = new ArrayList<>();
-        if (Tab2CheckBoxInsertion.isSelected())
-            selectedSorts.add("Insertion Sort");
-        if (Tab2CheckBoxSelection.isSelected())
-            selectedSorts.add("Selection Sort");
-        if (Tab2CheckBoxBubble.isSelected())
-            selectedSorts.add("Bubble Sort");
-        if (Tab2CheckBoxOptimizedBubble.isSelected())
-            selectedSorts.add("Optimized Bubble Sort");
-        if (Tab2CheckBoxMerge.isSelected())
-            selectedSorts.add("Merge Sort");
-        if (Tab2CheckBoxQuick.isSelected())
-            selectedSorts.add("Quick Sort");
-        if (Tab2CheckBoxHeap.isSelected())
-            selectedSorts.add("Heap Sort");
-
-        if (selectedSorts.isEmpty()) {
-            statusLabel.setText("Status: Check at least one algorithm.");
-            return;
-        }
-
-        try {
-            int[] data = FileManager.loadArray(USER_FILES_DIR + "/" + fileName);
-            StringBuilder output = new StringBuilder();
-            output.append("Results for ").append(fileName).append(" (n = ").append(data.length).append(")\n");
-            output.append("------------------------------------------------------------\n");
-
-            for (String algo : selectedSorts) {
-                DataResults res = runner.runSort(algo, data, "USER_FILE", null);
-                output.append(String.format("%-22s | Comparisons: %-10d | Time: %.4f ms\n",
-                        res.getAlgorithmName(), res.getComparisons(), res.getmilliSec()));
-            }
-
-            Tab2TextAreaFileViewer.setText(output.toString());
-            progressBar.setProgress(1.0);
-            statusLabel.setText("Status: Tests complete.");
-        } catch (IOException e) {
-            statusLabel.setText("Status: Could not load file - " + e.getMessage());
-            e.printStackTrace();
-        }
-
-        
-        //TODO: add output to CSV FILE
-    }
+    
 
     // updating the toggle button to show what graph it is displaying
     @FXML
@@ -670,10 +762,37 @@ public class MainController {
     // Output: File name is copied over to a text field
     private void copyFileName(ListView<String> listView, TextField txtbox) {
         // getting whatever user clicked from list view
-        String selected = listView.getSelectionModel().getSelectedItem(); 
+        String selected = listView.getSelectionModel().getSelectedItem();
+        statusLabel.setText("Selected: " + selected );
         if (selected != null) {
             // set the text to what user chose
             txtbox.setText(selected);
+        }
+    }
+    
+    // Desc: a helper function that will copy contents of a file that a user clicks to a textArea
+    // Input: The list view we are listening for clicks, the text area that requires autofill
+    // Output: File contents is copied over to a text area
+    private void copyFileContents(ListView<String> listView, TextArea txtbox, String parentFolder) {
+        // getting whatever user clicked from list view
+        String selected = listView.getSelectionModel().getSelectedItem();
+        statusLabel.setText("Selected: " + selected );
+        if (selected != null) {
+            //get the location of contents
+            Path filePath = Path.of(parentFolder, selected);
+
+            // update selected file for delete file button;
+            selectedFileDir = filePath;
+
+            String contents = "";
+            try {
+                contents = Files.readString(filePath);
+            } catch (IOException e) {
+                System.err.println("Failed to load file: " + e.getMessage());
+            }
+            
+            // set the text to what user chose
+            txtbox.setText( contents );
         }
     }
 

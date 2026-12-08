@@ -57,7 +57,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Project2.GUI.MainController">
+<VBox xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Project2.GUI.MainController">
    <children>
       <TabPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1000.0" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
         <tabs>
@@ -339,7 +339,7 @@
                                  <children>
                                     <SplitPane dividerPositions="0.5" orientation="VERTICAL">
                                        <items>
-                                          <TitledPane text="Sorted Files">
+                                          <TitledPane text="User Output/Sorted Files">
                                              <content>
                                                 <ListView fx:id="TabSearchListViewUserFiles" maxHeight="1.7976931348623157E308" onMouseClicked="#searchTabUserFileClick" prefHeight="601.0" prefWidth="343.0" />
                                              </content>
@@ -368,6 +368,12 @@
                                        <children>
                                           <VBox maxHeight="1.7976931348623157E308" prefWidth="200.0">
                                              <children>
+						<Label maxWidth="1.7976931348623157E308" text="Target Value" />
+                                                <Spinner fx:id="TabSearchSpinnerTarget" editable="true" maxWidth="1.7976931348623157E308">
+                                                   <VBox.margin>
+                                                      <Insets bottom="5.0" />
+                                                   </VBox.margin>
+                                                </Spinner>
                                                 <Label maxWidth="1.7976931348623157E308" text="Name of File">
                                                    <VBox.margin>
                                                       <Insets />
@@ -632,11 +638,41 @@
                            <items>
                               <VBox prefWidth="250.0">
                                  <children>
-                                    <ToggleButton fx:id="TabGraphsToggle" mnemonicParsing="false" onAction="#TabGraphsToggleAction" prefHeight="25.0" prefWidth="193.0" text="Showing: Basic Operation" />
-                                    <CheckBox fx:id="chkBoxAsc" mnemonicParsing="false" onAction="#plotGraph" onMouseClicked="#plotGraph" prefHeight="17.0" prefWidth="193.0" text="Show Ascending Order" />
-                                    <CheckBox fx:id="chkBoxRand" mnemonicParsing="false" onAction="#plotGraph" onMouseClicked="#plotGraph" prefHeight="17.0" prefWidth="193.0" text="Show Random Order" />
-                                    <CheckBox fx:id="chkBoxDesc" mnemonicParsing="false" onAction="#plotGraph" onMouseClicked="#plotGraph" prefHeight="17.0" prefWidth="193.0" text="Show Descending Order" />
-                                    <ComboBox fx:id="ComboBoxAlgo" prefHeight="25.0" prefWidth="194.0" promptText="Set Algorithm" />
+                                    <ToggleButton fx:id="TabGraphsToggle" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#TabGraphsToggleAction" text="Showing: Basic Operation">
+                                       <VBox.margin>
+                                          <Insets top="5.0" />
+                                       </VBox.margin>
+                                       <padding>
+                                          <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                       </padding></ToggleButton>
+                                    <CheckBox fx:id="chkBoxAsc" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#plotGraph" onMouseClicked="#plotGraph" text="Show Ascending Order">
+                                       <VBox.margin>
+                                          <Insets top="5.0" />
+                                       </VBox.margin>
+                                       <padding>
+                                          <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
+                                       </padding></CheckBox>
+                                    <CheckBox fx:id="chkBoxRand" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#plotGraph" onMouseClicked="#plotGraph" text="Show Random Order">
+                                       <VBox.margin>
+                                          <Insets top="5.0" />
+                                       </VBox.margin>
+                                       <padding>
+                                          <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
+                                       </padding></CheckBox>
+                                    <CheckBox fx:id="chkBoxDesc" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#plotGraph" onMouseClicked="#plotGraph" text="Show Descending Order">
+                                       <VBox.margin>
+                                          <Insets top="5.0" />
+                                       </VBox.margin>
+                                       <padding>
+                                          <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
+                                       </padding></CheckBox>
+                                    <ComboBox fx:id="ComboBoxAlgo" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" promptText="Set Algorithm">
+                                       <VBox.margin>
+                                          <Insets bottom="10.0" top="5.0" />
+                                       </VBox.margin>
+                                       <padding>
+                                          <Insets bottom="2.0" left="2.0" right="2.0" top="2.0" />
+                                       </padding></ComboBox>
                                     <TitledPane onMouseClicked="#plotGraph" text="CSV Files">
                                        <content>
                                           <ListView fx:id="Tab5ListViewCSVFiles" maxHeight="1.7976931348623157E308" onMouseClicked="#plotGraph" prefHeight="601.0" prefWidth="343.0" />
@@ -646,7 +682,7 @@
                               </VBox>
                               <AnchorPane prefHeight="200.0" prefWidth="200.0">
                                  <children>
-                                    <LineChart fx:id="TabGraphLineChart" alternativeColumnFillVisible="true" title="--" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                    <LineChart fx:id="TabGraphLineChart" alternativeColumnFillVisible="true" layoutX="8.0" title="--" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="8.0" AnchorPane.rightAnchor="-8.0" AnchorPane.topAnchor="0.0">
                                       <xAxis>
                                         <NumberAxis label="Input Size (n)" side="BOTTOM" />
                                       </xAxis>

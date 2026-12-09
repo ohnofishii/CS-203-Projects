@@ -21,22 +21,6 @@ public class DataRunner {
 
     // Creating an array constant for the names of sort and search algorithms. Will be used to utilize switch case statements 
     // (especially during the auto testing portion)
-    public static final String[] SORT_NAMES = {
-        "Selection Sort",
-        "Bubble Sort",
-        "Optimized Bubble Sort",
-        "Insertion Sort",
-        "Merge Sort",
-        "Quick Sort",
-        "Heap Sort"
-    };
-
-    public static final String[] SEARCH_NAMES = {
-        "Sequential Search (Iterative)",
-        "Sequential Search (Recursive)",
-        "Binary Search (Iterative)",
-        "Binary Search (Recursive)"
-    };
 
     // MANUAL TESTING STUFF
 
@@ -56,6 +40,7 @@ public class DataRunner {
             case "Merge Sort":            sorter.mergeSort(copy); break;
             case "Quick Sort":            sorter.quickSort(copy); break;
             case "Heap Sort":             sorter.heapSort(copy); break;
+            case null: break;
             default: throw new IllegalArgumentException("Unknown sort: " + algoName);
         }
         long endTime = System.nanoTime(); // switch-case done; end timer
@@ -86,6 +71,7 @@ public class DataRunner {
             case "Sequential Search (Recursive)": foundIndex = searcher.sequentialSearchRecursive(copy, target); break;
             case "Binary Search (Iterative)": foundIndex = searcher.binarySearchIterative(copy, target); break;
             case "Binary Search (Recursive)": foundIndex = searcher.binarySearchRecursive(copy, target); break;
+            case null:
             default: throw new IllegalArgumentException("Unknown search: " + algoName);
         }
         long endTime = System.nanoTime(); // switch-case statement done; end timer
@@ -96,9 +82,9 @@ public class DataRunner {
     // AUTO TESTING STUFF
 
     // Desc: A function to call to automate running all the test cases
-    // Input: The requested array of input sizes to generate data by, the folder to dump the data, the CSV file location to be dumped
+    // Input: The requested array of input sizes to generate data by, the folder to dump the data, the CSV file location to be dumped, a string array of names of sortings or searches
     // Output:
-    public List<DataResults> runAutoSuite(int[] sizes, String inputFolder, String csvPath) throws IOException {
+    public List<DataResults> runAutoSuite(int[] sizes, String inputFolder, String csvPath, List<String> sortNames, List<String> searchNames) throws IOException {
         List<DataResults> results = new ArrayList<>(); // an array list to store data results
 
         for (int size : sizes) { // the for-each to apply to all input sized for analysis
@@ -115,31 +101,53 @@ public class DataRunner {
             }
 
             // Test all sorting algorithms on all 3 cases
-            for (String sortName : SORT_NAMES) {
-                results.add(runSort(sortName, randomArr, "RANDOM", null));
-                results.add(runSort(sortName, ascArr, "ASCENDING", null));
-                results.add(runSort(sortName, descArr, "DESCENDING", null));
+            sort: { 
+                if( sortNames == null) break sort;
+                for (String sortName : sortNames) {
+                    results.add(runSort(sortName, randomArr, "RANDOM", null));
+                    results.add(runSort(sortName, ascArr, "ASCENDING", null));
+                    results.add(runSort(sortName, descArr, "DESCENDING", null));
+                }
             }
 
-            // Test Sequential Search (Best = first element, Avg = middle, Worst = -1)
-            int seqAvgCaseTarget = ascArr[size / 2]; // middle element
-            int seqBestCaseTarget = ascArr[0]; // first element
-            int searchWorstCaseTarget = -1; // does not exist
-            for (String seqName : new String[]{"Sequential Search (Iterative)", "Sequential Search (Recursive)"}) {
-                results.add(runSearch(seqName, ascArr, seqBestCaseTarget, "BEST"));
-                results.add(runSearch(seqName, ascArr, seqAvgCaseTarget, "AVERAGE"));
-                results.add(runSearch(seqName, ascArr, searchWorstCaseTarget, "WORST"));
-            }
+            // run searches tests
+            search: {
+                //test edgecase
+                if ( searchNames == null) break search;
+                
+                //create variables for array of cases for sequential search
+                // Test Sequential Search (Best = first element, Avg = middle, Worst = -1)
+                int seqAvgCaseTarget = ascArr[size / 2]; // middle element
+                int seqBestCaseTarget = ascArr[0]; // first element
+                int searchWorstCaseTarget = -1; // does not exist
 
-            // Test Binary Searches 
-            Random rand = new Random();
-            int randomIndex = rand.nextInt(size);
-            int binaryAvgCaseTarget = ascArr[randomIndex]; // randomly selected element
-            int binaryBestCaseTarget = ascArr[size / 2]; // middle element
-            for (String binName : new String[]{"Binary Search (Iterative)", "Binary Search (Recursive)"}) {
-                results.add(runSearch(binName, ascArr, binaryBestCaseTarget, "BEST"));
-                results.add(runSearch(binName, ascArr, binaryAvgCaseTarget, "AVERAGE"));
-                results.add(runSearch(binName, ascArr, searchWorstCaseTarget, "WORST"));
+                //create variables for array of cases for binary search
+                Random rand = new Random();
+                int randomIndex = rand.nextInt(size);
+                int binaryAvgCaseTarget = ascArr[randomIndex]; // randomly selected element
+                int binaryBestCaseTarget = ascArr[size / 2]; // middle element
+
+
+                for (String name : searchNames) {
+                    if(name == null) 
+                    { 
+                        continue;
+                    } 
+                    else if( name.equals("Sequential Search (Iterative)") || name.equals("Sequential Search (Recursive)") )
+                    {   
+                        //run tests for sequential search
+                        results.add(runSearch(name, ascArr, seqBestCaseTarget, "BEST"));
+                        results.add(runSearch(name, ascArr, seqAvgCaseTarget, "AVERAGE"));
+                        results.add(runSearch(name, ascArr, searchWorstCaseTarget, "WORST"));
+                    }
+                    else
+                    {
+                        //run tests for binary search
+                        results.add(runSearch(name, ascArr, binaryBestCaseTarget, "BEST"));
+                        results.add(runSearch(name, ascArr, binaryAvgCaseTarget, "AVERAGE"));
+                        results.add(runSearch(name, ascArr, searchWorstCaseTarget, "WORST"));
+                    }
+                }
             }
         }
 

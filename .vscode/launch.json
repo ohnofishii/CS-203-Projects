@@ -10,6 +10,13 @@
         "name": "Main",
         "request": "launch",
         "mainClass": "Project2.GUI.Main",
+        "projectName": "CS-203-Projects_7f9fb276"
+      },
+      {
+        "type": "java",
+        "name": "Main",
+        "request": "launch",
+        "mainClass": "Project2.GUI.Main",
         "projectName": "CS-203-Projects_8b577fa5"
       },
       {

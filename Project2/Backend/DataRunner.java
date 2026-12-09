@@ -147,8 +147,7 @@ public class DataRunner {
         if (csvPath != null && !csvPath.isEmpty()) {
             FileManager.saveCsv(results, csvPath);
         }
-
-        //TODO: make the status bar indicator better 
+        
         return results;
     }
 }

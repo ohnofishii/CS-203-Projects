@@ -48,6 +48,9 @@ public class MainController {
     private final String USER_FILES_DIR = "data/user_files";
     private final String CSV_FILES_DIR = "data/CSV_files";
     private final String SORTED_FILES_DIR = "data/sorted_files";
+    private final List<String> SORT = List.of("Selection Sort", "Bubble Sort", "Optimized Bubble Sort", "Insertion Sort", "Merge Sort", "Quick Sort", "Heap Sort");
+    private final List<String> SEARCH = List.of("Sequential Search (Iterative)", "Sequential Search (Recursive)", "Binary Search (Iterative)", "Binary Search (Recursive)");
+
 
     @FXML
     private ToggleGroup SortOrSearch;
@@ -180,7 +183,7 @@ public class MainController {
 
     @FXML
     private ToggleButton TabGraphsToggle;
-    
+
     @FXML
     private Button TabSearchButtonAction;
 
@@ -223,7 +226,7 @@ public class MainController {
     // Graphing results
     @FXML
     private ComboBox<String> ComboBoxAlgo;
-    
+
     @FXML
     private CheckBox chkBoxAsc;
 
@@ -233,17 +236,34 @@ public class MainController {
     @FXML
     private CheckBox chkBoxRand;
 
+    @FXML
+    private CheckBox chkBoxOverlay;
+
     // on action functions to use for updating the list view to autofill text box
     @FXML
-    private void tab2UserFileClick() { copyFileName(Tab2ListViewUserFiles, Tab2TextFieldFileName); }
+    private void tab2UserFileClick() {
+        copyFileName(Tab2ListViewUserFiles, Tab2TextFieldFileName);
+    }
+
     @FXML
-    private void tab2CsvClick() { copyFileName(Tab2ListViewCSVFiles, Tab2TextFieldFileNameCSV); }
+    private void tab2CsvClick() {
+        copyFileName(Tab2ListViewCSVFiles, Tab2TextFieldFileNameCSV);
+    }
+
     @FXML
-    private void searchTabUserFileClick() { copyFileName(TabSearchListViewUserFiles, TabSearchTextFieldFileName); }
+    private void searchTabUserFileClick() {
+        copyFileName(TabSearchListViewUserFiles, TabSearchTextFieldFileName);
+    }
+
     @FXML
-    private void searchTabCsvClick() { copyFileName(TabSearchListViewCSVFiles, TabSearchTextFieldFileNameCSV); }
+    private void searchTabCsvClick() {
+        copyFileName(TabSearchListViewCSVFiles, TabSearchTextFieldFileNameCSV);
+    }
+
     @FXML
-    private void tab3CsvClick() { copyFileName(Tab3ListViewCSVFiles, Tab3TextFieldFileNameCSV); }
+    private void tab3CsvClick() {
+        copyFileName(Tab3ListViewCSVFiles, Tab3TextFieldFileNameCSV);
+    }
 
     @FXML
     public void initialize() {
@@ -253,11 +273,11 @@ public class MainController {
         Tab1SpinnerNumOfNum.setValueFactory(
                 new SpinnerValueFactory.IntegerSpinnerValueFactory(2, 100_000_000, 1_000, 100));
 
-        /* 
-        // Set up Tab search Spinners
-        TabSearchSpinnerTarget.setValueFactory(
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 100_000_000, 1, 1));
-        */
+        /*
+         * // Set up Tab search Spinners
+         * TabSearchSpinnerTarget.setValueFactory(
+         * new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 100_000_000, 1, 1));
+         */
 
         // Set up Tab 3 Spinners
         Tab3SpinnerMin.setValueFactory(
@@ -280,17 +300,19 @@ public class MainController {
         // Graph stuff
         // Populate the algorithm dropdown and pick a default
         ComboBoxAlgo.getItems().addAll(
-        "Insertion Sort",
-        "Selection Sort",
-        "Bubble Sort",
-        "Optimized Bubble Sort",
-        "Merge Sort",
-        "Quick Sort",
-        "Heap Sort",
-        "Sequential Search (Iterative)",
-        "Sequential Search (Recursive)",
-        "Binary Search (Iterative)",
-        "Binary Search (Recursive)");
+                "Insertion Sort",
+                "Selection Sort",
+                "Bubble Sort",
+                "Optimized Bubble Sort",
+                "Merge Sort",
+                "Quick Sort",
+                "Heap Sort",
+                "Sequential Search (Iterative)",
+                "Sequential Search (Recursive)",
+                "Binary Search (Iterative)",
+                "Binary Search (Recursive)",
+                "All Sorting Algorithms",
+                "All Searching Algorithms");
         ComboBoxAlgo.getSelectionModel().selectFirst();
 
         // start with all 3 cases checked so the graph shows immediately
@@ -309,8 +331,8 @@ public class MainController {
     @FXML
     private void autoTestCreateFileButton() {
         try {
-            
-            //get name of file from user
+
+            // get name of file from user
             String name = Tab3TextFieldFileNameCSV.getText().trim();
 
             if (name.isEmpty()) {
@@ -320,24 +342,21 @@ public class MainController {
 
             statusLabel.setText("Status: Running automated suite...");
 
-            //collect and store the sizes for each test case
+            // collect and store the sizes for each test case
             int[] sizes;
             {
                 int numOfTests = Tab3SpinnerNumOfTests.getValue();
-                if (numOfTests == 1)
-                    {
-                        sizes = new int[]{Tab3SpinnerMax.getValue()};
+                if (numOfTests == 1) {
+                    sizes = new int[] { Tab3SpinnerMax.getValue() };
+                } else {
+                    sizes = new int[numOfTests];
+                    int min = Tab3SpinnerMin.getValue();
+                    int max = Tab3SpinnerMax.getValue();
+                    int increment = (max - min) / (numOfTests - 1);
+                    for (int i = 0; i < sizes.length; i++) {
+                        sizes[i] = min + (increment * i);
                     }
-                else
-                    {
-                        sizes = new int[numOfTests];
-                        int min = Tab3SpinnerMin.getValue();
-                        int max = Tab3SpinnerMax.getValue();
-                        int increment = (max - min) / (numOfTests - 1);
-                        for (int i = 0; i < sizes.length; i++) {
-                            sizes[i] = min + (increment * i);
-                        }
-                
+
                 }
             }
 
@@ -362,15 +381,14 @@ public class MainController {
         }
     }
 
-
-    //creates the CSV file based on if sorting or searching is applied
+    // creates the CSV file based on if sorting or searching is applied
     @FXML
     void createCSVButton(ActionEvent event) {
-        //use radio button to get selected type
+        // use radio button to get selected type
         RadioButton selectedRadio = (RadioButton) SortOrSearch.getSelectedToggle();
         String buttonText = selectedRadio.getText();
 
-        //get baseName from textField
+        // get baseName from textField
         String baseName = Tab1TextFieldFileNameCSV.getText().trim();
         if (baseName.isEmpty()) {
             statusLabel.setText("Status: Enter a file name first.");
@@ -380,20 +398,20 @@ public class MainController {
         try {
             StringBuilder log = new StringBuilder();
 
-            //append sorting or searching based on selection
+            // append sorting or searching based on selection
             String fileName;
-            if( buttonText.equals("Sorting"))
+            if (buttonText.equals("Sorting"))
                 fileName = baseName + "_Sorting" + ".csv";
             else
                 fileName = baseName + "_Searching" + ".csv";
 
             String fullPath = CSV_FILES_DIR + "/" + fileName;
-            //create the file with header
+            // create the file with header
             FileManager.createEmptyCSV(fullPath);
-            
+
             log.append("Created: ").append(fullPath);
-            
-            //send output for user
+
+            // send output for user
             Tab1TextAreaFileViewer.setText(log.toString());
             refreshFileLists();
             progressBar.setProgress(1.0);
@@ -405,10 +423,10 @@ public class MainController {
 
     }
 
-        // creating a test file
+    // creating a test file
     @FXML
     private void createFileButton() {
-        //get size of array based on spinner
+        // get size of array based on spinner
         int count = Tab1SpinnerNumOfNum.getValue();
         String baseName = Tab1TextFieldFileName.getText().trim();
 
@@ -424,14 +442,14 @@ public class MainController {
 
             String fullPath = USER_FILES_DIR + "/" + fileName;
 
-            //generate data and save to file
+            // generate data and save to file
             int[] data = DataGenerator.generateRandom(count);
             FileManager.saveArray(data, fullPath);
 
             log.append("Created: ").append(fullPath)
                     .append(" (").append(count).append(" numbers)\n");
 
-            //send output for user
+            // send output for user
             Tab1TextAreaFileViewer.setText(log.toString());
             refreshFileLists();
             progressBar.setProgress(1.0);
@@ -444,14 +462,14 @@ public class MainController {
 
     @FXML
     void createFileButtonSearch() {
-        //get file name from user input
+        // get file name from user input
         String fileName = TabSearchTextFieldFileName.getText().trim();
         if (fileName.isEmpty()) {
             statusLabel.setText("Status: Select or enter a file name.");
             return;
         }
 
-        //get selected searching algorithms
+        // get selected searching algorithms
         List<String> selectedSorts = new ArrayList<>();
         if (TabSearchCheckBoxSequential.isSelected())
             selectedSorts.add("Sequential Search (Iterative)");
@@ -487,7 +505,7 @@ public class MainController {
             e.printStackTrace();
         }
 
-        //TODO: add output to csvFile
+        // TODO: add output to csvFile
     }
 
     // Tab 2: using a test file
@@ -540,8 +558,7 @@ public class MainController {
             e.printStackTrace();
         }
 
-        
-        //TODO: add output to CSV FILE
+        // TODO: add output to CSV FILE
     }
 
     // updating the toggle button to show what graph it is displaying
@@ -557,7 +574,7 @@ public class MainController {
 
     // plotting the best, avg, & worse case scenario of the selected algo
     @FXML
-    private void plotGraph() {
+    void plotGraph() {
         String csvFile = Tab5ListViewCSVFiles.getSelectionModel().getSelectedItem();
         String selectedAlgo = ComboBoxAlgo.getValue();
         // error checking to make sure the csv and selected algorithm exists
@@ -565,78 +582,44 @@ public class MainController {
             return;
         }
 
-        // Step 1: Prepare the foundations of the graph based on user selection
-        boolean showTime = TabGraphsToggle.isSelected(); // determine whether to show a y-axis time or basic operation
-        TabGraphLineChart.getData().clear(); // wipe out previous graph to prepare new one
-        TabGraphLineChart.setTitle(selectedAlgo); // show the graph name based on the user's selection
+        List<String> cases = new ArrayList<>();
+
+        if (chkBoxAsc.isSelected()) { cases.add("ASCENDING"); cases.add("BEST"); }
+        if (chkBoxRand.isSelected()) { cases.add("RANDOM"); cases.add("AVERAGE"); }
+        if (chkBoxDesc.isSelected()) { cases.add("DESCENDING"); cases.add("WORST"); }
+        if (cases.isEmpty()) { TabGraphLineChart.getData().clear(); return; }
+
+        // Determining if user wants to show all sorting, all searching, or their personal selection.
+        List<String> algos;
+        if (selectedAlgo.equalsIgnoreCase("All Sorting Algorithms")) { algos = SORT; }
+        else if (selectedAlgo.equalsIgnoreCase("All Searching Algorithms")) { algos = SEARCH; }
+        else { algos = List.of(selectedAlgo); }
+
+        boolean showTime = TabGraphsToggle.isSelected(); // determining if user had clicked to show time
+        String yAxis;
         if (showTime) {
-            TabGraphLineChart.getYAxis().setLabel("Time (ms)");
+            yAxis = "Time (ms)";
         } else {
-            TabGraphLineChart.getYAxis().setLabel("Basic Operations");
+            yAxis = "Basic Operations";
         }
 
-        // prepping the best, avg, and worse
-        XYChart.Series<Number, Number> asc = new XYChart.Series<>();
-        asc.setName("Ascending order");
-        XYChart.Series<Number, Number> rand = new XYChart.Series<>();
-        rand.setName("Random order");
-        XYChart.Series<Number, Number> desc = new XYChart.Series<>();
-        desc.setName("Descending order");
+        boolean clearChart = !chkBoxOverlay.isSelected() || !yAxis.equals(TabGraphLineChart.getYAxis().getLabel());
 
-        // Step 2: Read the CSV file results
-        try (BufferedReader br = new BufferedReader(new FileReader(CSV_FILES_DIR + "/" + csvFile))) {
-            br.readLine(); // skip reading the CSV header
-
-            String line;
-            while ((line = br.readLine()) != null) {
-                // 1. algo name, 2. case type, 3. input size, 4. basic op, 5. time, 6. found
-                // index (not needed)
-                String[] colResults = line.split(",");
-                // checking that the CSV file being read is in the correct format through the
-                // length of columns
-                if (colResults.length < 5) {
-                    continue;
-                }
-
-                String algoName = colResults[0];
-                String caseType = colResults[1];
-                // make sure the algorithm name is the same as what user selected
-                if (!algoName.equalsIgnoreCase(selectedAlgo)) {
-                    continue;
-                }
-
-                int inputSize = Integer.parseInt(colResults[2]);
-
-                double y_axis;
-                if (showTime) {
-                    y_axis = Double.parseDouble(colResults[4]); // y-axis = time (ms)
-                } else {
-                    y_axis = Double.parseDouble(colResults[3]); // y-axis = basic operations
-                }
-                // Step 3: Create the data point based on read data from CSV
-                XYChart.Data<Number, Number> dataPoint = new XYChart.Data<>(inputSize, y_axis);
-
-                // Step 4: Identifying the case scenario
-                if (caseType.equalsIgnoreCase("ASCENDING") || caseType.equalsIgnoreCase("BEST")) {
-                    asc.getData().add(dataPoint);
-                } else if (caseType.equalsIgnoreCase("RANDOM") || caseType.equalsIgnoreCase("AVERAGE")) {
-                    rand.getData().add(dataPoint);
-                } else if (caseType.equalsIgnoreCase("DESCENDING") || caseType.equalsIgnoreCase("WORST")) {
-                    desc.getData().add(dataPoint);
-                }
-            }
-            // Step 5: Display the graph to user
-            // make sure the data is not empty to be able to display and not confuse user of still loading
-            // checking if user selected checkbox then display the graph to user
-            if (chkBoxAsc.isSelected() && !asc.getData().isEmpty()) { TabGraphLineChart.getData().add(asc); }
-            if (chkBoxRand.isSelected() && !rand.getData().isEmpty()) { TabGraphLineChart.getData().add(rand); }
-            if (chkBoxDesc.isSelected() && !desc.getData().isEmpty()) { TabGraphLineChart.getData().add(desc); }
-        } catch (IOException exception) {
-            statusLabel.setText("Status: Error reading CSV: " + exception.getMessage());
+        if (clearChart) {
+            TabGraphLineChart.setTitle(selectedAlgo);
+        } else {
+            TabGraphLineChart.setTitle("Algorithm Comparison");
         }
+
+        try {
+            plotCsvToGraph(TabGraphLineChart, new File(CSV_FILES_DIR, csvFile), algos, cases, showTime, clearChart);
+        } catch (IOException e) {
+            statusLabel.setText("Status: Error reading CSV: " + e.getMessage());
+        } 
     }
 
-    // Desc: a helper function that refresh the list view of all files on the side to keep it updated
+    // Desc: a helper function that refresh the list view of all files on the side
+    // to keep it updated
     // Input: N/A
     // Output: All list views in the GUI will be refreshed to be up-to-date
     private void refreshFileLists() {
@@ -664,34 +647,40 @@ public class MainController {
         loadFolder(CSV_FILES_DIR, TabSearchListViewCSVFiles);
     }
 
-    // Desc: a helper function that will copy what file the user clicks from the list view
+    // Desc: a helper function that will copy what file the user clicks from the
+    // list view
     // afterwards, it will autofill a textbox that the user usually fills
-    // Input: The list view we are listening for clicks, the text field that requires autofill
+    // Input: The list view we are listening for clicks, the text field that
+    // requires autofill
     // Output: File name is copied over to a text field
     private void copyFileName(ListView<String> listView, TextField txtbox) {
         // getting whatever user clicked from list view
-        String selected = listView.getSelectionModel().getSelectedItem(); 
+        String selected = listView.getSelectionModel().getSelectedItem();
         if (selected != null) {
             // set the text to what user chose
             txtbox.setText(selected);
         }
     }
 
-    // Desc: A function to load what ever files into the list view object based on what's inside the specified folder
+    // Desc: A function to load what ever files into the list view object based on
+    // what's inside the specified folder
     // Input: Folder path to be analyzed, the list view to be modified
     // Output: A list of files displayed to the list view object
     private void loadFolder(String folderPath, ListView<String> listViews) {
         // Step 1: Check list view exists before we modify
-        if (listViews == null) { return; } // making sure the list view exists
-        // Step 2: Clear out any old files presented in the list view to update it with the newest files
-        listViews.getItems().clear(); 
+        if (listViews == null) {
+            return;
+        } // making sure the list view exists
+          // Step 2: Clear out any old files presented in the list view to update it with
+          // the newest files
+        listViews.getItems().clear();
 
         // Step 3: Make the folder path if it does not exist
         File folder = new File(folderPath);
         folder.mkdirs();
 
         // Step 4: Read the files within that folder
-        File[] files = folder.listFiles(); 
+        File[] files = folder.listFiles();
 
         // Step 5: Update the list view to show all the files
         if (files != null) {
@@ -700,6 +689,113 @@ public class MainController {
                     listViews.getItems().add(file.getName());
                 }
             }
+        }
+    }
+
+    private void plotCsvToGraph(LineChart<Number, Number> graph, File csvFile, List<String> algorithms,
+            List<String> caseTypes, boolean showTime, boolean clearGraph) throws IOException {
+        if (clearGraph) {
+            graph.getData().clear();
+        }
+
+        if (showTime) {
+            graph.getYAxis().setLabel("Time (ms)");
+        } else {
+            graph.getYAxis().setLabel("Basic Operations");
+        }
+
+        List<XYChart.Series<Number, Number>> legendList = new ArrayList<>();
+
+        try (BufferedReader br = new BufferedReader(new FileReader(csvFile))) {
+            br.readLine(); // skip reading the CSV header
+
+            String line;
+            while ((line = br.readLine()) != null) {
+                // 1. algo name, 2. case type, 3. input size, 4. basic op, 5. time, 6. found
+                // index (not needed)
+                String[] colResults = line.split(",");
+                // checking that the CSV file being read is in the correct format through the
+                // length of columns
+                if (colResults.length < 5) {
+                    continue;
+                }
+
+                String algoName = colResults[0];
+                String caseType = colResults[1];
+
+                // checking if there are algorithms that can be analyzed
+                // if so, we check if the algorithm we want to analyze is in the CSV
+                // if found, get out of the if block; otherwise, go to next line of CSV
+                if (algorithms != null && !algorithms.isEmpty()) {
+                    boolean equals = false;
+                    for (String algo : algorithms) {
+                        if (algo.equalsIgnoreCase(algoName)) {
+                            equals = true;
+                            break;
+                        }
+                    }
+                    if (!equals) { continue; }
+                }
+                // checking if there are case types that can be analyzed
+                // if so, we check if the case type we want to analyze is in the CSV
+                // if found, get out of the if block; otherwise, go to next line of CSV
+                if (caseTypes != null && !caseTypes.isEmpty()) {
+                    boolean equals = false;
+                    for (String c : caseTypes) {
+                        if (c.equalsIgnoreCase(caseType)) {
+                            equals = true;
+                            continue;
+                        }
+                    }
+                    if (!equals) { continue; }
+                }
+
+                int inputSize = Integer.parseInt(colResults[2]);
+
+                double yAxis;
+                if (showTime) {
+                    yAxis = Double.parseDouble(colResults[4]);
+                } else {
+                    yAxis = Double.parseDouble(colResults[3]);
+                }
+
+                // Formatting the legend of every line's name to have the example:
+                // MERGE SORT (RANDOM)
+                String legendNames = algoName + " (" + caseType + ")";
+
+                XYChart.Series<Number, Number> algoSeries = null;
+                // checking if there is already an algorithm currently plotted
+                // if so, store in the legendList and break out of loop; will save hassle of
+                // recreating the line
+                for (XYChart.Series<Number, Number> algo : legendList) {
+                    if (algo.getName().equalsIgnoreCase(legendNames)) {
+                        algoSeries = algo;
+                        break;
+                    }
+                }
+
+                // the algo was not found, so we gotta make new lines
+                if (algoSeries == null) {
+                    algoSeries = new XYChart.Series<>();
+                    algoSeries.setName(legendNames); // setting the legend at bottom to algorithm names
+                    legendList.add(algoSeries);
+                }
+                algoSeries.getData().add(new XYChart.Data<Number, Number>(inputSize, yAxis)); // plot the point
+            }
+        }
+        // Only add lines that are NOT on the graph.
+        // create a series of all the lines labled in the legend
+        for (XYChart.Series<Number, Number> series : legendList) { 
+            boolean alreadyPlotted = false; // flag to determine whether it's plotted or not
+            // create a series of all the existing lines on the graph
+            for (XYChart.Series<Number, Number> existingLine : graph.getData()) {
+                // comparing if the line's name that is on the graph is the same as the one in the legend.
+                if (existingLine.getName().equalsIgnoreCase(series.getName())) {
+                    alreadyPlotted = true;
+                    break;
+                }
+            }
+            if (!alreadyPlotted) { graph.getData().add(series); } // update the lines and legend
         }
     }
 }

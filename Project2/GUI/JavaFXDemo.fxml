@@ -633,6 +633,7 @@
                               <VBox prefWidth="250.0">
                                  <children>
                                     <ToggleButton fx:id="TabGraphsToggle" mnemonicParsing="false" onAction="#TabGraphsToggleAction" prefHeight="25.0" prefWidth="193.0" text="Showing: Basic Operation" />
+                                    <CheckBox fx:id="chkBoxOverlay" mnemonicParsing="false" text="Overlay / Combine" />
                                     <CheckBox fx:id="chkBoxAsc" mnemonicParsing="false" onAction="#plotGraph" onMouseClicked="#plotGraph" prefHeight="17.0" prefWidth="193.0" text="Show Ascending Order" />
                                     <CheckBox fx:id="chkBoxRand" mnemonicParsing="false" onAction="#plotGraph" onMouseClicked="#plotGraph" prefHeight="17.0" prefWidth="193.0" text="Show Random Order" />
                                     <CheckBox fx:id="chkBoxDesc" mnemonicParsing="false" onAction="#plotGraph" onMouseClicked="#plotGraph" prefHeight="17.0" prefWidth="193.0" text="Show Descending Order" />

@@ -394,27 +394,27 @@
                                                       <Insets bottom="5.0" />
                                                    </VBox.margin>
                                                 </TextField>
-                                                <CheckBox fx:id="TabSearchCheckBoxSequential" mnemonicParsing="false" text="Sequential Search Iterative">
+                                                <CheckBox fx:id="TabSearchCheckBoxSequential" mnemonicParsing="false" text="Sequential Search (Iterative)">
                                                    <VBox.margin>
                                                       <Insets bottom="5.0" top="5.0" />
                                                    </VBox.margin>
                                                 </CheckBox>
-                                                <CheckBox fx:id="TabSearchCheckBoxSequentialRec" layoutX="15.0" layoutY="62.0" mnemonicParsing="false" text="Sequential Search Recursive">
+                                                <CheckBox fx:id="TabSearchCheckBoxSequentialRec" layoutX="15.0" layoutY="62.0" mnemonicParsing="false" text="Sequential Search (Recursive)">
                                                    <VBox.margin>
                                                       <Insets bottom="5.0" top="5.0" />
                                                    </VBox.margin>
                                                 </CheckBox>
-                                                <CheckBox fx:id="TabSearchCheckBoxBinary" mnemonicParsing="false" text="Binary Search Iterative">
+                                                <CheckBox fx:id="TabSearchCheckBoxBinary" mnemonicParsing="false" text="Binary Search (Iterative)">
                                                    <VBox.margin>
                                                       <Insets bottom="5.0" top="5.0" />
                                                    </VBox.margin>
                                                 </CheckBox>
-                                                <CheckBox fx:id="TabSearchCheckBoxBinaryRec" mnemonicParsing="false" text="Binary Search Recursive">
+                                                <CheckBox fx:id="TabSearchCheckBoxBinaryRec" mnemonicParsing="false" text="Binary Search (Recursive)">
                                                    <VBox.margin>
                                                       <Insets bottom="5.0" top="5.0" />
                                                    </VBox.margin>
                                                 </CheckBox>
-                                                <Button fx:id="TabSearchButtonAction" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#createFileButtonSearch" text="Test File">
+                                                <Button fx:id="TabSearchButtonAction" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#testFileButtonSearch" text="Test File">
                                                    <VBox.margin>
                                                       <Insets bottom="4.0" left="20.0" right="20.0" top="4.0" />
                                                    </VBox.margin>

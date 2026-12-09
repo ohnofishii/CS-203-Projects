@@ -84,7 +84,7 @@ public class DataRunner {
     // Desc: A function to call to automate running all the test cases
     // Input: The requested array of input sizes to generate data by, the folder to dump the data, the CSV file location to be dumped, a string array of names of sortings or searches
     // Output:
-    public List<DataResults> runAutoSuite(int[] sizes, String inputFolder, String csvPath, List<String> sortNames, List<String> searchName[]) throws IOException {
+    public List<DataResults> runAutoSuite(int[] sizes, String inputFolder, String csvPath, List<String> sortNames, List<String> searchNames) throws IOException {
         List<DataResults> results = new ArrayList<>(); // an array list to store data results
 
         for (int size : sizes) { // the for-each to apply to all input sized for analysis
@@ -111,31 +111,43 @@ public class DataRunner {
             }
 
             // run searches tests
-            search: {   
-                if ( searchName == null) break search;
+            search: {
+                //test edgecase
+                if ( searchNames == null) break search;
+                
+                //create variables for array of cases for sequential search
                 // Test Sequential Search (Best = first element, Avg = middle, Worst = -1)
                 int seqAvgCaseTarget = ascArr[size / 2]; // middle element
                 int seqBestCaseTarget = ascArr[0]; // first element
                 int searchWorstCaseTarget = -1; // does not exist
-                for (String seqName : new String[]{searchName[0], searchName[1]}) {
-                    if(seqName == null) continue;
-                    results.add(runSearch(seqName, ascArr, seqBestCaseTarget, "BEST"));
-                    results.add(runSearch(seqName, ascArr, seqAvgCaseTarget, "AVERAGE"));
-                    results.add(runSearch(seqName, ascArr, searchWorstCaseTarget, "WORST"));
-                }
 
-                // Test Binary Searches 
+                //create variables for array of cases for binary search
                 Random rand = new Random();
                 int randomIndex = rand.nextInt(size);
                 int binaryAvgCaseTarget = ascArr[randomIndex]; // randomly selected element
                 int binaryBestCaseTarget = ascArr[size / 2]; // middle element
-                for (String binName : new String[]{searchName[2], searchName[3]}) {
-                    if(binName == null) continue;
-                    results.add(runSearch(binName, ascArr, binaryBestCaseTarget, "BEST"));
-                    results.add(runSearch(binName, ascArr, binaryAvgCaseTarget, "AVERAGE"));
-                    results.add(runSearch(binName, ascArr, searchWorstCaseTarget, "WORST"));
+
+
+                for (String name : searchNames) {
+                    if(name == null) 
+                    { 
+                        continue;
+                    } 
+                    else if( name.equals("Sequential Search (Iterative)") || name.equals("Sequential Search (Recursive)") )
+                    {   
+                        //run tests for sequential search
+                        results.add(runSearch(name, ascArr, seqBestCaseTarget, "BEST"));
+                        results.add(runSearch(name, ascArr, seqAvgCaseTarget, "AVERAGE"));
+                        results.add(runSearch(name, ascArr, searchWorstCaseTarget, "WORST"));
+                    }
+                    else
+                    {
+                        //run tests for binary search
+                        results.add(runSearch(name, ascArr, binaryBestCaseTarget, "BEST"));
+                        results.add(runSearch(name, ascArr, binaryAvgCaseTarget, "AVERAGE"));
+                        results.add(runSearch(name, ascArr, searchWorstCaseTarget, "WORST"));
+                    }
                 }
-                break;
             }
         }
 

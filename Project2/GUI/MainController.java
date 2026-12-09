@@ -425,24 +425,8 @@ public class MainController {
     // Tab 2: using a test file
     @FXML
     private void testUserFile() {
-        //TODO: aa
-        String[] sortName = {
-            "Selection Sort",
-            "Bubble Sort",
-            "Optimized Bubble Sort",
-            "Insertion Sort",
-            "Merge Sort",
-            "Quick Sort",
-            "Heap Sort"
-        };
-
-        String[] searchName = {
-            "Sequential Search (Iterative)",
-            "Sequential Search (Recursive)",
-            "Binary Search (Iterative)",
-            "Binary Search (Recursive)"
-        };
         String fileName = Tab2TextFieldFileName.getText().trim();
+        String csvName = Tab2TextFieldFileNameCSV.getText().trim();
         if (fileName.isEmpty()) {
             statusLabel.setText("Status: Select or enter a file name.");
             return;
@@ -459,6 +443,7 @@ public class MainController {
             statusLabel.setText("Status: Check at least one algorithm.");
             return;
         }
+
 
         try {
             int[] data = FileManager.loadArray(USER_FILES_DIR + "/" + fileName);
@@ -487,26 +472,30 @@ public class MainController {
     // Tab 3: auto test
     @FXML
     private void autoTestCreateFileButton() {
-        //TODO: aa
-        String[] sortNames = {
-            "Selection Sort",
-            "Bubble Sort",
-            "Optimized Bubble Sort",
-            "Insertion Sort",
-            "Merge Sort",
-            "Quick Sort",
-            "Heap Sort"
-        };
         try {
-            
+            progressBar.setProgress(0.1);
             //get name of file from user
-            String name = Tab3TextFieldFileNameCSV.getText().trim();
-
-            if (name.isEmpty()) {
+            String fileName = Tab3TextFieldFileNameCSV.getText().trim();
+            if (fileName.isEmpty()) {
                 statusLabel.setText("Status: Enter a file name first.");
                 return;
             }
 
+            //get checked sorting algorithms from user
+            List<String> selectedSorts = new ArrayList<>();
+                for( CheckBox checkBox: tab3CheckBoxes )
+                {
+                    if ( checkBox.isSelected() )
+                        selectedSorts.add(checkBox.getText());
+                }
+
+            //check if none is selected
+            if (selectedSorts.isEmpty()) {
+                statusLabel.setText("Status: Check at least one algorithm.");
+                return;
+            }
+
+            progressBar.setProgress(0.15);
             statusLabel.setText("Status: Running automated suite...");
 
             //collect and store the sizes for each test case
@@ -529,14 +518,14 @@ public class MainController {
                 
                 }
             }
+            progressBar.setProgress(0.2);
 
-            
-
-
-            List<DataResults> results = runner.runAutoSuite(sizes, "data/inputs/", CSV_FILES_DIR + "/" + name, sortNames, null );
+        
+            List<DataResults> results = runner.runAutoSuite(sizes, "data/inputs/", CSV_FILES_DIR + "/" + fileName, selectedSorts, null );
+            progressBar.setProgress(0.9);
 
             StringBuilder output = new StringBuilder();
-            output.append("Automated Suite Complete! Saved to ").append(CSV_FILES_DIR + "/" + name).append("\n");
+            output.append("Automated Suite Complete! Saved to ").append(CSV_FILES_DIR + "/" + fileName).append("\n");
             output.append("Total tests run: ").append(results.size()).append("\n\n");
             output.append(DataResults.getCsvHeader()).append("\n");
 
@@ -544,10 +533,12 @@ public class MainController {
                 output.append(res.toCsvRow()).append("\n");
             }
 
+            
             Tab3TextAreaFileViewer.setText(output.toString());
             refreshFileLists();
             progressBar.setProgress(1.0);
             statusLabel.setText("Status: Auto suite complete.");
+            progressBar.setProgress(1);
         } catch (IOException e) {
             statusLabel.setText("Status: Error running auto suite - " + e.getMessage());
             e.printStackTrace();

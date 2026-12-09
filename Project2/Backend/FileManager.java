@@ -16,6 +16,8 @@ import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+
 
 public class FileManager {
 
@@ -62,19 +64,17 @@ public class FileManager {
     }
 
     //TODO: currently rewites all data in CSV, change to add data
-    // Exports all collected BenchmarkResults to a CSV file
+    // appends all collected BenchmarkResults to a CSV file
     public static void saveCsv(List<DataResults> results, String filePath) throws IOException {
         // Step 1: Make sure the dump location exists.
         createMissingFolder(filePath);
+        Path fpath = Path.of(filePath);
         // Step 2: Write out the array's values into a .txt
         // Creating a buffered writer and using it to write the CSV out
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter(filePath))) {
-            bw.write(DataResults.getCsvHeader()); // writing out the header of the file
-            bw.newLine(); // go to new line
+        try (BufferedWriter bw =  Files.newBufferedWriter(fpath, StandardOpenOption.APPEND)) {
             // for every piece of data that was collected, we will write it below the header
             for (DataResults res : results) {
-                bw.write(res.toCsvRow()); // wriitng out results
-                bw.newLine(); // go to new line of next results
+                bw.write(res.toCsvRow() + "\n"); // wriitng out results
             }
         }
     }

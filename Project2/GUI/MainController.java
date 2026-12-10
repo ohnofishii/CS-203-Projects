@@ -1203,6 +1203,13 @@ public class MainController {
             graph.getData().clear();
         }
 
+        if (showTime) {
+            graph.getYAxis().setLabel("Time (ms)");
+        } else {
+            graph.getYAxis().setLabel("Basic Operations");
+        }
+
+
         List<XYChart.Series<Number, Number>> legendList = new ArrayList<>();
 
         try (BufferedReader br = new BufferedReader(new FileReader(csvFile))) {

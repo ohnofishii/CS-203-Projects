@@ -18,10 +18,10 @@ import java.util.List;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 
-
 public class FileManager {
 
-    // Desc: Saves an array to a text file (one integer per line)
+    // Desc: Saves an array to a text file (one integer per line). 
+    // Static so it does not require the FileManager object to be created.
     // Input: The array to be converted to .txt and file path to be saved at
     // Output: A .txt created at designated file path.
     public static void saveArray(int[] arr, String filePath) throws IOException {
@@ -38,6 +38,7 @@ public class FileManager {
     }
 
     // Desc: Loads an array from a text file (one integer per line)
+    // Static so it does not require the FileManager object to be created.
     // Input: The .txt's location in the files
     // Output: A parsed .txt to an array that can be used to analyze
     public static int[] loadArray(String filePath) throws IOException {
@@ -65,6 +66,7 @@ public class FileManager {
 
     //TODO: currently rewites all data in CSV, change to add data
     // appends all collected BenchmarkResults to a CSV file
+    // Static so it does not require the FileManager object to be created.
     public static void saveCsv(List<DataResults> results, String filePath) throws IOException {
         // Step 1: Make sure the dump location exists.
         createMissingFolder(filePath);
@@ -78,6 +80,8 @@ public class FileManager {
             }
         }
     }
+
+    // Static so it does not require the FileManager object to be created.
     public static void createEmptyCSV(String filePath) throws IOException {
         // Step 1: Make sure the dump location exists.
         createMissingFolder(filePath);
@@ -90,6 +94,7 @@ public class FileManager {
     }
 
     // helper: creates parent folders if they don't exist yet
+    // Static so it does not require the FileManager object to be created.
     private static void createMissingFolder(String filePath) {
         File file = new File(filePath);
         File parent = file.getParentFile(); // going up the directory to find the file's parent
@@ -98,9 +103,10 @@ public class FileManager {
         }
     }
 
-    //Desc:deletes a file using the specified directory
-    //Input: a director
-    //Output: a boolean - true if it deleted a file - false if it could not find a file
+    // Desc: deletes a file using the specified directory
+    // Static so it does not require the FileManager object to be created.
+    // Input: a directory
+    // Output: a boolean - true if it deleted a file - false if it could not find a file
     public static boolean deleteFile(Path dir)
     {
         try {
@@ -110,4 +116,26 @@ public class FileManager {
         }
         return false;
     }
+
+    // Desc: A validator to determine if the user inputted file fits with the format the buffered readers parse it as.
+    // Input: User inputted file
+    // Ooutput: Flag that determines whether the file fits with the formatting or not.
+    public static boolean validImportedFile(File file) {
+
+        if (file == null || !file.getName().toLowerCase().contains(".txt")) { return false; }
+
+        int validLine = 0;
+        try (BufferedReader br = new BufferedReader(new FileReader(file))) {
+            String line;
+            // Go line by line in the .txt and put into array list.
+            while ((line = br.readLine()) != null) { // reading line by line in the .txt file
+                if (line.isEmpty()) { return false; } // if the line is to found empty; not valid
+                Integer.parseInt(line); // will only take in integers, so it will be parsed and counted as valid
+                validLine++;
+            }
+        } catch (IOException | NumberFormatException e) { return false; }
+
+        return validLine > 1; // forcing user to have at least 2 numbers to be capable of sorting/searching
+    }
+
 }

@@ -63,7 +63,7 @@ public class MainController {
     //create a array for checkboxes, initialized in the initializer
     private CheckBox[] tab2CheckBoxesSort;
     private CheckBox[] tab2CheckBoxesScenarios;
-    private CheckBox[] tabSearchCheckBoxesSort;
+    private CheckBox[] tabSearchCheckBoxesSearch;
     private CheckBox[] tabSearchCheckBoxesScenarios;
     private CheckBox[] tab3CheckBoxesSort;
     private CheckBox[] tab3CheckBoxesSortScenarios;
@@ -382,17 +382,70 @@ public class MainController {
     
     @FXML
     private void tab2SelAllAction(){
-        
+        if(tab2SelAll.isSelected())
+            for(CheckBox checkBox : tab2CheckBoxesSort)
+            {
+                checkBox.setSelected(true);
+            }
+        else
+        {
+            for(CheckBox checkBox : tab2CheckBoxesSort)
+            {
+                checkBox.setSelected(false);
+            }
+        }
     };
 
     @FXML
-    private void tabSearchSelAllAction(){};
+    private void tabSearchSelAllAction()
+    {
+        if(tabSearchSelAll.isSelected())
+            for(CheckBox checkBox : tabSearchCheckBoxesSearch)
+            {
+                checkBox.setSelected(true);
+            }
+        else
+        {
+            for(CheckBox checkBox : tabSearchCheckBoxesSearch)
+            {
+                checkBox.setSelected(false);
+            }
+        }
+    };
 
     @FXML
-    private void tab3SortSelAllAction(){};
+    private void tab3SortSelAllAction()
+    {
+        if(tab3SortSelAll.isSelected())
+            for(CheckBox checkBox : tab3CheckBoxesSort)
+            {
+                checkBox.setSelected(true);
+            }
+        else
+        {
+            for(CheckBox checkBox : tab3CheckBoxesSort)
+            {
+                checkBox.setSelected(false);
+            }
+        }
+    };
     
     @FXML
-    private void tab3SearchSelAllAction(){};
+    private void tab3SearchSelAllAction()
+    {
+        if(tab3SearchSelAll.isSelected())
+            for(CheckBox checkBox : tab3CheckBoxesSearch)
+            {
+                checkBox.setSelected(true);
+            }
+        else
+        {
+            for(CheckBox checkBox : tab3CheckBoxesSearch)
+            {
+                checkBox.setSelected(false);
+            }
+        }
+    };
 
     // function to initialize anything that is required when booting up the GUI 
     @FXML
@@ -471,7 +524,7 @@ public class MainController {
             tab2CheckBoxDecending
         };
                 
-        tabSearchCheckBoxesSort = new CheckBox[]
+        tabSearchCheckBoxesSearch = new CheckBox[]
         { 
             TabSearchCheckBoxSequential,
             TabSearchCheckBoxSequentialRec,
@@ -638,7 +691,7 @@ public class MainController {
 
         //get selected searching algorithms
         List<String> selectedSearch = new ArrayList<>();
-            for( CheckBox checkBox: tabSearchCheckBoxesSort )
+            for( CheckBox checkBox: tabSearchCheckBoxesSearch )
             {
                 if ( checkBox.isSelected() )
                     selectedSearch.add(checkBox.getText());

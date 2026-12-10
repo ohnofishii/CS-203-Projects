@@ -96,7 +96,7 @@ public class sort {
                     // comparing if the value ahead is greater than the one before
                     if (arr[j + 1] < arr[j]) {
                         // swapping the values' position
-                        swap(arr,j,j + 1);
+                        swap(arr, j, j + 1);
                     }
                 }
             }
@@ -120,7 +120,7 @@ public class sort {
                     // comparing if the value ahead is greater than the one before
                     if (arr[j + 1] < arr[j]) {
                         // swapping the values' position
-                        swap(arr,j, j + 1);
+                        swap(arr, j, j + 1);
                         swapped = true;
                     }
                 }
@@ -139,9 +139,9 @@ public class sort {
         if (arr.length < 2) {
             return;
         } else {
-        mergeSortRecursive(arr, 0, arr.length);
-        // Debug:
-        // System.out.println( Arrays.toString(arr) );
+            mergeSortRecursive(arr, 0, arr.length);
+            // Debug:
+            // System.out.println( Arrays.toString(arr) );
         }
     }
 
@@ -170,14 +170,14 @@ public class sort {
         // Create a placeholder variable to not change l
         int l2 = l;
         // Sort the left and right arrays into a temporary array;
-        // loop through both left and right simultaniusly
+        // loop through both left and right simultaneously
         // Check if left and right index is smaller than size of its partition
         while (l2 < m1 || m2 < r) {
             // Check if l2 is in bounds
             if (l2 < m1) {
                 // Check if m2 is in bounds
                 if (m2 < r) {
-                    count++; // counting the comparisions between the left and right partitions
+                    count++; // counting the comparisions between the left and right subarrays
                     // check if arr[l2] less than or equal to arr[m2]
                     if (arr[l2] <= arr[m2]) {
                         tempArr[tempArrIndex++] = arr[l2];
@@ -187,7 +187,7 @@ public class sort {
                         tempArr[tempArrIndex++] = arr[m2];
                         m2++;
                     }
-
+                    
                 } else {
                     tempArr[tempArrIndex++] = arr[l2];
                     l2++;
@@ -209,7 +209,7 @@ public class sort {
 
     // Desc: Performing quick sort
     // Input: An array
-    // Output: A sorted array using quick sort 
+    // Output: A sorted array using quick sort
     public void quickSort(int arr[]) {
         resetCount();
         if (arr.length < 2) {
@@ -217,14 +217,15 @@ public class sort {
         } else {
             // Left = first num of array
             // Right = last num of array
-            quickSortRecursive(arr,0,arr.length-1);
+            quickSortRecursive(arr, 0, arr.length - 1);
         }
     }
 
-
-    // Desc: Recursive helper for quick sort.
+    // Desc: Recursive helper for quick sort. This function mainly manages the
+    // subarray bounds for lomuto partition to view.
     // Input: An array, left side of the array, and right side of the array
-    // Output: An iteration of quick sort recurivesly that progresses towards a sorted array.
+    // Output: An iteration of quick sort recurivesly that progresses towards a
+    // sorted array.
     public void quickSortRecursive(int arr[], int left, int right) {
 
         // NOTE: We can perform a better pivot selection to avoid the worst case
@@ -235,7 +236,7 @@ public class sort {
         // Keep on performing the recursion until our subarray has 0 or 1 element left
         while (left < right) {
             // Step 1: partition the subarray to get the final index of pivot
-            int partitionNum = lomutoPartition(arr, left, right);
+            int partitionNum = lomutoPartition(arr, left, right); // basic operation is in lomutoPartition
 
             // Step 2: Checking which side of the pivot is smaller
             if (partitionNum - left < right - partitionNum) {
@@ -259,13 +260,10 @@ public class sort {
         resetCount();
         if (arr.length < 2) {
             return;
-        } 
+        }
 
         // Create a heap from a random array
         heapSortBuildMaxHeap(arr);
-
-        // Debug:
-        // System.out.println(Arrays.toString(arr));
 
         // Build a sorted array from a heap
         for (int i = arr.length - 1; i > 0; i--) {
@@ -274,8 +272,6 @@ public class sort {
             // apply heapify on first node
             heapSortHeapify(arr, 0, i);
         }
-        // Debug:
-        // System.out.println(Arrays.toString(arr));
     }
 
     // Desc: helper method, builds a max heap from an array of random numbers
@@ -283,7 +279,7 @@ public class sort {
     // Output: applies changes to input arr
     private void heapSortBuildMaxHeap(int[] arr) {
         // Get the last parent node location
-        int root = (int) (Math.ceil(arr.length - 1 / 2)) - 1;
+        int root =  (arr.length / 2) - 1;
 
         // apply heapify to all parent nodes starting from the end.
         for (int i = root; i >= 0; i--) {
@@ -303,24 +299,24 @@ public class sort {
         // Check if right child exists
         if (rightChild < lastNode) {
             // Check if the greatest child is bigger than the root
-            count++;
+            count++; // basic operation where compares left & right child
             int maxChild;
             if (arr[leftChild] >= arr[rightChild]) {
                 maxChild = leftChild;
             } else {
                 maxChild = rightChild;
             }
-                // check if max child is greater than the root
-                count++;
-                if (arr[maxChild] >= arr[root]) {
-                    swap(arr, maxChild, root);
-                    // call heapify on the next substree
-                    heapSortHeapify(arr, maxChild, lastNode);
-                }
+            // check if max child is greater than the root
+            count++; // basic operation where compares max child & root
+            if (arr[maxChild] >= arr[root]) {
+                swap(arr, maxChild, root);
+                // call heapify on the next substree
+                heapSortHeapify(arr, maxChild, lastNode);
+            }
             // Check if left child exists, right child does not exist
         } else if (leftChild < lastNode) {
             // Check if leftchild is greater than root
-            count++;
+            count++; // basic operation where compares left child & root
             if (arr[leftChild] > arr[root]) {
                 swap(arr, leftChild, root);
                 // call heapify on the next substree
@@ -340,19 +336,20 @@ public class sort {
     }
 
     // Desc: Performing Lomuto Partitioning. Helper function for quickSort.
-    // Input:
-    public int lomutoPartition(int arr[], int left, int right) {
+    // Input: an array, left bound of array, right bound of array \
+    // Output: the pivot's final/sorted position
+    private int lomutoPartition(int arr[], int left, int right) {
         int pivot = arr[right]; // choosing last element as pivot
         int i = left - 1;
 
         for (int j = left; j < right; j++) {
-            count++; // counting comparision with the pivot
+            count++; // basic operation is comparing value j vs pivot
             if (arr[j] < pivot) {
                 i++;
                 swap(arr, i, j);
             }
         }
         swap(arr, i + 1, right);
-        return i + 1;
+        return i + 1;   
     }
 }

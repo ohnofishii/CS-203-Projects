@@ -842,7 +842,10 @@
                                     <CheckBox fx:id="chkBoxOverlay" mnemonicParsing="false" text="Combine Graphs">
                                        <VBox.margin>
                                           <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
-                                       </VBox.margin></CheckBox>
+                                       </VBox.margin>
+                                       <tooltip>
+                                          <Tooltip text="To Combine Graphs, switch the algorithm being graphed" />
+                                       </tooltip></CheckBox>
                                     <CheckBox fx:id="chkBoxAsc" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#plotGraph" onMouseClicked="#plotGraph" text="Show Ascending Order">
                                        <VBox.margin>
                                           <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />

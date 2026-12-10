@@ -84,29 +84,59 @@ public class DataRunner {
     // Desc: A function to call to automate running all the test cases
     // Input: The requested array of input sizes to generate data by, the folder to dump the data, the CSV file location to be dumped, a string array of names of sortings or searches
     // Output:
-    public List<DataResults> runAutoSuite(int[] sizes, String inputFolder, String csvPath, List<String> sortNames, List<String> searchNames) throws IOException {
+    public List<DataResults> runAutoSuite(int[] sizes, String inputFolder, String csvPath, 
+            List<String> sortNames, List<String> sortScenarios,
+            List<String> searchNames,List<String> searchScenarios) throws IOException
+    {
         List<DataResults> results = new ArrayList<>(); // an array list to store data results
 
         for (int size : sizes) { // the for-each to apply to all input sized for analysis
-            // Generate and save the 3 datasets for this size
+
+
+            // Generate datasets and save the 3 datasets if used;
             int[] randomArr = DataGenerator.generateRandom(size);
             int[] ascArr = DataGenerator.generateAscending(size);
             int[] descArr = DataGenerator.generateDescending(size);
 
             // dump the generated data into a .txt if input folder exists
             if (inputFolder != null && !inputFolder.isEmpty()) {
-                FileManager.saveArray(randomArr, inputFolder + "/input_random_" + size + ".txt");
-                FileManager.saveArray(ascArr, inputFolder + "/input_ascending_" + size + ".txt");
-                FileManager.saveArray(descArr, inputFolder + "/input_descending_" + size + ".txt");
+                for(String sortScenario : sortScenarios){
+                    switch (sortScenario) {
+                        case "RANDOM":
+                            FileManager.saveArray(randomArr, inputFolder + "/input_random_" + size + ".txt");
+                            break;
+                        case "ACENDING":
+                            FileManager.saveArray(ascArr, inputFolder + "/input_ascending_" + size + ".txt");
+                            break;
+                        case "DECENDING":
+                            FileManager.saveArray(descArr, inputFolder + "/input_descending_" + size + ".txt");
+                            break;
+                        default:
+                            break;
+                    }
+                }
             }
-
+            
             // Test all sorting algorithms on all 3 cases
             sort: { 
                 if( sortNames == null) break sort;
                 for (String sortName : sortNames) {
-                    results.add(runSort(sortName, randomArr, "RANDOM", null));
-                    results.add(runSort(sortName, ascArr, "ASCENDING", null));
-                    results.add(runSort(sortName, descArr, "DESCENDING", null));
+                    for(String scenarioName : sortScenarios){
+                        switch (scenarioName) {
+                            case "RANDOM":
+                                results.add(runSort(sortName, randomArr, "RANDOM", null));
+                                break;
+                            case "ASCENDING":
+                                results.add(runSort(sortName, ascArr, "ASCENDING", null));
+                                break;
+                            case "DESCENDING":
+                                results.add(runSort(sortName, descArr, "DESCENDING", null));
+                                break;
+                            default:
+                                break;
+                        }
+
+                    }
                 }
             }
 
@@ -136,16 +166,41 @@ public class DataRunner {
                     else if( name.equals("Sequential Search (Iterative)") || name.equals("Sequential Search (Recursive)") )
                     {   
                         //run tests for sequential search
-                        results.add(runSearch(name, ascArr, seqBestCaseTarget, "BEST"));
-                        results.add(runSearch(name, ascArr, seqAvgCaseTarget, "AVERAGE"));
-                        results.add(runSearch(name, ascArr, searchWorstCaseTarget, "WORST"));
+                        for(String scenarioName : searchScenarios){
+                            switch (scenarioName) {
+                                case "BEST":
+                                    results.add(runSearch(name, ascArr, seqBestCaseTarget, "BEST"));
+                                    break;
+                                case "AVERAGE":
+                                    results.add(runSearch(name, ascArr, seqAvgCaseTarget, "AVERAGE"));
+                                    break;
+                                case "WORST":
+                                    results.add(runSearch(name, ascArr, searchWorstCaseTarget, "WORST"));
+                                    break;
+                                default:
+                                    break;
+                            }
+                        }
                     }
                     else
-                    {
+                    {   
                         //run tests for binary search
-                        results.add(runSearch(name, ascArr, binaryBestCaseTarget, "BEST"));
-                        results.add(runSearch(name, ascArr, binaryAvgCaseTarget, "AVERAGE"));
-                        results.add(runSearch(name, ascArr, searchWorstCaseTarget, "WORST"));
+                        for(String searchName : searchScenarios){
+                            switch (searchName) {
+                                case "BEST":
+                                    results.add(runSearch(name, ascArr, binaryBestCaseTarget, "BEST"));
+                                    break;
+                                case "AVERAGE":
+                                    results.add(runSearch(name, ascArr, binaryAvgCaseTarget, "AVERAGE"));
+                                    break;
+                                case "WORST":
+                                    results.add(runSearch(name, ascArr, searchWorstCaseTarget, "WORST"));
+                                    break;
+                                default:
+                                    break;
+                            }
+                        }
+
                     }
                 }
             }

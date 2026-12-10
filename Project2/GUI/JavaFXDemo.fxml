@@ -127,7 +127,7 @@
                                                       <Insets />
                                                    </VBox.margin>
                                                 </Label>
-                                                <TextField fx:id="Tab1TextFieldFileName" alignment="CENTER" maxWidth="1.7976931348623157E308" promptText="USER_(file name).txt">
+                                                <TextField fx:id="Tab1TextFieldFileName" alignment="CENTER" maxWidth="1.7976931348623157E308" promptText="file-name.txt">
                                                    <VBox.margin>
                                                       <Insets bottom="5.0" />
                                                    </VBox.margin>
@@ -161,7 +161,7 @@
                                                       <Insets />
                                                    </VBox.margin>
                                                 </Label>
-                                                <TextField fx:id="Tab1TextFieldFileNameCSV" alignment="CENTER" maxWidth="1.7976931348623157E308" promptText="(SORT/SEARCH)_(file name).csv">
+                                                <TextField fx:id="Tab1TextFieldFileNameCSV" alignment="CENTER" maxWidth="1.7976931348623157E308" promptText="file-name_(SELECTION).csv">
                                                    <VBox.margin>
                                                       <Insets bottom="5.0" />
                                                    </VBox.margin>
@@ -209,7 +209,7 @@
                   </AnchorPane>
                </content>
             </Tab>
-            <Tab closable="false" text="Manual Sorting Tests">
+            <Tab fx:id="TabSortInput" closable="false" text="Manual Sorting Tests">
                <content>
                   <AnchorPane minHeight="0.0" minWidth="0.0">
                      <children>
@@ -217,8 +217,9 @@
                            <items>
                               <VBox prefWidth="250.0">
                                  <children>
-                                    <SplitPane dividerPositions="0.5" orientation="VERTICAL">
+                                    <SplitPane dividerPositions="0.5, 0.5" orientation="VERTICAL">
                                        <items>
+                                          <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#importUserInput" text="Import Input (.txt) File" />
                                           <TitledPane text="User Files">
                                              <content>
                                                 <ListView fx:id="Tab2ListViewUserFiles" maxHeight="1.7976931348623157E308" onMouseClicked="#tab2UserFileClick" prefHeight="601.0" prefWidth="343.0" />
@@ -387,8 +388,9 @@
                            <items>
                               <VBox prefWidth="250.0">
                                  <children>
-                                    <SplitPane dividerPositions="0.5" orientation="VERTICAL">
+                                    <SplitPane dividerPositions="0.5, 0.5" orientation="VERTICAL">
                                        <items>
+                                          <Button fx:id="TabSearchImport" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#importSortedFile" text="Import Sorted Input (.txt) File" />
                                           <TitledPane text="User Output/Sorted Files">
                                              <content>
                                                 <ListView fx:id="TabSearchListViewUserFiles" maxHeight="1.7976931348623157E308" onMouseClicked="#searchTabUserFileClick" prefHeight="601.0" prefWidth="343.0" />

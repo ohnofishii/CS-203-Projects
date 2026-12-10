@@ -28,8 +28,12 @@ import javafx.scene.control.SpinnerValueFactory;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
+import javafx.stage.FileChooser;
+import javafx.stage.Window;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.ToggleButton;
+import javafx.scene.Node;
+import javafx.scene.control.Alert;
 
 // javaFX plotting out a graph
 import javafx.scene.chart.XYChart;
@@ -315,6 +319,13 @@ public class MainController {
     @FXML
     private CheckBox chkBoxOverlay;
 
+    @FXML
+    private Button tabSearchInput;
+
+    @FXML
+    private Button tabSortInput;
+
+
     // on action functions to use for updating the list view to autofill text box
     @FXML
     private void tab2UserFileClick() {
@@ -355,6 +366,17 @@ public class MainController {
     @FXML
     private void Tab4ListViewUserOutputClick() {
         copyFileContents(Tab4ListViewUserOutput, tab4TextArea, SORTED_FILES_DIR);
+    }
+
+    @FXML
+    private void importUserInput(ActionEvent event) {
+        importInputFile(event, USER_FILES_DIR);
+    }
+
+    // Search Tab Import Button -> saves ONLY to data/sorted_files
+    @FXML
+    private void importSortedFile(ActionEvent event) {
+        importInputFile(event, SORTED_FILES_DIR);
     }
 
     // Desc: in file tab, deletes a selected file
@@ -1000,6 +1022,63 @@ public class MainController {
         } catch (IOException e) {
             statusLabel.setText("Status: Error reading CSV: " + e.getMessage());
         }
+    }
+
+    // Desc: Open File Explorer so user can put their own .txt input. This will validate their input to determine if it is good to use.
+    // This will copy their inputted file to avoid overwriting existing files.
+    // Input: A user clicking the import button in the GUI
+    // Output: Copes the valid .txt file into the user files
+    private void importInputFile(ActionEvent event, String folderPath) {
+        FileChooser fc = new FileChooser();
+        fc.setTitle("Import Input File (.txt)");
+        // filter the user's selection to only show .txt files
+        fc.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text Files (*.txt)", "*.txt"));
+
+        // Step 1: Opening File Explorer
+        Window window = ((Node) event.getSource()).getScene().getWindow();
+        File selectedFile = fc.showOpenDialog(window);
+
+        // User did not select file; stop
+        if (selectedFile == null) { return; }
+
+        // Step 2: Validate the provided file 
+        if (!FileManager.validImportedFile(selectedFile)) {
+            showError("Invalid File", "File must be a non-empty .txt file with one integer per line."); // telling user why it did not accept
+            statusLabel.setText("Status: Import rejected.");
+            return; // stopping before copying anything
+        }
+
+        // Step 3: copy the given file into user files
+        try {
+            Path targetDir = Path.of(folderPath);
+            Files.createDirectories(targetDir); // create the targetted directory if it does not exist yet
+            Path dest = targetDir.resolve(selectedFile.getName()); // combine folder path with given file
+
+            // checking if there is a duplicate file name in the target directory
+            if (Files.exists(dest)) {
+                showError("File Already Exists", "\"" + selectedFile.getName() + "\" already exists"); // warn user about dupe files
+                statusLabel.setText("Status: Import rejected due to file already existing.");
+                return;
+            }
+
+            Files.copy(selectedFile.toPath(), dest);
+            refreshFileLists(); // updating the list view
+            statusLabel.setText("Status: Imported " + selectedFile.getName());
+        } catch (IOException e) {
+            showError("Import Failed", "Could not copy file: " + e.getMessage());
+            statusLabel.setText("Status: Import failed.");
+        }
+    }
+
+    // Desc: Displays a blocking popup error dialog to the user
+    // Input: The window's title, the error message to explain to user
+    // Output: A JavaFX alert window about the given parameters
+    private void showError(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR); // creating a JavaFX error popup that will be red
+        alert.setTitle(title); 
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait(); // display pop up and wait until user acknowledges it
     }
 
     // Desc: a helper function that refresh the list view of all files on the side

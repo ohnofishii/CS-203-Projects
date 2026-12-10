@@ -59,7 +59,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Project2.GUI.MainController">
+<VBox xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Project2.GUI.MainController">
    <children>
       <TabPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1000.0" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
         <tabs>
@@ -331,12 +331,12 @@
                                                                   <Tooltip text="Random Uses The User File" />
                                                                </tooltip>
                                                             </CheckBox>
-                                                            <CheckBox fx:id="tab2CheckBoxAcending" layoutX="20.0" layoutY="20.0" mnemonicParsing="false" text="Acending">
+                                                            <CheckBox fx:id="tab2CheckBoxAcending" layoutX="20.0" layoutY="20.0" mnemonicParsing="false" text="Ascending">
                                                                <VBox.margin>
                                                                   <Insets bottom="5.0" top="5.0" />
                                                                </VBox.margin>
                                                             </CheckBox>
-                                                            <CheckBox fx:id="tab2CheckBoxDecending" layoutX="20.0" layoutY="37.0" mnemonicParsing="false" text="Decending">
+                                                            <CheckBox fx:id="tab2CheckBoxDecending" layoutX="20.0" layoutY="37.0" mnemonicParsing="false" text="Descending">
                                                                <VBox.margin>
                                                                   <Insets top="5.0" />
                                                                </VBox.margin>
@@ -479,38 +479,6 @@
                                                    <VBox.margin>
                                                       <Insets bottom="5.0" top="5.0" />
                                                    </VBox.margin>
-                                                </TitledPane>
-                                                <TitledPane expanded="false" text="Scenarios">
-                                                   <content>
-                                                      <VBox>
-                                                         <children>
-                                                            <CheckBox fx:id="tabSearchCheckBoxAverage" mnemonicParsing="false" selected="true" text="Average Case">
-                                                               <VBox.margin>
-                                                                  <Insets bottom="5.0" />
-                                                               </VBox.margin>
-                                                               <tooltip>
-                                                                  <Tooltip text="Average Uses The User File" />
-                                                               </tooltip>
-                                                            </CheckBox>
-                                                            <CheckBox fx:id="tabSearchCheckBoxWorst" layoutX="20.0" layoutY="20.0" mnemonicParsing="false" text="Worst Case">
-                                                               <VBox.margin>
-                                                                  <Insets bottom="5.0" top="5.0" />
-                                                               </VBox.margin>
-                                                            </CheckBox>
-                                                            <CheckBox fx:id="tabSearchCheckBoxBest" layoutX="20.0" layoutY="37.0" mnemonicParsing="false" text="Best Case">
-                                                               <VBox.margin>
-                                                                  <Insets top="5.0" />
-                                                               </VBox.margin>
-                                                            </CheckBox>
-                                                         </children>
-                                                      </VBox>
-                                                   </content>
-                                                   <VBox.margin>
-                                                      <Insets bottom="5.0" top="5.0" />
-                                                   </VBox.margin>
-                                                   <tooltip>
-                                                      <Tooltip text="Average Uses The User File" />
-                                                   </tooltip>
                                                 </TitledPane>
                                                 <Button fx:id="TabSearchButtonAction" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#testFileButtonSearch" text="Test File">
                                                    <VBox.margin>
@@ -670,12 +638,12 @@
                                                                         <Insets bottom="5.0" />
                                                                      </VBox.margin>
                                                                   </CheckBox>
-                                                                  <CheckBox fx:id="tab3CheckBoxAcending" layoutX="20.0" layoutY="20.0" mnemonicParsing="false" text="Acending">
+                                                                  <CheckBox fx:id="tab3CheckBoxAcending" layoutX="20.0" layoutY="20.0" mnemonicParsing="false" text="Ascending">
                                                                      <VBox.margin>
                                                                         <Insets bottom="5.0" top="5.0" />
                                                                      </VBox.margin>
                                                                   </CheckBox>
-                                                                  <CheckBox fx:id="tab3CheckBoxDecending" layoutX="20.0" layoutY="37.0" mnemonicParsing="false" text="Decending">
+                                                                  <CheckBox fx:id="tab3CheckBoxDecending" layoutX="20.0" layoutY="37.0" mnemonicParsing="false" text="Descending">
                                                                      <VBox.margin>
                                                                         <Insets top="5.0" />
                                                                      </VBox.margin>
@@ -860,32 +828,23 @@
                                     <ToggleButton fx:id="TabGraphsToggle" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#TabGraphsToggleAction" text="Showing: Basic Operation">
                                        <VBox.margin>
                                           <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
-                                       </VBox.margin>
-                                       <padding>
-                                          <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-                                       </padding></ToggleButton>
-                                    <CheckBox fx:id="chkBoxOverlay" mnemonicParsing="false" text="Combine Graphs" />
+                                       </VBox.margin></ToggleButton>
+                                    <CheckBox fx:id="chkBoxOverlay" mnemonicParsing="false" text="Combine Graphs">
+                                       <VBox.margin>
+                                          <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
+                                       </VBox.margin></CheckBox>
                                     <CheckBox fx:id="chkBoxAsc" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#plotGraph" onMouseClicked="#plotGraph" text="Show Ascending Order">
                                        <VBox.margin>
-                                          <Insets top="5.0" />
-                                       </VBox.margin>
-                                       <padding>
                                           <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
-                                       </padding></CheckBox>
+                                       </VBox.margin></CheckBox>
                                     <CheckBox fx:id="chkBoxRand" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#plotGraph" onMouseClicked="#plotGraph" text="Show Random Order">
                                        <VBox.margin>
-                                          <Insets top="5.0" />
-                                       </VBox.margin>
-                                       <padding>
                                           <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
-                                       </padding></CheckBox>
+                                       </VBox.margin></CheckBox>
                                     <CheckBox fx:id="chkBoxDesc" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#plotGraph" onMouseClicked="#plotGraph" text="Show Descending Order">
                                        <VBox.margin>
-                                          <Insets top="5.0" />
-                                       </VBox.margin>
-                                       <padding>
                                           <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
-                                       </padding></CheckBox>
+                                       </VBox.margin></CheckBox>
                                     <ComboBox fx:id="ComboBoxAlgo" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" promptText="Set Algorithm">
                                        <VBox.margin>
                                           <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />

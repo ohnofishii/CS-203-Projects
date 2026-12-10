@@ -105,10 +105,10 @@ public class DataRunner {
                         case "RANDOM":
                             FileManager.saveArray(randomArr, inputFolder + "/input_random_" + size + ".txt");
                             break;
-                        case "ACENDING":
+                        case "ASCENDING":
                             FileManager.saveArray(ascArr, inputFolder + "/input_ascending_" + size + ".txt");
                             break;
-                        case "DECENDING":
+                        case "DESCENDING":
                             FileManager.saveArray(descArr, inputFolder + "/input_descending_" + size + ".txt");
                             break;
                         default:

@@ -43,6 +43,7 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class MainController {
 
@@ -64,7 +65,6 @@ public class MainController {
     private CheckBox[] tab2CheckBoxesSort;
     private CheckBox[] tab2CheckBoxesScenarios;
     private CheckBox[] tabSearchCheckBoxesSearch;
-    private CheckBox[] tabSearchCheckBoxesScenarios;
     private CheckBox[] tab3CheckBoxesSort;
     private CheckBox[] tab3CheckBoxesSortScenarios;
     private CheckBox[] tab3CheckBoxesSearch;
@@ -274,15 +274,6 @@ public class MainController {
 
     @FXML
     private CheckBox TabSearchCheckBoxSequentialRec;
-
-    @FXML
-    private CheckBox tabSearchCheckBoxAverage;
-
-    @FXML
-    private CheckBox tabSearchCheckBoxWorst;
-
-    @FXML
-    private CheckBox tabSearchCheckBoxBest;
 
     @FXML
     private ListView<String> TabSearchListViewCSVFiles;
@@ -532,12 +523,6 @@ public class MainController {
             TabSearchCheckBoxBinaryRec
         };
 
-        tabSearchCheckBoxesScenarios  = new CheckBox[]
-        {
-            tabSearchCheckBoxAverage,
-            tabSearchCheckBoxWorst,
-            tabSearchCheckBoxBest
-        };
 
         tab3CheckBoxesSort = new CheckBox[]
         {
@@ -581,6 +566,7 @@ public class MainController {
     // Desc: uses a test file, outputs data to a csv, and exports the sorted file to the sorted file folder
     @FXML
     private void testUserFile() {
+
         //get names of files
         String fileName = Tab2TextFieldFileName.getText().trim();
         String csvName = Tab2TextFieldFileNameCSV.getText().trim();
@@ -617,10 +603,15 @@ public class MainController {
         try {
             // load the data from file into an array
             int[] data = FileManager.loadArray(USER_FILES_DIR + "/" + fileName);
-            
+            //generate ascending and descending for scenarios
+            int[] ascArr = DataGenerator.generateAscending(data.length);
+            int[] descArr = DataGenerator.generateDescending(data.length);
+
             List<DataResults> results = new ArrayList<>();  
             List<String> outputFileNames = new ArrayList<>();
             //run each algorithm with the data and add the result to a list
+
+
             for (String algo : selectedSorts) {
                 //set the output Directory
                 String outputDir =
@@ -628,9 +619,21 @@ public class MainController {
                         "_"+ algo + ".txt";
 
                 //add run sort to the result to list
-                for(String scenarios : selectedScenarios){
-                    String s = scenarios.toUpperCase();
-                    results.add( runner.runSort(algo, data, s, SORTED_FILES_DIR + "/" +  outputDir ) );
+                for (String scenarioName : selectedScenarios) {
+                    switch (scenarioName) {
+                        case "RANDOM":
+                            results.add(runner.runSort(algo, data, "RANDOM", SORTED_FILES_DIR + "/" +  outputDir + "_RANDOM"));
+                            break;
+                        case "ASCENDING":
+                            results.add(runner.runSort(algo, ascArr, "ASCENDING", SORTED_FILES_DIR + "/" +  outputDir + "_ASCENDING"));
+                            break;
+                        case "DESCENDING":
+                            results.add(runner.runSort(algo, descArr, "DESCENDING", SORTED_FILES_DIR + "/" +  outputDir + "_DESCENDING"));
+                            break;
+                        default:
+                            break;
+                    }
+
                 }
 
                 //save the names of output dir for user to see in text area
@@ -688,7 +691,6 @@ public class MainController {
             return; }
 
 
-
         //get selected searching algorithms
         List<String> selectedSearch = new ArrayList<>();
             for( CheckBox checkBox: tabSearchCheckBoxesSearch )
@@ -697,27 +699,14 @@ public class MainController {
                     selectedSearch.add(checkBox.getText());
             }
 
-        //Get the selected Scenarios
-        List<String> selectedScenarios = new ArrayList<>();
-        for( CheckBox checkBox: tabSearchCheckBoxesScenarios)
-        {
-            if ( checkBox.isSelected() )
-                //substring to remove ..case from end of scenario name
-                selectedScenarios.add(checkBox.getText().substring(0, checkBox.getText().length() - 5).toUpperCase());
-        }
 
         //Check if none is selected
         if (selectedSearch.isEmpty()) {
             statusLabel.setText("Status: Check at least one algorithm.");
             return;
         }
-        if (selectedScenarios.isEmpty()){
-            statusLabel.setText("Status: Check at least one Scenarios.");
-            return;
-        }
 
-
-        try {
+        try {   
             // load the data from file into an array
             int[] data = FileManager.loadArray(SORTED_FILES_DIR + "/" + fileName);
 
@@ -729,9 +718,7 @@ public class MainController {
             //run each algorithm with the data and add the results to a a list
             List<DataResults> results = new ArrayList<>();
             for (String algo : selectedSearch) {
-                for(String scenario : selectedScenarios ){
-                    results.add( runner.runSearch(algo, data, TabSearchSpinnerTarget.getValue(), scenario) );
-                } 
+                results.add( runner.runSearch(algo, data, TabSearchSpinnerTarget.getValue(), "AVERAGE") );
             }
 
             //append the data to a csvFile
@@ -821,7 +808,7 @@ public class MainController {
             }
             progressBar.setProgress(0.2);
 
-            //get the results when running the algorithms
+            //get the results for the algorithms
             //# runAutoSuite appends results to csvFile, also creates input files.
             List<DataResults> results = runner.runAutoSuite(sizes, "data/inputs/", CSV_FILES_DIR + "/" + fileName, selectedSorts, selectedSortScenarios, selectedSearch, selectedSearchScenarios );
             progressBar.setProgress(0.9);

@@ -47,9 +47,14 @@ import java.util.List;
 public class MainController {
 
     private DataRunner runner = new DataRunner();
+    // directories to call upon
     private final String USER_FILES_DIR = "data/user_files";
     private final String CSV_FILES_DIR = "data/CSV_files";
     private final String SORTED_FILES_DIR = "data/sorted_files";
+    //private final String INPUT_FILES_DIR = "data/inputs";
+
+    
+    // array list of all algorithms 
     private final List<String> SORT = List.of("Selection Sort", "Bubble Sort", "Optimized Bubble Sort",
             "Insertion Sort", "Merge Sort", "Quick Sort", "Heap Sort");
     private final List<String> SEARCH = List.of("Sequential Search (Iterative)", "Sequential Search (Recursive)",
@@ -309,6 +314,7 @@ public class MainController {
         refreshFileLists();
     }
 
+    // function to initialize anything that is required when booting up the GUI 
     @FXML
     public void initialize() {
         // Set up Tab 1 Spinners (min, max, initialValue, step)
@@ -340,7 +346,7 @@ public class MainController {
         ComboBoxAlgo.setOnAction(event -> plotGraph());
 
         // Graph stuff
-        // Populate the algorithm dropdown and pick a default
+        // Populate the algorithm dropdown 
         ComboBoxAlgo.getItems().addAll(
                 "Insertion Sort",
                 "Selection Sort",
@@ -355,15 +361,12 @@ public class MainController {
                 "Binary Search (Recursive)",
                 "All Sorting Algorithms",
                 "All Searching Algorithms");
-        ComboBoxAlgo.getSelectionModel().selectFirst();
+        ComboBoxAlgo.getSelectionModel().selectFirst(); // choosing the 1st algo by default
 
         // start with all 3 cases checked so the graph shows immediately
         chkBoxAsc.setSelected(true);
         chkBoxRand.setSelected(true);
         chkBoxDesc.setSelected(true);
-
-        // Prevent lag when toggling between Time and Basic Operations
-        TabGraphLineChart.setAnimated(false);
 
         // create lists for checkboxes
         tab2CheckBoxes = new CheckBox[] {
@@ -392,6 +395,7 @@ public class MainController {
         };
 
         refreshFileLists(); // update the list view to show current files when booting up the GUI
+
         statusLabel.setText("Status: Ready"); // indicate that GUI is ready to be used
     }
 
@@ -662,6 +666,18 @@ public class MainController {
             return;
         }
 
+        // Change the check box names to better reflect what best fits the scenario.
+        // If the user selects a search algo, show the searching text 
+        if (selectedAlgo.toLowerCase().contains("search")) {
+            chkBoxAsc.setText("Show Best Case");
+            chkBoxRand.setText("Show Average Case");
+            chkBoxDesc.setText("Show Worst Case");
+        } else { // go back to the sorting text
+            chkBoxAsc.setText("Show Ascending Order");
+            chkBoxRand.setText("Show Random Order");
+            chkBoxDesc.setText("Show Descending Order");
+        }
+
         List<String> cases = new ArrayList<>();
 
         if (chkBoxAsc.isSelected()) {
@@ -822,12 +838,6 @@ public class MainController {
             List<String> caseTypes, boolean showTime, boolean clearGraph) throws IOException {
         if (clearGraph) {
             graph.getData().clear();
-        }
-
-        if (showTime) {
-            graph.getYAxis().setLabel("Time (ms)");
-        } else {
-            graph.getYAxis().setLabel("Basic Operations");
         }
 
         List<XYChart.Series<Number, Number>> legendList = new ArrayList<>();

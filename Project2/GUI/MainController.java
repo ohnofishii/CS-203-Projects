@@ -64,10 +64,15 @@ public class MainController {
     private final List<String> SEARCH = List.of("Sequential Search (Iterative)", "Sequential Search (Recursive)",
             "Binary Search (Iterative)", "Binary Search (Recursive)");
 
-    // create a array for checkboxes, initialized in the initializer
-    private CheckBox[] tab2CheckBoxes;
-    private CheckBox[] tabSearchCheckBoxes;
-    private CheckBox[] tab3CheckBoxes;
+    //create a array for checkboxes, initialized in the initializer
+    private CheckBox[] tab2CheckBoxesSort;
+    private CheckBox[] tab2CheckBoxesScenarios;
+    private CheckBox[] tabSearchCheckBoxesSearch;
+    private CheckBox[] tabSearchCheckBoxesScenarios;
+    private CheckBox[] tab3CheckBoxesSort;
+    private CheckBox[] tab3CheckBoxesSortScenarios;
+    private CheckBox[] tab3CheckBoxesSearch;
+    private CheckBox[] tab3CheckBoxesSearchScenarios;
 
     // variable used for tab4-files tab for delete button
     private Path selectedFileDir = null;
@@ -105,6 +110,9 @@ public class MainController {
     @FXML
     private Button Tab2ButtonAction;
 
+    @FXML 
+    private CheckBox tab2SelAll;
+
     @FXML
     private CheckBox Tab2CheckBoxBubble;
 
@@ -127,6 +135,15 @@ public class MainController {
     private CheckBox Tab2CheckBoxSelection;
 
     @FXML
+    private CheckBox tab2CheckBoxRandom;
+
+    @FXML
+    private CheckBox tab2CheckBoxAcending;
+
+    @FXML
+    private CheckBox tab2CheckBoxDecending;
+
+    @FXML
     private ListView<String> Tab2ListViewCSVFiles;
 
     @FXML
@@ -143,6 +160,12 @@ public class MainController {
 
     @FXML
     private Button Tab3ButtonAction;
+
+    @FXML 
+    private CheckBox tab3SortSelAll;
+
+    @FXML 
+    private CheckBox tab3SearchSelAll;
 
     @FXML
     private CheckBox Tab3CheckBoxBubble;
@@ -166,6 +189,36 @@ public class MainController {
     private CheckBox Tab3CheckBoxSelection;
 
     @FXML
+    private CheckBox tab3CheckBoxRandom;
+
+    @FXML
+    private CheckBox tab3CheckBoxAcending;
+
+    @FXML
+    private CheckBox tab3CheckBoxDecending;
+
+    @FXML
+    private CheckBox Tab3CheckBoxSequential;
+
+    @FXML
+    private CheckBox Tab3CheckBoxSequentialRec;
+
+    @FXML
+    private CheckBox Tab3CheckBoxBinary;
+
+    @FXML
+    private CheckBox Tab3CheckBoxBinaryRec;
+
+    @FXML
+    private CheckBox tab3CheckBoxAverage;
+
+    @FXML
+    private CheckBox tab3CheckBoxWorst;
+
+    @FXML
+    private CheckBox tab3CheckBoxBest;
+
+    @FXML
     private ListView<String> Tab3ListViewCSVFiles;
 
     @FXML
@@ -185,6 +238,7 @@ public class MainController {
 
     @FXML
     private TextField Tab3TextFieldFileNameCSV;
+
 
     @FXML
     private ListView<String> Tab4ListViewCSVFiles;
@@ -210,6 +264,9 @@ public class MainController {
     @FXML
     private Button TabSearchButtonAction;
 
+    @FXML 
+    private CheckBox tabSearchSelAll;
+
     @FXML
     private CheckBox TabSearchCheckBoxBinary;
 
@@ -221,6 +278,15 @@ public class MainController {
 
     @FXML
     private CheckBox TabSearchCheckBoxSequentialRec;
+
+    @FXML
+    private CheckBox tabSearchCheckBoxAverage;
+
+    @FXML
+    private CheckBox tabSearchCheckBoxWorst;
+
+    @FXML
+    private CheckBox tabSearchCheckBoxBest;
 
     @FXML
     private ListView<String> TabSearchListViewCSVFiles;
@@ -335,6 +401,73 @@ public class MainController {
         // refresh lists
         refreshFileLists();
     }
+    
+    @FXML
+    private void tab2SelAllAction(){
+        if(tab2SelAll.isSelected())
+            for(CheckBox checkBox : tab2CheckBoxesSort)
+            {
+                checkBox.setSelected(true);
+            }
+        else
+        {
+            for(CheckBox checkBox : tab2CheckBoxesSort)
+            {
+                checkBox.setSelected(false);
+            }
+        }
+    };
+
+    @FXML
+    private void tabSearchSelAllAction()
+    {
+        if(tabSearchSelAll.isSelected())
+            for(CheckBox checkBox : tabSearchCheckBoxesSearch)
+            {
+                checkBox.setSelected(true);
+            }
+        else
+        {
+            for(CheckBox checkBox : tabSearchCheckBoxesSearch)
+            {
+                checkBox.setSelected(false);
+            }
+        }
+    };
+
+    @FXML
+    private void tab3SortSelAllAction()
+    {
+        if(tab3SortSelAll.isSelected())
+            for(CheckBox checkBox : tab3CheckBoxesSort)
+            {
+                checkBox.setSelected(true);
+            }
+        else
+        {
+            for(CheckBox checkBox : tab3CheckBoxesSort)
+            {
+                checkBox.setSelected(false);
+            }
+        }
+    };
+    
+    @FXML
+    private void tab3SearchSelAllAction()
+    {
+        if(tab3SearchSelAll.isSelected())
+            for(CheckBox checkBox : tab3CheckBoxesSearch)
+            {
+                checkBox.setSelected(true);
+            }
+        else
+        {
+            for(CheckBox checkBox : tab3CheckBoxesSearch)
+            {
+                checkBox.setSelected(false);
+            }
+        }
+    };
 
     // function to initialize anything that is required when booting up the GUI 
     @FXML
@@ -390,30 +523,75 @@ public class MainController {
         chkBoxRand.setSelected(true);
         chkBoxDesc.setSelected(true);
 
-        // create lists for checkboxes
-        tab2CheckBoxes = new CheckBox[] {
-                Tab2CheckBoxInsertion,
-                Tab2CheckBoxSelection,
-                Tab2CheckBoxBubble,
-                Tab2CheckBoxOptimizedBubble,
-                Tab2CheckBoxMerge,
-                Tab2CheckBoxQuick,
-                Tab2CheckBoxHeap,
+        // Prevent lag when toggling between Time and Basic Operations
+        TabGraphLineChart.setAnimated(false);
+
+        //create lists for checkboxes
+        tab2CheckBoxesSort = new CheckBox[]
+        {
+            Tab2CheckBoxInsertion,
+            Tab2CheckBoxSelection,
+            Tab2CheckBoxBubble,
+            Tab2CheckBoxOptimizedBubble,
+            Tab2CheckBoxMerge,
+            Tab2CheckBoxQuick,
+            Tab2CheckBoxHeap
         };
-        tabSearchCheckBoxes = new CheckBox[] {
-                TabSearchCheckBoxSequential,
-                TabSearchCheckBoxSequentialRec,
-                TabSearchCheckBoxBinary,
-                TabSearchCheckBoxBinaryRec
+        
+
+        tab2CheckBoxesScenarios = new CheckBox[]
+        {
+            tab2CheckBoxRandom,
+            tab2CheckBoxAcending,
+            tab2CheckBoxDecending
         };
-        tab3CheckBoxes = new CheckBox[] {
-                Tab3CheckBoxInsertion,
-                Tab3CheckBoxSelection,
-                Tab3CheckBoxBubble,
-                Tab3CheckBoxOptimizedBubble,
-                Tab3CheckBoxMerge,
-                Tab3CheckBoxQuick,
-                Tab3CheckBoxHeap,
+                
+        tabSearchCheckBoxesSearch = new CheckBox[]
+        { 
+            TabSearchCheckBoxSequential,
+            TabSearchCheckBoxSequentialRec,
+            TabSearchCheckBoxBinary,
+            TabSearchCheckBoxBinaryRec
+        };
+
+        tabSearchCheckBoxesScenarios  = new CheckBox[]
+        {
+            tabSearchCheckBoxAverage,
+            tabSearchCheckBoxWorst,
+            tabSearchCheckBoxBest
+        };
+
+        tab3CheckBoxesSort = new CheckBox[]
+        {
+            Tab3CheckBoxInsertion,
+            Tab3CheckBoxSelection,
+            Tab3CheckBoxBubble,
+            Tab3CheckBoxOptimizedBubble,
+            Tab3CheckBoxMerge,
+            Tab3CheckBoxQuick,
+            Tab3CheckBoxHeap,
+        };
+
+        tab3CheckBoxesSortScenarios = new CheckBox[]
+        {
+            tab3CheckBoxRandom,
+            tab3CheckBoxAcending,
+            tab3CheckBoxDecending
+        };
+
+        tab3CheckBoxesSearch = new CheckBox[]
+        {
+            Tab3CheckBoxSequential,
+            Tab3CheckBoxSequentialRec,
+            Tab3CheckBoxBinary,
+            Tab3CheckBoxBinaryRec
+        };
+
+        tab3CheckBoxesSearchScenarios = new CheckBox[]
+        {
+            tab3CheckBoxAverage,
+            tab3CheckBoxWorst,
+            tab3CheckBoxBest
         };
 
         refreshFileLists(); // update the list view to show current files when booting up the GUI
@@ -421,42 +599,174 @@ public class MainController {
         statusLabel.setText("Status: Ready"); // indicate that GUI is ready to be used
     }
 
-    // tab search
-    // Run a search test on a sorted file
+    // Tab 2: using a test file
+    // Desc: uses a test file, outputs data to a csv, and exports the sorted file to the sorted file folder
     @FXML
-    void testFileButtonSearch() {
-        // get file name from user input
-        String fileName = TabSearchTextFieldFileName.getText().trim();
+    private void testUserFile() {
+        //get names of files
+        String fileName = Tab2TextFieldFileName.getText().trim();
+        String csvName = Tab2TextFieldFileNameCSV.getText().trim();
+
+        //Check if text names are empty
         if (fileName.isEmpty()) {
             statusLabel.setText("Status: Select or enter a file name.");
-            return;
+            return; }
+        if (csvName.isEmpty()) {
+            statusLabel.setText("Status: Select or enter a CSV file name.");
+            return; }
+        
+        //Get the selected sorting algorithms from checkboxes
+        List<String> selectedSorts = new ArrayList<>();
+        for( CheckBox checkBox: tab2CheckBoxesSort )
+        {
+            if ( checkBox.isSelected() )
+                selectedSorts.add(checkBox.getText());
+        }
+        
+        //Get the selected Scenarios
+        List<String> selectedScenarios = new ArrayList<>();
+        for( CheckBox checkBox: tab2CheckBoxesScenarios)
+        {
+            if ( checkBox.isSelected() )
+                selectedScenarios.add(checkBox.getText().toUpperCase());
+        }
+        
+        //Check if none is selected
+        if (selectedSorts.isEmpty()) return;
+        if(selectedScenarios.isEmpty()) return;
+
+        //Collect the data using input and output, using both the file and csv
+        try {
+            // load the data from file into an array
+            int[] data = FileManager.loadArray(USER_FILES_DIR + "/" + fileName);
+            
+            List<DataResults> results = new ArrayList<>();  
+            List<String> outputFileNames = new ArrayList<>();
+            //run each algorithm with the data and add the result to a list
+            for (String algo : selectedSorts) {
+                //set the output Directory
+                String outputDir =
+                        fileName.substring(0, fileName.length() - 4) +
+                        "_"+ algo + ".txt";
+
+                //add run sort to the result to list
+                for(String scenarios : selectedScenarios){
+                    String s = scenarios.toUpperCase();
+                    results.add( runner.runSort(algo, data, s, SORTED_FILES_DIR + "/" +  outputDir ) );
+                }
+
+                //save the names of output dir for user to see in text area
+                outputFileNames.add( outputDir );
+            }
+
+            //append the data to a csvFile
+            FileManager.saveCsv(results, CSV_FILES_DIR + "/" + csvName);
+
+            //create output for text area for user
+            StringBuilder output = new StringBuilder();
+            output.append("Results for ").append(fileName).append(" (n = ").append(data.length).append(")\n");
+            output.append("Outputed to:\n");
+            for(String name :outputFileNames){
+                output.append(name + "\n");
+            }
+
+            output.append("------------------------------------------------------------\n");
+
+            //add data to output to text area for user
+            for (DataResults res : results) {
+                output.append(res.toCsvRow()).append("\n");
+            }
+
+            //set the text for text area to output
+            Tab2TextAreaFileViewer.setText(output.toString());
+
+            refreshFileLists();
+
+            progressBar.setProgress(1.0);
+            statusLabel.setText("Status: Tests complete.");
+
+        } catch (IOException e) {
+            statusLabel.setText("Status: Could not load file - " + e.getMessage());
+            e.printStackTrace();
         }
 
-        // get selected searching algorithms
+        
+    }
+
+    //tab search
+    //Desc, Run a search test on a sorted file
+    @FXML
+    void testFileButtonSearch() {
+        //get file name from user input
+        String fileName = TabSearchTextFieldFileName.getText().trim();
+        String csvName = TabSearchTextFieldFileNameCSV.getText().trim();
+
+        //Check if names are empty
+        if (fileName.isEmpty()) {
+            statusLabel.setText("Status: Select or enter a file name.");
+            return; }
+        if (csvName.isEmpty()) {
+            statusLabel.setText("Status: Select or enter a CSV file name.");
+            return; }
+
+
+
+        //get selected searching algorithms
         List<String> selectedSearch = new ArrayList<>();
-        for (CheckBox checkBox : tabSearchCheckBoxes) {
-            if (checkBox.isSelected())
-                selectedSearch.add(checkBox.getText());
+            for( CheckBox checkBox: tabSearchCheckBoxesSearch )
+            {
+                if ( checkBox.isSelected() )
+                    selectedSearch.add(checkBox.getText());
+            }
+
+        //Get the selected Scenarios
+        List<String> selectedScenarios = new ArrayList<>();
+        for( CheckBox checkBox: tabSearchCheckBoxesScenarios)
+        {
+            if ( checkBox.isSelected() )
+                //substring to remove ..case from end of scenario name
+                selectedScenarios.add(checkBox.getText().substring(0, checkBox.getText().length() - 5).toUpperCase());
         }
 
+        //Check if none is selected
         if (selectedSearch.isEmpty()) {
             statusLabel.setText("Status: Check at least one algorithm.");
             return;
         }
+        if (selectedScenarios.isEmpty()){
+            statusLabel.setText("Status: Check at least one Scenarios.");
+            return;
+        }
+
 
         try {
+            // load the data from file into an array
             int[] data = FileManager.loadArray(SORTED_FILES_DIR + "/" + fileName);
+
+            //create output for text area for user
             StringBuilder output = new StringBuilder();
             output.append("Results for ").append(fileName).append(" (n = ").append(data.length).append(")\n");
             output.append("------------------------------------------------------------\n");
 
+            //run each algorithm with the data and add the results to a a list
+            List<DataResults> results = new ArrayList<>();
             for (String algo : selectedSearch) {
-                DataResults res = runner.runSearch(algo, data, TabSearchSpinnerTarget.getValue(), null);
-                output.append(String.format("%-22s | Comparisons: %-10d | Time: %.4f ms\n",
-                        res.getAlgorithmName(), res.getComparisons(), res.getmilliSec()));
+                for(String scenario : selectedScenarios ){
+                    results.add( runner.runSearch(algo, data, TabSearchSpinnerTarget.getValue(), scenario) );
+                } 
             }
 
+            //append the data to a csvFile
+            FileManager.saveCsv(results, CSV_FILES_DIR + "/" + csvName);
+
+            //add data to output to text area for user
+            for (DataResults res : results) {
+                output.append(res.toCsvRow()).append("\n");
+            }
+
+            //set the text for text area to output
             TabSearchTextAreaFileViewer.setText(output.toString());
+
             progressBar.setProgress(1.0);
             statusLabel.setText("Status: Tests complete.");
         } catch (IOException e) {
@@ -464,52 +774,8 @@ public class MainController {
             e.printStackTrace();
         }
 
-        // TODO: add output to csvFile
     }
 
-    // Tab 2: using a test file
-    @FXML
-    private void testUserFile() {
-        String fileName = Tab2TextFieldFileName.getText().trim();
-        String csvName = Tab2TextFieldFileNameCSV.getText().trim();
-        if (fileName.isEmpty()) {
-            statusLabel.setText("Status: Select or enter a file name.");
-            return;
-        }
-
-        List<String> selectedSorts = new ArrayList<>();
-        for (CheckBox checkBox : tab2CheckBoxes) {
-            if (checkBox.isSelected())
-                selectedSorts.add(checkBox.getText());
-        }
-
-        if (selectedSorts.isEmpty()) {
-            statusLabel.setText("Status: Check at least one algorithm.");
-            return;
-        }
-
-        try {
-            int[] data = FileManager.loadArray(USER_FILES_DIR + "/" + fileName);
-            StringBuilder output = new StringBuilder();
-            output.append("Results for ").append(fileName).append(" (n = ").append(data.length).append(")\n");
-            output.append("------------------------------------------------------------\n");
-
-            for (String algo : selectedSorts) {
-                DataResults res = runner.runSort(algo, data, "USER_FILE", null);
-                output.append(String.format("%-22s | Comparisons: %-10d | Time: %.4f ms\n",
-                        res.getAlgorithmName(), res.getComparisons(), res.getmilliSec()));
-            }
-
-            Tab2TextAreaFileViewer.setText(output.toString());
-            progressBar.setProgress(1.0);
-            statusLabel.setText("Status: Tests complete.");
-        } catch (IOException e) {
-            statusLabel.setText("Status: Could not load file - " + e.getMessage());
-            e.printStackTrace();
-        }
-
-        // TODO: add output to CSV FILE
-    }
 
     // Tab 3: auto test
     @FXML
@@ -526,17 +792,31 @@ public class MainController {
 
             //get checked sorting algorithms from user
             List<String> selectedSorts = new ArrayList<>();
-                for( CheckBox checkBox: tab3CheckBoxes )
+                for( CheckBox checkBox: tab3CheckBoxesSort )
                 {
                     if ( checkBox.isSelected() )
                         selectedSorts.add(checkBox.getText());
                 }
-
-            //check if none is selected
-            if (selectedSorts.isEmpty()) {
-                statusLabel.setText("Status: Check at least one algorithm.");
-                return;
+            List<String> selectedSortScenarios = new ArrayList<>();
+            for( CheckBox checkBox: tab3CheckBoxesSortScenarios)
+            {
+                if ( checkBox.isSelected() )
+                    selectedSortScenarios.add(checkBox.getText().toUpperCase());
             }
+            List<String> selectedSearch = new ArrayList<>();
+            for( CheckBox checkBox: tab3CheckBoxesSearch)
+            {
+                if ( checkBox.isSelected() )
+                    selectedSearch.add(checkBox.getText());
+            }
+            List<String> selectedSearchScenarios = new ArrayList<>();
+            for( CheckBox checkBox: tab3CheckBoxesSearchScenarios)
+            {
+                if ( checkBox.isSelected() )
+                    //substring to remove ..case from end of scenario name
+                    selectedSearchScenarios.add(checkBox.getText().substring(0, checkBox.getText().length() - 5).toUpperCase());
+            }
+
 
             progressBar.setProgress(0.15);
             statusLabel.setText("Status: Running automated suite...");
@@ -563,23 +843,27 @@ public class MainController {
             }
             progressBar.setProgress(0.2);
 
-        
-            List<DataResults> results = runner.runAutoSuite(sizes, "data/inputs/", CSV_FILES_DIR + "/" + fileName, selectedSorts, null );
+            //get the results when running the algorithms
+            //# runAutoSuite appends results to csvFile, also creates input files.
+            List<DataResults> results = runner.runAutoSuite(sizes, "data/inputs/", CSV_FILES_DIR + "/" + fileName, selectedSorts, selectedSortScenarios, selectedSearch, selectedSearchScenarios );
             progressBar.setProgress(0.9);
 
+            //create output for text area for user
             StringBuilder output = new StringBuilder();
             output.append("Automated Suite Complete! Saved to ").append(CSV_FILES_DIR + "/" + fileName).append("\n");
             output.append("Total tests run: ").append(results.size()).append("\n\n");
             output.append(DataResults.getCsvHeader()).append("\n");
 
+            //add data to output for text area for user
             for (DataResults res : results) {
                 output.append(res.toCsvRow()).append("\n");
             }
 
-            
+            //set the text area to the output
             Tab3TextAreaFileViewer.setText(output.toString());
+
             refreshFileLists();
-            progressBar.setProgress(1.0);
+
             statusLabel.setText("Status: Auto suite complete.");
             progressBar.setProgress(1);
         } catch (IOException e) {

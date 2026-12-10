@@ -42,6 +42,7 @@
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.Spinner?>
 <?import javafx.scene.control.SplitPane?>
@@ -52,6 +53,7 @@
 <?import javafx.scene.control.TitledPane?>
 <?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.Tooltip?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
@@ -236,7 +238,7 @@
                                  <children>
                                     <AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308">
                                        <children>
-                                          <Label alignment="CENTER" contentDisplay="CENTER" text="Collect data" AnchorPane.bottomAnchor="25.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="25.0">
+                                          <Label alignment="CENTER" contentDisplay="CENTER" text="Collect data" AnchorPane.bottomAnchor="15.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="15.0">
                                              <font>
                                                 <Font name="System Bold" size="20.0" />
                                              </font>
@@ -245,14 +247,14 @@
                                     </AnchorPane>
                                     <HBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" VBox.vgrow="ALWAYS">
                                        <children>
-                                          <VBox maxHeight="1.7976931348623157E308" prefWidth="200.0">
+                                          <VBox maxHeight="1.7976931348623157E308" prefWidth="210.0">
                                              <children>
                                                 <Label maxWidth="1.7976931348623157E308" text="Name of File">
                                                    <VBox.margin>
                                                       <Insets />
                                                    </VBox.margin>
                                                 </Label>
-                                                <TextField fx:id="Tab2TextFieldFileName" alignment="CENTER" maxWidth="1.7976931348623157E308" promptText="File Name">
+                                                <TextField fx:id="Tab2TextFieldFileName" alignment="CENTER" maxWidth="1.7976931348623157E308" promptText="Random Scenario File">
                                                    <VBox.margin>
                                                       <Insets bottom="5.0" />
                                                    </VBox.margin>
@@ -267,41 +269,89 @@
                                                       <Insets bottom="5.0" />
                                                    </VBox.margin>
                                                 </TextField>
-                                                <CheckBox fx:id="Tab2CheckBoxInsertion" mnemonicParsing="false" text="Insertion Sort">
+                                                <CheckBox fx:id="tab2SelAll" mnemonicParsing="false" onAction="#tab2SelAllAction" text="Select All Algorithms">
                                                    <VBox.margin>
                                                       <Insets bottom="5.0" top="5.0" />
                                                    </VBox.margin>
                                                 </CheckBox>
-                                                <CheckBox fx:id="Tab2CheckBoxSelection" layoutX="15.0" layoutY="62.0" mnemonicParsing="false" text="Selection Sort">
+                                                <TitledPane text="Sorting Algorithms">
+                                                   <content>
+                                                      <VBox>
+                                                         <children>
+                                                            <CheckBox fx:id="Tab2CheckBoxInsertion" mnemonicParsing="false" text="Insertion Sort">
+                                                               <VBox.margin>
+                                                                  <Insets bottom="5.0" />
+                                                               </VBox.margin>
+                                                            </CheckBox>
+                                                            <CheckBox fx:id="Tab2CheckBoxSelection" mnemonicParsing="false" text="Selection Sort">
+                                                               <VBox.margin>
+                                                                  <Insets bottom="5.0" top="5.0" />
+                                                               </VBox.margin>
+                                                            </CheckBox>
+                                                            <CheckBox fx:id="Tab2CheckBoxBubble" mnemonicParsing="false" text="Bubble Sort">
+                                                               <VBox.margin>
+                                                                  <Insets bottom="5.0" top="5.0" />
+                                                               </VBox.margin>
+                                                            </CheckBox>
+                                                            <CheckBox fx:id="Tab2CheckBoxOptimizedBubble" mnemonicParsing="false" text="Optimized Bubble Sort">
+                                                               <VBox.margin>
+                                                                  <Insets bottom="5.0" top="5.0" />
+                                                               </VBox.margin>
+                                                            </CheckBox>
+                                                            <CheckBox fx:id="Tab2CheckBoxMerge" mnemonicParsing="false" text="Merge Sort">
+                                                               <VBox.margin>
+                                                                  <Insets bottom="5.0" top="5.0" />
+                                                               </VBox.margin>
+                                                            </CheckBox>
+                                                            <CheckBox fx:id="Tab2CheckBoxQuick" mnemonicParsing="false" text="Quick Sort">
+                                                               <VBox.margin>
+                                                                  <Insets bottom="5.0" top="5.0" />
+                                                               </VBox.margin>
+                                                            </CheckBox>
+                                                            <CheckBox fx:id="Tab2CheckBoxHeap" mnemonicParsing="false" text="Heap Sort">
+                                                               <VBox.margin>
+                                                                  <Insets top="5.0" />
+                                                               </VBox.margin>
+                                                            </CheckBox>
+                                                         </children>
+                                                      </VBox>
+                                                   </content>
                                                    <VBox.margin>
                                                       <Insets bottom="5.0" top="5.0" />
                                                    </VBox.margin>
-                                                </CheckBox>
-                                                <CheckBox fx:id="Tab2CheckBoxBubble" mnemonicParsing="false" text="Bubble Sort">
+                                                </TitledPane>
+                                                <TitledPane expanded="false" text="Scenarios">
+                                                   <content>
+                                                      <VBox>
+                                                         <children>
+                                                            <CheckBox fx:id="tab2CheckBoxRandom" mnemonicParsing="false" selected="true" text="Random">
+                                                               <VBox.margin>
+                                                                  <Insets bottom="5.0" />
+                                                               </VBox.margin>
+                                                               <tooltip>
+                                                                  <Tooltip text="Random Uses The User File" />
+                                                               </tooltip>
+                                                            </CheckBox>
+                                                            <CheckBox fx:id="tab2CheckBoxAcending" layoutX="20.0" layoutY="20.0" mnemonicParsing="false" text="Acending">
+                                                               <VBox.margin>
+                                                                  <Insets bottom="5.0" top="5.0" />
+                                                               </VBox.margin>
+                                                            </CheckBox>
+                                                            <CheckBox fx:id="tab2CheckBoxDecending" layoutX="20.0" layoutY="37.0" mnemonicParsing="false" text="Decending">
+                                                               <VBox.margin>
+                                                                  <Insets top="5.0" />
+                                                               </VBox.margin>
+                                                            </CheckBox>
+                                                         </children>
+                                                      </VBox>
+                                                   </content>
                                                    <VBox.margin>
                                                       <Insets bottom="5.0" top="5.0" />
                                                    </VBox.margin>
-                                                </CheckBox>
-                                                <CheckBox fx:id="Tab2CheckBoxOptimizedBubble" mnemonicParsing="false" text="Optimized Bubble Sort">
-                                                   <VBox.margin>
-                                                      <Insets bottom="5.0" top="5.0" />
-                                                   </VBox.margin>
-                                                </CheckBox>
-                                                <CheckBox fx:id="Tab2CheckBoxMerge" mnemonicParsing="false" text="Merge Sort">
-                                                   <VBox.margin>
-                                                      <Insets bottom="5.0" top="5.0" />
-                                                   </VBox.margin>
-                                                </CheckBox>
-                                                <CheckBox fx:id="Tab2CheckBoxQuick" mnemonicParsing="false" text="Quick Sort">
-                                                   <VBox.margin>
-                                                      <Insets bottom="5.0" top="5.0" />
-                                                   </VBox.margin>
-                                                </CheckBox>
-                                                <CheckBox fx:id="Tab2CheckBoxHeap" mnemonicParsing="false" text="Heap Sort">
-                                                   <VBox.margin>
-                                                      <Insets bottom="5.0" top="5.0" />
-                                                   </VBox.margin>
-                                                </CheckBox>
+                                                   <tooltip>
+                                                      <Tooltip text="Random Uses The User File" />
+                                                   </tooltip>
+                                                </TitledPane>
                                                 <Button fx:id="Tab2ButtonAction" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#testUserFile" text="Test File">
                                                    <VBox.margin>
                                                       <Insets bottom="4.0" left="20.0" right="20.0" top="4.0" />
@@ -359,7 +409,7 @@
                                  <children>
                                     <AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308">
                                        <children>
-                                          <Label alignment="CENTER" contentDisplay="CENTER" text="Collect data" AnchorPane.bottomAnchor="25.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="25.0">
+                                          <Label alignment="CENTER" contentDisplay="CENTER" text="Collect data" AnchorPane.bottomAnchor="15.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="15.0">
                                              <font>
                                                 <Font name="System Bold" size="20.0" />
                                              </font>
@@ -368,7 +418,7 @@
                                     </AnchorPane>
                                     <HBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" VBox.vgrow="ALWAYS">
                                        <children>
-                                          <VBox maxHeight="1.7976931348623157E308" prefWidth="200.0">
+                                          <VBox maxHeight="1.7976931348623157E308" prefWidth="210.0">
                                              <children>
 						<Label maxWidth="1.7976931348623157E308" text="Target Value" />
                                                 <Spinner fx:id="TabSearchSpinnerTarget" editable="true" maxWidth="1.7976931348623157E308">
@@ -378,10 +428,10 @@
                                                 </Spinner>
                                                 <Label maxWidth="1.7976931348623157E308" text="Name of File">
                                                    <VBox.margin>
-                                                      <Insets />
+                                                      <Insets top="5.0" />
                                                    </VBox.margin>
                                                 </Label>
-                                                <TextField fx:id="TabSearchTextFieldFileName" alignment="CENTER" maxWidth="1.7976931348623157E308" promptText="File Name">
+                                                <TextField fx:id="TabSearchTextFieldFileName" alignment="CENTER" maxWidth="1.7976931348623157E308" promptText="Average Scenario File">
                                                    <VBox.margin>
                                                       <Insets bottom="5.0" />
                                                    </VBox.margin>
@@ -396,26 +446,74 @@
                                                       <Insets bottom="5.0" />
                                                    </VBox.margin>
                                                 </TextField>
-                                                <CheckBox fx:id="TabSearchCheckBoxSequential" mnemonicParsing="false" text="Sequential Search (Iterative)">
+                                                <CheckBox fx:id="tabSearchSelAll" mnemonicParsing="false" onAction="#tabSearchSelAllAction" text="Select All Algorithms">
                                                    <VBox.margin>
                                                       <Insets bottom="5.0" top="5.0" />
                                                    </VBox.margin>
                                                 </CheckBox>
-                                                <CheckBox fx:id="TabSearchCheckBoxSequentialRec" layoutX="15.0" layoutY="62.0" mnemonicParsing="false" text="Sequential Search (Recursive)">
+                                                <TitledPane text="Search Algorithms">
+                                                   <content>
+                                                      <VBox>
+                                                         <children>
+                                                            <CheckBox fx:id="TabSearchCheckBoxSequential" mnemonicParsing="false" text="Sequential Search (Iterative)">
+                                                               <VBox.margin>
+                                                                  <Insets bottom="5.0" />
+                                                               </VBox.margin>
+                                                            </CheckBox>
+                                                            <CheckBox fx:id="TabSearchCheckBoxSequentialRec" mnemonicParsing="false" text="Sequential Search (Recursive)">
+                                                               <VBox.margin>
+                                                                  <Insets bottom="5.0" top="5.0" />
+                                                               </VBox.margin>
+                                                            </CheckBox>
+                                                            <CheckBox fx:id="TabSearchCheckBoxBinary" mnemonicParsing="false" text="Binary Search (Iterative)">
+                                                               <VBox.margin>
+                                                                  <Insets bottom="5.0" top="5.0" />
+                                                               </VBox.margin>
+                                                            </CheckBox>
+                                                            <CheckBox fx:id="TabSearchCheckBoxBinaryRec" mnemonicParsing="false" text="Binary Search (Recursive)">
+                                                               <VBox.margin>
+                                                                  <Insets top="5.0" />
+                                                               </VBox.margin>
+                                                            </CheckBox>
+                                                         </children>
+                                                      </VBox>
+                                                   </content>
                                                    <VBox.margin>
                                                       <Insets bottom="5.0" top="5.0" />
                                                    </VBox.margin>
-                                                </CheckBox>
-                                                <CheckBox fx:id="TabSearchCheckBoxBinary" mnemonicParsing="false" text="Binary Search (Iterative)">
+                                                </TitledPane>
+                                                <TitledPane expanded="false" text="Scenarios">
+                                                   <content>
+                                                      <VBox>
+                                                         <children>
+                                                            <CheckBox fx:id="tabSearchCheckBoxAverage" mnemonicParsing="false" selected="true" text="Average Case">
+                                                               <VBox.margin>
+                                                                  <Insets bottom="5.0" />
+                                                               </VBox.margin>
+                                                               <tooltip>
+                                                                  <Tooltip text="Average Uses The User File" />
+                                                               </tooltip>
+                                                            </CheckBox>
+                                                            <CheckBox fx:id="tabSearchCheckBoxWorst" layoutX="20.0" layoutY="20.0" mnemonicParsing="false" text="Worst Case">
+                                                               <VBox.margin>
+                                                                  <Insets bottom="5.0" top="5.0" />
+                                                               </VBox.margin>
+                                                            </CheckBox>
+                                                            <CheckBox fx:id="tabSearchCheckBoxBest" layoutX="20.0" layoutY="37.0" mnemonicParsing="false" text="Best Case">
+                                                               <VBox.margin>
+                                                                  <Insets top="5.0" />
+                                                               </VBox.margin>
+                                                            </CheckBox>
+                                                         </children>
+                                                      </VBox>
+                                                   </content>
                                                    <VBox.margin>
                                                       <Insets bottom="5.0" top="5.0" />
                                                    </VBox.margin>
-                                                </CheckBox>
-                                                <CheckBox fx:id="TabSearchCheckBoxBinaryRec" mnemonicParsing="false" text="Binary Search (Recursive)">
-                                                   <VBox.margin>
-                                                      <Insets bottom="5.0" top="5.0" />
-                                                   </VBox.margin>
-                                                </CheckBox>
+                                                   <tooltip>
+                                                      <Tooltip text="Average Uses The User File" />
+                                                   </tooltip>
+                                                </TitledPane>
                                                 <Button fx:id="TabSearchButtonAction" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#testFileButtonSearch" text="Test File">
                                                    <VBox.margin>
                                                       <Insets bottom="4.0" left="20.0" right="20.0" top="4.0" />
@@ -444,7 +542,7 @@
                   </AnchorPane>
                </content>
             </Tab>
-            <Tab closable="false" text="Mass Sorting Tests">
+            <Tab fx:id="tab3SelAll" closable="false" text="Mass Tests">
                <content>
                   <AnchorPane minHeight="0.0" minWidth="0.0">
                      <children>
@@ -467,7 +565,7 @@
                                  <children>
                                     <AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308">
                                        <children>
-                                          <Label alignment="CENTER" contentDisplay="CENTER" text="Automated Tests" AnchorPane.bottomAnchor="25.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="25.0">
+                                          <Label alignment="CENTER" contentDisplay="CENTER" text="Automated Tests" AnchorPane.bottomAnchor="15.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="15.0">
                                              <font>
                                                 <Font name="System Bold" size="20.0" />
                                              </font>
@@ -476,97 +574,205 @@
                                     </AnchorPane>
                                     <HBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" VBox.vgrow="ALWAYS">
                                        <children>
-                                          <VBox maxHeight="1.7976931348623157E308" prefWidth="200.0">
-                                             <children>
-                                                <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Min and Max size of Arrays">
-                                                   <VBox.margin>
-                                                      <Insets />
-                                                   </VBox.margin>
-                                                </Label>
-                                                <HBox>
-                                                   <VBox.margin>
-                                                      <Insets bottom="5.0" />
-                                                   </VBox.margin>
+                                          <ScrollPane hbarPolicy="NEVER" pannable="true" style="-fx-background-color: transparent;">
+                                             <content>
+                                                <VBox maxHeight="1.7976931348623157E308" prefWidth="210.0" style="-fx-background-color: 0;">
                                                    <children>
-                                                      <Spinner fx:id="Tab3SpinnerMin" editable="true" maxWidth="1.7976931348623157E308" />
-                                                      <Spinner fx:id="Tab3SpinnerMax" editable="true" layoutX="10.0" layoutY="10.0" maxWidth="1.7976931348623157E308" />
+                                                      <Label alignment="CENTER" maxWidth="1.7976931348623157E308" text="Min and Max size of Arrays">
+                                                         <VBox.margin>
+                                                            <Insets />
+                                                         </VBox.margin>
+                                                      </Label>
+                                                      <HBox>
+                                                         <VBox.margin>
+                                                            <Insets bottom="5.0" />
+                                                         </VBox.margin>
+                                                         <children>
+                                                            <Spinner fx:id="Tab3SpinnerMin" editable="true" maxWidth="1.7976931348623157E308" />
+                                                            <Spinner fx:id="Tab3SpinnerMax" editable="true" layoutX="10.0" layoutY="10.0" maxWidth="1.7976931348623157E308" />
+                                                         </children>
+                                                      </HBox>
+                                                      <Label maxWidth="1.7976931348623157E308" text="Maxium Value of each Number">
+                                                         <VBox.margin>
+                                                            <Insets />
+                                                         </VBox.margin>
+                                                      </Label>
+                                                      <Spinner fx:id="Tab3SpinnerMaxVal" editable="true" maxWidth="1.7976931348623157E308">
+                                                         <VBox.margin>
+                                                            <Insets bottom="5.0" />
+                                                         </VBox.margin>
+                                                      </Spinner>
+                                                      <Label maxWidth="1.7976931348623157E308" text="Number of Tests">
+                                                         <VBox.margin>
+                                                            <Insets />
+                                                         </VBox.margin>
+                                                      </Label>
+                                                      <Spinner fx:id="Tab3SpinnerNumOfTests" editable="true" maxWidth="1.7976931348623157E308">
+                                                         <VBox.margin>
+                                                            <Insets bottom="5.0" />
+                                                         </VBox.margin>
+                                                      </Spinner>
+                                                      <CheckBox fx:id="tab3SortSelAll" mnemonicParsing="false" onAction="#tab3SortSelAllAction" text="Select All Sorting Algorithms">
+                                                         <VBox.margin>
+                                                            <Insets bottom="5.0" top="5.0" />
+                                                         </VBox.margin>
+                                                      </CheckBox>
+                                                      <TitledPane expanded="false" text="Sorting Algorithms">
+                                                         <content>
+                                                            <VBox>
+                                                               <children>
+                                                                  <CheckBox fx:id="Tab3CheckBoxInsertion" mnemonicParsing="false" text="Insertion Sort">
+                                                                     <VBox.margin>
+                                                                        <Insets bottom="5.0" />
+                                                                     </VBox.margin>
+                                                                  </CheckBox>
+                                                                  <CheckBox fx:id="Tab3CheckBoxSelection" mnemonicParsing="false" text="Selection Sort">
+                                                                     <VBox.margin>
+                                                                        <Insets bottom="5.0" top="5.0" />
+                                                                     </VBox.margin>
+                                                                  </CheckBox>
+                                                                  <CheckBox fx:id="Tab3CheckBoxBubble" mnemonicParsing="false" text="Bubble Sort">
+                                                                     <VBox.margin>
+                                                                        <Insets bottom="5.0" top="5.0" />
+                                                                     </VBox.margin>
+                                                                  </CheckBox>
+                                                                  <CheckBox fx:id="Tab3CheckBoxOptimizedBubble" mnemonicParsing="false" text="Optimized Bubble Sort">
+                                                                     <VBox.margin>
+                                                                        <Insets bottom="5.0" top="5.0" />
+                                                                     </VBox.margin>
+                                                                  </CheckBox>
+                                                                  <CheckBox fx:id="Tab3CheckBoxMerge" mnemonicParsing="false" text="Merge Sort">
+                                                                     <VBox.margin>
+                                                                        <Insets bottom="5.0" top="5.0" />
+                                                                     </VBox.margin>
+                                                                  </CheckBox>
+                                                                  <CheckBox fx:id="Tab3CheckBoxQuick" mnemonicParsing="false" text="Quick Sort">
+                                                                     <VBox.margin>
+                                                                        <Insets bottom="5.0" top="5.0" />
+                                                                     </VBox.margin>
+                                                                  </CheckBox>
+                                                                  <CheckBox fx:id="Tab3CheckBoxHeap" mnemonicParsing="false" text="Heap Sort">
+                                                                     <VBox.margin>
+                                                                        <Insets top="5.0" />
+                                                                     </VBox.margin>
+                                                                  </CheckBox>
+                                                               </children>
+                                                            </VBox>
+                                                         </content>
+                                                         <VBox.margin>
+                                                            <Insets bottom="5.0" top="5.0" />
+                                                         </VBox.margin>
+                                                      </TitledPane>
+                                                      <TitledPane expanded="false" text="Scenarios">
+                                                         <content>
+                                                            <VBox>
+                                                               <children>
+                                                                  <CheckBox fx:id="tab3CheckBoxRandom" mnemonicParsing="false" selected="true" text="Random">
+                                                                     <VBox.margin>
+                                                                        <Insets bottom="5.0" />
+                                                                     </VBox.margin>
+                                                                  </CheckBox>
+                                                                  <CheckBox fx:id="tab3CheckBoxAcending" layoutX="20.0" layoutY="20.0" mnemonicParsing="false" text="Acending">
+                                                                     <VBox.margin>
+                                                                        <Insets bottom="5.0" top="5.0" />
+                                                                     </VBox.margin>
+                                                                  </CheckBox>
+                                                                  <CheckBox fx:id="tab3CheckBoxDecending" layoutX="20.0" layoutY="37.0" mnemonicParsing="false" text="Decending">
+                                                                     <VBox.margin>
+                                                                        <Insets top="5.0" />
+                                                                     </VBox.margin>
+                                                                  </CheckBox>
+                                                               </children>
+                                                            </VBox>
+                                                         </content>
+                                                         <VBox.margin>
+                                                            <Insets bottom="5.0" top="5.0" />
+                                                         </VBox.margin>
+                                                      </TitledPane>
+                                                      <CheckBox fx:id="tab3SearchSelAll" mnemonicParsing="false" onAction="#tab3SearchSelAllAction" text="Select All Search Algorithms">
+                                                         <VBox.margin>
+                                                            <Insets bottom="5.0" top="5.0" />
+                                                         </VBox.margin>
+                                                      </CheckBox>
+                                                      <TitledPane expanded="false" text="Search Algorithms">
+                                                         <content>
+                                                            <VBox>
+                                                               <children>
+                                                                  <CheckBox fx:id="Tab3CheckBoxSequential" mnemonicParsing="false" text="Sequential Search (Iterative)">
+                                                                     <VBox.margin>
+                                                                        <Insets bottom="5.0" />
+                                                                     </VBox.margin>
+                                                                  </CheckBox>
+                                                                  <CheckBox fx:id="Tab3CheckBoxSequentialRec" mnemonicParsing="false" text="Sequential Search (Recursive)">
+                                                                     <VBox.margin>
+                                                                        <Insets bottom="5.0" top="5.0" />
+                                                                     </VBox.margin>
+                                                                  </CheckBox>
+                                                                  <CheckBox fx:id="Tab3CheckBoxBinary" mnemonicParsing="false" text="Binary Search (Iterative)">
+                                                                     <VBox.margin>
+                                                                        <Insets bottom="5.0" top="5.0" />
+                                                                     </VBox.margin>
+                                                                  </CheckBox>
+                                                                  <CheckBox fx:id="Tab3CheckBoxBinaryRec" mnemonicParsing="false" text="Binary Search (Recursive)">
+                                                                     <VBox.margin>
+                                                                        <Insets top="5.0" />
+                                                                     </VBox.margin>
+                                                                  </CheckBox>
+                                                               </children>
+                                                            </VBox>
+                                                         </content>
+                                                         <VBox.margin>
+                                                            <Insets bottom="5.0" top="5.0" />
+                                                         </VBox.margin>
+                                                      </TitledPane>
+                                                      <TitledPane expanded="false" text="Scenarios">
+                                                         <content>
+                                                            <VBox>
+                                                               <children>
+                                                                  <CheckBox fx:id="tab3CheckBoxAverage" mnemonicParsing="false" selected="true" text="Average Case">
+                                                                     <VBox.margin>
+                                                                        <Insets bottom="5.0" />
+                                                                     </VBox.margin>
+                                                                  </CheckBox>
+                                                                  <CheckBox fx:id="tab3CheckBoxWorst" layoutX="20.0" layoutY="20.0" mnemonicParsing="false" text="Worst Case">
+                                                                     <VBox.margin>
+                                                                        <Insets bottom="5.0" top="5.0" />
+                                                                     </VBox.margin>
+                                                                  </CheckBox>
+                                                                  <CheckBox fx:id="tab3CheckBoxBest" layoutX="20.0" layoutY="37.0" mnemonicParsing="false" text="Best Case">
+                                                                     <VBox.margin>
+                                                                        <Insets top="5.0" />
+                                                                     </VBox.margin>
+                                                                  </CheckBox>
+                                                               </children>
+                                                            </VBox>
+                                                         </content>
+                                                         <VBox.margin>
+                                                            <Insets bottom="5.0" top="5.0" />
+                                                         </VBox.margin>
+                                                      </TitledPane>
+                                                      <Label maxWidth="1.7976931348623157E308" text="Outputs To (CSV)">
+                                                         <VBox.margin>
+                                                            <Insets top="5.0" />
+                                                         </VBox.margin>
+                                                      </Label>
+                                                      <TextField fx:id="Tab3TextFieldFileNameCSV" alignment="CENTER" maxWidth="1.7976931348623157E308" promptText="File Name">
+                                                         <VBox.margin>
+                                                            <Insets bottom="5.0" />
+                                                         </VBox.margin>
+                                                      </TextField>
+                                                      <Button fx:id="Tab3ButtonAction" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#autoTestCreateFileButton" text="Create File">
+                                                         <VBox.margin>
+                                                            <Insets bottom="4.0" left="20.0" right="20.0" top="4.0" />
+                                                         </VBox.margin>
+                                                      </Button>
                                                    </children>
-                                                </HBox>
-                                                <Label maxWidth="1.7976931348623157E308" text="Maxium Value of each Number">
-                                                   <VBox.margin>
-                                                      <Insets />
-                                                   </VBox.margin>
-                                                </Label>
-                                                <Spinner fx:id="Tab3SpinnerMaxVal" editable="true" maxWidth="1.7976931348623157E308">
-                                                   <VBox.margin>
-                                                      <Insets bottom="5.0" />
-                                                   </VBox.margin>
-                                                </Spinner>
-                                                <Label maxWidth="1.7976931348623157E308" text="Number of Tests">
-                                                   <VBox.margin>
-                                                      <Insets />
-                                                   </VBox.margin>
-                                                </Label>
-                                                <Spinner fx:id="Tab3SpinnerNumOfTests" editable="true" maxWidth="1.7976931348623157E308">
-                                                   <VBox.margin>
-                                                      <Insets bottom="5.0" />
-                                                   </VBox.margin>
-                                                </Spinner>
-                                                <CheckBox fx:id="Tab3CheckBoxInsertion" mnemonicParsing="false" text="Insertion Sort">
                                                    <padding>
-                                                      <Insets bottom="5.0" top="5.0" />
+                                                      <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                                                    </padding>
-                                                </CheckBox>
-                                                <CheckBox fx:id="Tab3CheckBoxSelection" mnemonicParsing="false" text="Selection Sort">
-                                                   <padding>
-                                                      <Insets bottom="5.0" top="5.0" />
-                                                   </padding>
-                                                </CheckBox>
-                                                <CheckBox fx:id="Tab3CheckBoxBubble" mnemonicParsing="false" text="Bubble Sort">
-                                                   <padding>
-                                                      <Insets bottom="5.0" top="5.0" />
-                                                   </padding>
-                                                </CheckBox>
-                                                <CheckBox fx:id="Tab3CheckBoxOptimizedBubble" mnemonicParsing="false" text="Optimized Bubble Sort">
-                                                   <padding>
-                                                      <Insets bottom="5.0" top="5.0" />
-                                                   </padding>
-                                                </CheckBox>
-                                                <CheckBox fx:id="Tab3CheckBoxMerge" mnemonicParsing="false" text="Merge Sort">
-                                                   <padding>
-                                                      <Insets bottom="5.0" top="5.0" />
-                                                   </padding>
-                                                </CheckBox>
-                                                <CheckBox fx:id="Tab3CheckBoxQuick" mnemonicParsing="false" text="Quick Sort">
-                                                   <padding>
-                                                      <Insets bottom="5.0" top="5.0" />
-                                                   </padding>
-                                                </CheckBox>
-                                                <CheckBox fx:id="Tab3CheckBoxHeap" mnemonicParsing="false" text="Heap Sort">
-                                                   <padding>
-                                                      <Insets bottom="5.0" top="5.0" />
-                                                   </padding>
-                                                </CheckBox>
-                                                <Label maxWidth="1.7976931348623157E308" text="Outputs To (CSV)">
-                                                   <VBox.margin>
-                                                      <Insets top="5.0" />
-                                                   </VBox.margin>
-                                                </Label>
-                                                <TextField fx:id="Tab3TextFieldFileNameCSV" alignment="CENTER" maxWidth="1.7976931348623157E308" promptText="File Name">
-                                                   <VBox.margin>
-                                                      <Insets bottom="5.0" />
-                                                   </VBox.margin>
-                                                </TextField>
-                                                <Button fx:id="Tab3ButtonAction" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#autoTestCreateFileButton" text="Create File">
-                                                   <VBox.margin>
-                                                      <Insets bottom="4.0" left="20.0" right="20.0" top="4.0" />
-                                                   </VBox.margin>
-                                                </Button>
-                                             </children>
-                                             <padding>
-                                                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-                                             </padding>
-                                          </VBox>
+                                                </VBox>
+                                             </content>
+                                          </ScrollPane>
                                           <TextArea fx:id="Tab3TextAreaFileViewer" editable="false" prefHeight="200.0" prefWidth="200.0" promptText="Benchmark Results" wrapText="true" HBox.hgrow="ALWAYS">
                                              <HBox.margin>
                                                 <Insets bottom="5.0" right="5.0" top="5.0" />
@@ -598,7 +804,7 @@
                                           <Insets bottom="5.0" left="50.0" right="50.0" top="5.0" />
                                        </VBox.margin>
                                     </Button>
-                                    <SplitPane dividerPositions="0.5">
+                                    <SplitPane dividerPositions="0.5" style="-fx-background-color: transparent;">
                                        <items>
                                           <VBox prefWidth="250.0">
                                              <children>
@@ -655,7 +861,7 @@
                                  <children>
                                     <ToggleButton fx:id="TabGraphsToggle" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#TabGraphsToggleAction" text="Showing: Basic Operation">
                                        <VBox.margin>
-                                          <Insets top="5.0" />
+                                          <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
                                        </VBox.margin>
                                        <padding>
                                           <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
@@ -691,7 +897,7 @@
                                        </padding></CheckBox>
                                     <ComboBox fx:id="ComboBoxAlgo" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" promptText="Set Algorithm">
                                        <VBox.margin>
-                                          <Insets bottom="10.0" top="5.0" />
+                                          <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
                                        </VBox.margin>
                                        <padding>
                                           <Insets bottom="2.0" left="2.0" right="2.0" top="2.0" />
@@ -700,6 +906,9 @@
                                        <content>
                                           <ListView fx:id="Tab5ListViewCSVFiles" maxHeight="1.7976931348623157E308" onMouseClicked="#plotGraph" prefHeight="601.0" prefWidth="343.0" />
                                        </content>
+                                       <VBox.margin>
+                                          <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
+                                       </VBox.margin>
                                     </TitledPane>
                                  </children>
                               </VBox>
